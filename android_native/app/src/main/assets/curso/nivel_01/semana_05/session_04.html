@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 5 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: Estrategia de trading basada en DA-OA</h2>
+<p><em>Eres gestor de un fondo de inversión (Portfolio Manager) y tu trabajo es decidir la asignación de activos (Asset Allocation).</em></p>
+<p>El Banco Central y el Ministerio de Economía anuncian un plan conjunto:</p>
+<ol>
+<li>El Banco Central baja las tasas de interés (Política Monetaria Expansiva).</li>
+<li>El Ministerio aprueba un megaproyecto de infraestructura de $10,000 millones (Política Fiscal Expansiva).</li>
+</ol>
+<p><strong>Tu análisis macroeconómico:</strong> Ambas medidas desplazan la curva de Demanda Agregada (DA) fuertemente hacia la derecha. A corto plazo, la curva de Oferta Agregada no se mueve. Por lo tanto, pronosticas que el PIB crecerá (final de la recesión) y que los precios comenzarán a subir (inflación).</p>
+<p><strong>Tu decisión de inversión (Asset Allocation):</strong></p>
+<ul>
+<li><strong>Acciones cíclicas:</strong> Vendo acciones de empresas defensivas (farmacéuticas, utilities de agua) y compró masivamente acciones de empresas cíclicas (banca, construcción, industria pesada, aerolíneas). En el ciclo de recuperación, sus beneficios crecen más rápido que el PIB gracias al multiplicador keynesiano y al apalancamiento operativo (tema de finanzas corporativas).</li>
+<li><strong>Renta fija (Bonos):</strong> Vendo bonos soberanos a largo plazo. La inflación futura destruirá el valor real de los intereses fijos que pagan esos bonos. Con el dinero, compro <strong>materias primas (Commodities)</strong> como oro o petróleo, que suelen apreciarse en entornos inflacionarios.</li>
+</ul>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 5</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li>Mankiw, N. Gregory. <em>Principios de Economía</em>. Capítulos 20 (La Demanda Agregada y La Oferta Agregada) y 21 (La Influencia de la Política Monetaria y Fiscal en la Demanda Agregada).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>¿Por qué la curva de Oferta Agregada a Corto Plazo es pendiente positiva, pero la de Largo Plazo es una línea vertical? Justifica basándote en la rigidez de los salarios.</li>
+<li>Define qué es un &ldquo;Choque adverso de oferta&rdquo; y menciona un ejemplo histórico reciente (hint: pandemia, crisis energética). ¿Qué implicó para la inflación y el crecimiento del país impactado?</li>
+</ol>
+<p><strong>C. Ejercicio Matemático a entregar:</strong>
+La economía de &ldquo;Econolutia&rdquo; está en una profunda brecha recesaria. El PIB actual es de <span class="arithmatex">\(\$5,000\)</span> millones, y se calcula que el PIB Potencial de pleno empleo es de <span class="arithmatex">\(\$5,500\)</span> millones. El gobierno de Econolutia quiere aplicar política fiscal para cerrar la brecha. En este país, la gente gasta el <span class="arithmatex">\(60\%\)</span> de cada peso adicional que gana (<span class="arithmatex">\(PMgC = 0.60\)</span>).</p>
+<p>Contesta:</p>
+<ol>
+<li>Calcula el multiplicador keynesiano (<span class="arithmatex">\(k\)</span>) en Econolutia. Muestra tus pasos.</li>
+<li>¿Cuánto tiene que aumentar el gasto público (<span class="arithmatex">\(G\)</span>) exactamente para cerrar la brecha recesaria y llevar el PIB exacto a su nivel potencial de pleno empleo? (Pista: Recuerda que el impacto en el PIB será <span class="arithmatex">\(k \times \Delta G\)</span>. Sustituye el valor del impacto deseado y despeja <span class="arithmatex">\(\Delta G\)</span>).</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Multiplicador keynesiano</strong></p>
+<div class="arithmatex">\[k = \frac{1}{1 - PMgC} = \frac{1}{1 - 0.60} = \frac{1}{0.40} = \mathbf{2.5}\]</div>
+<p>Significa que cada peso de gasto público adicional genera <span class="arithmatex">\(\$2.50\)</span> de PIB:
+el primer peso se gasta, el 60 % de eso vuelve a gastarse, y así sucesivamente.</p>
+<p><strong>2. Aumento de gasto público necesario</strong></p>
+<p>Brecha recesiva a cerrar:</p>
+<div class="arithmatex">\[\Delta PIB\ \text{deseado} = 5{,}500 - 5{,}000 = 500 \text{ millones}\]</div>
+<p>Como <span class="arithmatex">\(\Delta PIB = k \times \Delta G\)</span>, despejamos:</p>
+<div class="arithmatex">\[\Delta G = \frac{\Delta PIB}{k} = \frac{500}{2.5} = \mathbf{200 \text{ millones}}\]</div>
+<p><strong>Comprobación:</strong> <span class="arithmatex">\(2.5 \times 200 = 500\)</span> ✓ → el PIB pasa de <span class="arithmatex">\(5{,}000\)</span> a <span class="arithmatex">\(5{,}500\)</span>.</p>
+<p>La idea potente del multiplicador: el gobierno <strong>no necesita gastar los 500
+millones de la brecha</strong>, le bastan 200. Los otros 300 los genera el propio
+circuito de consumo privado.</p>
+<div class="admonition note">
+<p class="admonition-title">Matiz que suele preguntarse en examen</p>
+<p>Este resultado supone el multiplicador simple (economía cerrada, sin
+impuestos proporcionales al ingreso ni importaciones). Con impuestos y
+propensión a importar, el multiplicador real es <strong>menor</strong>, y el gobierno
+tendría que gastar <strong>más</strong> de 200 millones para cerrar la misma brecha.</p>
+</div>
+</details>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

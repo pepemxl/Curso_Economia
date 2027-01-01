@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 3 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: El &ldquo;Foso&rdquo; de Warren Buffett y los Beneficios Monopolísticos</h2>
+<p>Warren Buffett, uno de los inversores más grandes de la historia, busca empresas que cotizan en bolsa que tengan un &ldquo;foso económico&rdquo; (Economic Moat). 
+¿Qué es un foso? Es una barrera de entrada que da a la empresa <strong>poder de monopolio u oligopolio</strong>.</p>
+<ul>
+<li><strong>El caso Coca-Cola vs. Refresco Genérico:</strong> La marca Coca-Cola es un foso. Aunque el costo de producción de un refresco de cola es de unos centavos (CMg constante y bajo), Coca-Cola cobra un sobreprecio (Premium) importante. No es una competencia perfecta; tiene poder de fijación de precios porque el consumidor está dispuesto a pagar más por la marca.</li>
+<li><strong>Impacto Financiero:</strong> Las empresas en competencia perfecta tienen márgenes de beneficio muy bajos (ROIC bajo) y no son atractivas para inversión a largo plazo. Las empresas con características de monopolio u oligopolio (como patentes de farmacéuticas, sistemas operativos de Microsoft, redes de Visa) pueden aumentar precios sin perder clientes (demanda inelástica combinada con poder de mercado), generando flujos de caja libre (FCF) masivos.</li>
+<li>El analista financiero valora mucho más alto (mayor P/E, mayores múltiplos) a una empresa con poder de monopolio que a una en competencia perfecta.</li>
+</ul>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 3</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li>Mankiw, N. Gregory. <em>Principios de Economía</em>. Capítulos 13 (Costos de producción), 14 (Competencia perfecta) y 15 (Monopolio).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>¿Por qué una empresa competidora perfecta sigue operando a corto plazo incluso si tiene pérdidas económicas (siempre que el precio sea mayor que el Costo Variable Medio)?</li>
+<li>Menciona una empresa cotizada en bolsa actual que consideres que opera en un oligopolio y explica cuál es su principal barrera de entrada (poder de mercado).</li>
+</ol>
+<p><strong>C. Ejercicio Práctico a entregar:</strong>
+Una empresa produce tabletas gráficas. Su Costo Fijo Total es de $5,000. Su Costo Variable Total se comporta de forma no lineal según la producción (<span class="arithmatex">\(Q\)</span>), con la siguiente función:
+<span class="arithmatex">\(CVT = 10Q + 0.01Q^2\)</span>
+El precio de mercado de cada tabletas es constante en $50 (asumimos mercado altamente competitivo por simplicidad).</p>
+<p>Contesta:</p>
+<ol>
+<li>Escribe la fórmula del Costo Total (CT) y del Costo Marginal (CMg). <em>(Pista: El CMg es la derivada del CT respecto a Q).</em></li>
+<li>¿A qué cantidad (<span class="arithmatex">\(Q\)</span>) maximiza sus beneficios la empresa? Establece la condición <span class="arithmatex">\(P = CMg\)</span> y resuelve la ecuación matemática. <em>(Recuerda que es una ecuación cuadrática).</em></li>
+<li>Calcula el Beneficio Económico Total para esa cantidad óptima de producción.</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Costo Total y Costo Marginal</strong></p>
+<p>El Costo Total es la suma del fijo y el variable:</p>
+<div class="arithmatex">\[CT = CFT + CVT = 5000 + 10Q + 0.01Q^2\]</div>
+<p>El Costo Marginal es la derivada del CT respecto a <span class="arithmatex">\(Q\)</span>:</p>
+<div class="arithmatex">\[CMg = \frac{d\,CT}{dQ} = 10 + 0.02Q\]</div>
+<p>(El costo fijo desaparece al derivar: por definición no cambia con la producción.)</p>
+<p><strong>2. Cantidad que maximiza el beneficio</strong></p>
+<p>En competencia perfecta la empresa es precio-aceptante, así que <span class="arithmatex">\(IMg = P = 50\)</span>.
+La condición de óptimo es <span class="arithmatex">\(P = CMg\)</span>:</p>
+<div class="arithmatex">\[50 = 10 + 0.02Q\]</div>
+<div class="arithmatex">\[40 = 0.02Q \Longrightarrow Q^* = 2{,}000 \text{ unidades}\]</div>
+<p><strong>3. Beneficio Económico Total</strong></p>
+<div class="arithmatex">\[IT = P \times Q = 50 \times 2{,}000 = 100{,}000\]</div>
+<div class="arithmatex">\[CT = 5000 + 10(2{,}000) + 0.01(2{,}000)^2 = 5{,}000 + 20{,}000 + 40{,}000 = 65{,}000\]</div>
+<div class="arithmatex">\[\pi = IT - CT = 100{,}000 - 65{,}000 = \mathbf{35{,}000}\]</div>
+<p><strong>Comprobación de que conviene producir:</strong> el Costo Variable Medio en <span class="arithmatex">\(Q^*\)</span> es
+<span class="arithmatex">\(CVMe = (10Q + 0.01Q^2)/Q = 10 + 0.01(2{,}000) = 30\)</span>, muy por debajo del precio
+de <span class="arithmatex">\(50\)</span>. La empresa cubre todo su costo variable y aún aporta <span class="arithmatex">\(\$40{,}000\)</span> para
+amortizar los <span class="arithmatex">\(\$5{,}000\)</span> de costo fijo.</p>
+<div class="admonition warning">
+<p class="admonition-title">Corrección al enunciado</p>
+<p>El enunciado sugiere que hay que resolver &ldquo;una ecuación cuadrática&rdquo;. No es
+así: el <strong>costo total</strong> es cuadrático, pero el <strong>costo marginal</strong> es su
+derivada, y por tanto <strong>lineal</strong>. La condición <span class="arithmatex">\(P = CMg\)</span> da una ecuación de
+primer grado. Solo aparecería una cuadrática si el CVT fuera cúbico
+(la forma en S del manual clásico).</p>
+</div>
+</details>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

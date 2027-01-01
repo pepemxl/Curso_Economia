@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 28 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: La matemática de un Bono en el Mercado Secundario</h2>
+<p>Compraste un bono del gobierno hace 2 años. El Bono tiene un <strong>Valor Nominal de $1,000</strong> y paga un <strong>cupón (interés) fijo del 5% anual</strong> ($50 al año) hasta su vencimiento en 3 años más.</p>
+<p>Hoy, el Banco Central ha subido las tasas de interés, y los bonos nuevos de la misma duración pagan un <strong>7%</strong>. Quieres vender tu bono en el mercado secundario. ¿A qué precio lo puedes vender?</p>
+<p><strong>Cálculo Matemático (Aplicando Valor Presente de la Semana 11):</strong>
+Nadie te pagará $1,000 por un bono que rinde $50 si pueden comprar uno nuevo que rinde $70. El precio de tu bono debe bajar hasta que su rendimiento real sea del 7%. Descontamos los flujos al 7%:</p>
+<ul>
+<li>Año 1: $50 / (1.07)^1 = $46.73</li>
+<li>Año 2: $50 / (1.07)^2 = $43.67</li>
+<li>Año 3: ($50 + $1,000 Valor Nominal) / (1.07)^3 = $1,050 / 1.225 = $857.14</li>
+<li><strong>Precio de Mercado = $46.73 + $43.67 + $857.14 = $947.54</strong></li>
+</ul>
+<p><em>Conclusión:</em> Tu bono cayó de $1,000 a <strong>$947.54</strong> por culpa de la subida de tasas (política monetaria macroeconómica afectando el mercado de renta fija).</p>
+<hr />
+<h2>Segundo ejercicio: duración, o cuánto duele una subida de tasas</h2>
+<p>El bono anterior cayó de <span class="arithmatex">\(\$1,000\)</span> a <span class="arithmatex">\(\$947.54\)</span> (−5,2 %) ante una subida de 2 puntos. ¿Habría
+caído lo mismo un bono a 20 años? No, ni de lejos. La medida que lo cuantifica es la
+<strong>duración</strong>.</p>
+<p><strong>Duración de Macaulay:</strong> el plazo medio ponderado de los flujos, usando su valor presente como
+ponderador.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Año</th>
+<th>Flujo</th>
+<th>VP al 7 %</th>
+<th>Peso</th>
+<th>Año × Peso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>50</td>
+<td>46.73</td>
+<td>0.0493</td>
+<td>0.0493</td>
+</tr>
+<tr>
+<td>2</td>
+<td>50</td>
+<td>43.67</td>
+<td>0.0461</td>
+<td>0.0922</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1,050</td>
+<td>857.14</td>
+<td>0.9046</td>
+<td>2.7138</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><strong>947.54</strong></td>
+<td><strong>1.0000</strong></td>
+<td><strong>2.855</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="arithmatex">\[D_{Macaulay} = \mathbf{2.855 \text{ años}}\]</div>
+<p><strong>Duración modificada</strong> — la que mide sensibilidad:</p>
+<div class="arithmatex">\[D_{mod} = \frac{D_{Macaulay}}{1 + YTM} = \frac{2.855}{1.07} = \mathbf{2.668}\]</div>
+<p><strong>Regla de aproximación:</strong></p>
+<div class="arithmatex">\[\%\Delta P \approx -D_{mod} \times \Delta YTM\]</div>
+<p>Si las tasas suben 1 punto más (del 7 % al 8 %):</p>
+<div class="arithmatex">\[\%\Delta P \approx -2.668 \times 0.01 = -2.67\%\]</div>
+<p>Precio estimado: <span class="arithmatex">\(947.54 \times (1 - 0.0267) = \$922.2\)</span>. El valor exacto descontando al 8 % es
+<span class="arithmatex">\(\$922.69\)</span> — la aproximación es excelente para movimientos pequeños.</p>
+<p><strong>Comparación por plazo</strong> (cupón 5 %, YTM 7 %, subida de 100 pb):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Vencimiento</th>
+<th>Duración modificada</th>
+<th>Caída de precio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 años</td>
+<td>2.67</td>
+<td>−2,7 %</td>
+</tr>
+<tr>
+<td>10 años</td>
+<td>7.02</td>
+<td>−7,0 %</td>
+</tr>
+<tr>
+<td>30 años</td>
+<td>12.47</td>
+<td>−12,5 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El bono a 30 años cae casi cinco veces más que el de 3 años ante el mismo movimiento.</strong> Esta
+es la razón cuantitativa de que los fondos de bonos de largo plazo perdieran dos dígitos en
+2022, y del colapso de Silicon Valley Bank en 2023: tenía su cartera en bonos largos comprados
+con tasas cerca de cero.</p>
+<div class="admonition tip">
+<p class="admonition-title">Convexidad: la corrección de segundo orden</p>
+<p>La duración es una aproximación <strong>lineal</strong>; la relación precio-tasa es en realidad una curva.
+La <strong>convexidad</strong> mide esa curvatura:</p>
+<div class="arithmatex">\[\%\Delta P \approx -D_{mod}\Delta y + \frac{1}{2}C(\Delta y)^2\]</div>
+<p>La convexidad es <strong>positiva</strong> en bonos normales, y es una buena noticia para el tenedor: los
+precios suben <strong>más</strong> de lo que predice la duración cuando las tasas bajan, y caen <strong>menos</strong>
+cuando suben. Por eso, entre dos bonos con la misma duración, se prefiere el de mayor
+convexidad.</p>
+<p>(Las hipotecas titulizadas tienen convexidad <strong>negativa</strong>: cuando las tasas bajan, los
+deudores refinancian y el bono se cancela justo cuando más valdría. Ese fue uno de los
+mecanismos que amplificaron la crisis de 2008.)</p>
+</div>
+<hr />
+<h2>Tercer ejercicio: rendimiento corriente, YTM y rendimiento total</h2>
+<p>Tres formas de medir &ldquo;lo que rinde un bono&rdquo;, y la mayoría de la gente confunde las dos primeras.</p>
+<p>Sobre el mismo bono comprado hoy a <span class="arithmatex">\(\$947.54\)</span>:</p>
+<p><strong>1. Rendimiento corriente</strong></p>
+<div class="arithmatex">\[\frac{\text{Cupón anual}}{\text{Precio}} = \frac{50}{947.54} = \mathbf{5.28\%}\]</div>
+<p>Solo mira el cupón. <strong>Ignora la ganancia de capital</strong> de los <span class="arithmatex">\(\$52.46\)</span> que recuperarás al
+vencimiento (de 947.54 a 1,000).</p>
+<p><strong>2. Rendimiento al vencimiento (YTM)</strong></p>
+<p>Es la TIR del bono: la tasa que iguala el precio con el valor presente de todos los flujos.
+Aquí, por construcción, es el <strong>7 %</strong>. Incluye cupones <strong>y</strong> ganancia de capital.</p>
+<p><strong>3. Rendimiento total realizado</strong></p>
+<p>Es lo que <strong>de verdad</strong> obtienes, y depende de algo que el YTM asume sin decirlo: <strong>que puedes
+reinvertir cada cupón al propio YTM</strong>.</p>
+<p>Si los cupones se reinvierten al 7 %:</p>
+<div class="arithmatex">\[50(1.07)^2 + 50(1.07) + 1{,}050 = 57.25 + 53.50 + 1{,}050 = \$1{,}160.75\]</div>
+<div class="arithmatex">\[\text{Rendimiento realizado} = \left(\frac{1{,}160.75}{947.54}\right)^{1/3} - 1 = \mathbf{7.00\%} \;✓\]</div>
+<p>Pero si las tasas caen y solo puedes reinvertir al 3 %:</p>
+<div class="arithmatex">\[50(1.03)^2 + 50(1.03) + 1{,}050 = 53.05 + 51.50 + 1{,}050 = \$1{,}154.55\]</div>
+<div class="arithmatex">\[\text{Rendimiento realizado} = \left(\frac{1{,}154.55}{947.54}\right)^{1/3} - 1 = \mathbf{6.81\%}\]</div>
+<p><strong>El YTM prometía 7 % y obtuviste 6,81 %.</strong> Es el <strong>riesgo de reinversión</strong>, la contrapartida
+del riesgo de precio: cuando las tasas bajan, tu bono se revaloriza pero tus cupones rinden
+menos. Un bono cupón cero no tiene riesgo de reinversión, porque no paga cupones — por eso es el
+instrumento preferido para calzar un pasivo con fecha cierta.</p>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

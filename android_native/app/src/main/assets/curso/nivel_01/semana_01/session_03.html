@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 1 · Sesión 3: Aplicación Práctica</h1>
+<h2>7. Ejercicio Práctico: El mercado de los &ldquo;Smartwatches&rdquo;</h2>
+<p>Imaginemos el mercado de relojes inteligentes. Tenemos dos ecuaciones lineales:</p>
+<ul>
+<li><strong>Función de Demanda:</strong> <span class="arithmatex">\(Q_d = 1000 - 5P\)</span> <em>(Donde <span class="arithmatex">\(P\)</span> es el precio y <span class="arithmatex">\(Q\)</span> es la cantidad)</em></li>
+<li><strong>Función de Oferta:</strong> <span class="arithmatex">\(Q_s = -200 + 10P\)</span></li>
+</ul>
+<p><strong>Paso 1: Encontrar el precio y cantidad de equilibrio.</strong>
+Para hallar el equilibrio, igualamos ambas ecuaciones ( <span class="arithmatex">\(Q_d = Q_s\)</span> ):</p>
+<div class="arithmatex">\[1000 - 5P = -200 + 10P\]</div>
+<div class="arithmatex">\[1000 + 200 = 10P + 5P\]</div>
+<div class="arithmatex">\[1200 = 15P\]</div>
+<p><strong>Precio de equilibrio (<span class="arithmatex">\(P^*\)</span>) = 80</strong></p>
+<p><strong>Paso 2: Encontrar la cantidad de equilibrio.</strong>
+Sustituimos <span class="arithmatex">\(P = 80\)</span> en cualquiera de las ecuaciones. Usamos la de demanda:</p>
+<div class="arithmatex">\[Q_d = 1000 - 5(80)\]</div>
+<div class="arithmatex">\[Q_d = 1000 - 400\]</div>
+<p><strong>Cantidad de equilibrio (<span class="arithmatex">\(Q^*\)</span>) = 600</strong></p>
+<p><em>Interpretación:</em> En este mercado, si el precio de un Smartwatch es de 80, se producirán y venderán exactamente 600 unidades. No habrá sobrantes. Si el precio fuera de 100, <span class="arithmatex">\(Q_d\)</span> sería 500 y <span class="arithmatex">\(Q_s\)</span> sería 800, creándose un excedente de 300 relojes que las tiendas no podrían vender, obligando a los fabricantes a bajar el precio hacia los 80.</p>
+<hr />
+<h2>Segundo ejercicio: el efecto de un impuesto</h2>
+<p>Volvamos al mercado de Smartwatches, pero ahora el gobierno grava cada unidad vendida con un
+<strong>impuesto específico de $15</strong> que debe pagar el productor.</p>
+<ul>
+<li>Demanda: <span class="arithmatex">\(Q_d = 1000 - 5P\)</span></li>
+<li>Oferta original: <span class="arithmatex">\(Q_s = -200 + 10P\)</span></li>
+</ul>
+<p><strong>Paso 1 — ¿Qué le pasa a la oferta?</strong></p>
+<p>El productor necesita recibir $15 más por unidad para estar igual de dispuesto a producir. Si
+antes ofrecía según el precio <span class="arithmatex">\(P\)</span>, ahora lo hace según el precio que efectivamente le queda,
+<span class="arithmatex">\(P - 15\)</span>:</p>
+<div class="arithmatex">\[Q_s^{imp} = -200 + 10(P - 15) = -200 + 10P - 150 = -350 + 10P\]</div>
+<p>La curva de oferta <strong>se desplaza a la izquierda</strong>: a cualquier precio se ofrece menos.</p>
+<p><strong>Paso 2 — Nuevo equilibrio</strong></p>
+<div class="arithmatex">\[1000 - 5P = -350 + 10P\]</div>
+<div class="arithmatex">\[1350 = 15P \Longrightarrow P^* = 90\]</div>
+<div class="arithmatex">\[Q^* = 1000 - 5(90) = 550\]</div>
+<p><strong>Paso 3 — ¿Quién paga realmente el impuesto?</strong></p>
+<p>Aquí está la parte que sorprende a todo el mundo. El impuesto lo <em>entrega al fisco</em> el
+productor, pero el peso económico se reparte:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Antes</th>
+<th>Después</th>
+<th>Diferencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precio que paga el consumidor</td>
+<td>80</td>
+<td><strong>90</strong></td>
+<td>+10</td>
+</tr>
+<tr>
+<td>Precio que recibe el productor</td>
+<td>80</td>
+<td>$90 - 15 = $ <strong>75</strong></td>
+<td>−5</td>
+</tr>
+<tr>
+<td>Cantidad de equilibrio</td>
+<td>600</td>
+<td><strong>550</strong></td>
+<td>−50</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El consumidor absorbe $10 de los $15 (67 %) y el productor solo $5 (33 %)</strong>, aunque la ley
+diga que el impuesto es &ldquo;del productor&rdquo;.</p>
+<p><strong>Paso 4 — Recaudación y pérdida de eficiencia</strong></p>
+<div class="arithmatex">\[\text{Recaudación} = 15 \times 550 = \$8{,}250\]</div>
+<p>Pero se dejaron de vender 50 unidades que antes sí se intercambiaban. Esas transacciones
+generaban valor para ambas partes y ya no ocurren: es la <strong>pérdida de eficiencia</strong>
+(<em>deadweight loss</em>), el área del triángulo entre ambas curvas:</p>
+<div class="arithmatex">\[DWL = \frac{1}{2} \times 15 \times 50 = \$375\]</div>
+<div class="admonition tip">
+<p class="admonition-title">La regla de la incidencia fiscal</p>
+<p><strong>El lado del mercado más inelástico soporta la mayor parte del impuesto.</strong></p>
+<p>Aquí la demanda (pendiente <span class="arithmatex">\(-5\)</span>) es menos sensible al precio que la oferta (pendiente
+<span class="arithmatex">\(+10\)</span>), así que los consumidores cargan con la mayor parte. Es exactamente por eso que los
+gobiernos gravan tabaco, alcohol y combustibles: su demanda es muy inelástica, así que
+recaudan mucho y la cantidad apenas cae.</p>
+<p>Y funciona igual al revés: en un mercado laboral donde la oferta de trabajo es inelástica,
+las contribuciones &ldquo;del empleador&rdquo; acaban pagándolas los trabajadores vía salarios más bajos.</p>
+</div>
+<hr />
+<h2>Errores frecuentes en este tema</h2>
+<p>Antes de pasar a la sesión 4, revisa que no estés cometiendo ninguno de estos:</p>
+<ol>
+<li><strong>Confundir el eje de la gráfica con el de las ecuaciones.</strong> En economía, por convención
+   histórica de Marshall, el <strong>precio va en el eje vertical</strong> aunque sea la variable
+   independiente. Al despejar <span class="arithmatex">\(P\)</span> de <span class="arithmatex">\(Q_d = 1000 - 5P\)</span> obtienes <span class="arithmatex">\(P = 200 - Q/5\)</span>: esa es la
+   forma que grafica.</li>
+<li><strong>Olvidar comprobar el resultado en la otra ecuación.</strong> Si sustituyes <span class="arithmatex">\(P^*\)</span> en la demanda y
+   en la oferta y no da lo mismo, hay un error aritmético. Es una comprobación gratis.</li>
+<li><strong>Dar cantidades negativas por válidas.</strong> La oferta <span class="arithmatex">\(Q_s = -200 + 10P\)</span> solo tiene sentido
+   económico si <span class="arithmatex">\(P \ge 20\)</span>; por debajo de ese precio ningún productor entra al mercado.</li>
+<li><strong>Tratar un cambio de precio como desplazamiento.</strong> Si lo único que cambió es el precio del
+   propio bien, es un <strong>movimiento</strong> sobre la curva, no un desplazamiento. Repasa la sesión 2.</li>
+<li><strong>Sumar mal las elasticidades del impuesto.</strong> El impuesto desplaza la curva <strong>verticalmente</strong>
+   en el monto del impuesto, no horizontalmente.</li>
+</ol>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 38 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: La trampa de los Múltiplos Cíclicos (El caso Petrolero)</h2>
+<p><em>Eres analista de equity cubriendo el sector energético (petróleo). Estamos en el pico de la crisis del petróleo (ej. petróleo a $120 el barril).</em></p>
+<p>Miras a &ldquo;DrillOil Inc.&rdquo;, una empresa sólida. Su acción está a $100. Sus utilidades netas últimos 12 meses (LTM) son de $20 por acción. </p>
+<ul>
+<li><strong>Cálculo del P/E (LTM):</strong> $100 / $20 = <strong>5.0x</strong>. </li>
+</ul>
+<p>El equipo de ventas de tu banco dice: <em>&ldquo;¡Compremos DrillOil! El sector transa a 15x, y DrillOil está a 5x. Es una ganga nunca vista&rdquo;</em>.</p>
+<p><strong>Tu Análisis Profesional (Cyclical Trap):</strong>
+Detienes la orden de compra. Las empresas de commodities son altamente cíclicas. Su utilidad masiva hoy ($20/acción) se debe al pico anómalo del precio del petróleo. Pero los mercados son miradores hacia el futuro (forward-looking). El mercado sabe que el petróleo caerá a $60 el barril el próximo año, y las utilidades de DrillOil colapsarán a $2 por acción.</p>
+<ul>
+<li><strong>Cálculo del P/E Forward (Año que viene):</strong> $100 / $2 = <strong>50.0x</strong>. </li>
+<li>¡DrillOil no estaba barata a 5x! Era extremadamente cara a 50x basada en el futuro. Usar múltiplos LTM (Trailing) en industrias cíclicas es una trampa mortal. Debes usar siempre múltiplos <strong>Forward ( NTM - Next Twelve Months)</strong>.</li>
+</ul>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 38</h2>
+<p><strong>A. Lectura y Práctica Obligatoria:</strong></p>
+<ul>
+<li><em>Investment Banking: Valuation, Leveraged Buyouts, and Mergers and Acquisitions</em> (Rosenbaum &amp; Pearl) - Capítulo sobre Comparable Company Analysis (Comps).</li>
+<li><em>Práctica en Excel:</em> Descarga los balances de 3 bancos locales. Calcula su P/B y EV/EBITDA para ver cuál es el mejor valorado de la manada.</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>¿Por qué el múltiplo P/E (Precio / Utilidad) es prácticamente inútil para valuar una startup de tecnología en etapa Serie A que tiene altísimos ingresos pero Utilidad Neta negativa (porque gasta todo en I+D y marketing)?</li>
+<li>Explica por qué los &ldquo;Transaction Comps&rdquo; (Precedentes de M&amp;A) suelen tener múltiplos matemáticamente más altos que los &ldquo;Trading Comps&rdquo; (empresas cotizadas en bolsa).</li>
+<li>Si una empresa química es muy intensiva en capital (capex masivo) y otra empresa de software (no tiene capex), ¿por qué el múltiplo EV/EBITDA puede dar una comparación engañosa entre ambas?</li>
+</ol>
+<p><strong>C. Ejercicio Práctico a entregar:</strong>
+Tienes las siguientes cuatro empresas. Tu tarea es recomendar cuál de ellas es la <strong>más barata</strong> basada en los múltiplos adjuntos y la historia financiera. (Pista: Busca la empresa cuyos múltiplos bajos son justificados por bajo crecimiento o alto riesgo, y descarta la ganga aparente).</p>
+<ul>
+<li><strong>Empresa A:</strong> P/E = 5x. EV/EBITDA = 3x. P/S = 0.5x. <em>(Una aerolínea en peligro de quiebra; alta deuda, márgenes decrecientes).</em></li>
+<li><strong>Empresa B:</strong> P/E = 25x. EV/EBITDA = 15x. P/S = 8x. <em>(Una empresa SaaS de software B2B; crecimiento del 40% anual, márgenes netos del 30%).</em></li>
+<li><strong>Empresa C:</strong> P/E = 10x. EV/EBITDA = 6x. P/S = 1.2x. <em>(Un banco comercial maduro; crecimiento del 5% anual, ROE del 12%).</em></li>
+<li><strong>Empresa D:</strong> P/E = 8x. EV/EBITDA = 5x. P/S = 0.8x. <em>(Un supermercado maduro; crecimiento del 3% anual, pero ROTACIÓN de activos altísima).</em></li>
+</ul>
+<p>Redacta un breve informe (1 párrafo) identificando cuál de las cuatro empresas constituye la mejor oportunidad de inversión (Value Opportunity) justificando por qué su múltiplo, a pesar de no ser el más bajo de todos, refleja una buena relación riesgo/retorno.</p>
+<details class="success">
+<summary>Solución orientativa del Ejercicio C</summary>
+<p><strong>Recomendación: Empresa B (SaaS B2B).</strong></p>
+<blockquote>
+<p>La Empresa A es la clásica <strong>trampa de valor</strong>: sus múltiplos (P/E 5x,
+EV/EBITDA 3x) no son una ganga sino el descuento que exige el mercado por una
+aerolínea sobreendeudada con márgenes en deterioro y riesgo real de quiebra —
+un P/E bajo sobre utilidades que están por desaparecer no significa nada, y su
+EV/EBITDA de 3x resulta especialmente engañoso porque el EV ya incorpora una
+deuda que podría llevarse todo el patrimonio. Las Empresas C y D son negocios
+sanos pero maduros, correctamente valorados: con crecimientos del 5 % y 3 %,
+sus PEG de 2.0x y 2.7x indican que se paga un precio justo, sin margen de
+seguridad ni catalizador que reevalúe el múltiplo. <strong>La Empresa B, pese a tener
+los múltiplos más altos del grupo, ofrece la mejor relación riesgo/retorno:</strong>
+su PEG de <span class="arithmatex">\(25/40 = \mathbf{0.63}\)</span> —muy por debajo del umbral de 1.0 que
+Peter Lynch consideraba atractivo— significa que se paga menos de un punto de
+múltiplo por cada punto de crecimiento. Con un margen neto del 30 % y el modelo
+SaaS de ingresos recurrentes, alta retención y márgenes brutos elevados, ese
+crecimiento del 40 % es además de calidad y razonablemente predecible. A 25x,
+el múltiplo no es caro: es <strong>barato en relación con lo que la empresa crece</strong>.</p>
+</blockquote>
+<p><strong>El razonamiento cuantitativo detrás</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Empresa</th>
+<th>P/E</th>
+<th>Crecimiento</th>
+<th><strong>PEG</strong></th>
+<th>Veredicto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A — Aerolínea</td>
+<td>5x</td>
+<td>negativo</td>
+<td>n/a</td>
+<td><strong>Trampa de valor</strong></td>
+</tr>
+<tr>
+<td><strong>B — SaaS</strong></td>
+<td>25x</td>
+<td>40 %</td>
+<td><strong>0.63</strong></td>
+<td><strong>Mejor riesgo/retorno</strong></td>
+</tr>
+<tr>
+<td>C — Banco</td>
+<td>10x</td>
+<td>5 %</td>
+<td>2.00</td>
+<td>Precio justo</td>
+</tr>
+<tr>
+<td>D — Supermercado</td>
+<td>8x</td>
+<td>3 %</td>
+<td>2.67</td>
+<td>Precio justo</td>
+</tr>
+</tbody>
+</table></div>
+<div class="arithmatex">\[PEG = \frac{P/E}{\text{Tasa de crecimiento (\%)}}\]</div>
+<p><strong>Por qué A es una trampa y no una oportunidad</strong></p>
+<p>Un múltiplo bajo es <strong>información</strong>, no una oferta. El mercado descuenta:</p>
+<ul>
+<li><strong>Márgenes decrecientes</strong> → la &ldquo;E&rdquo; del P/E se contraerá, y con ella el
+  múltiplo aparentemente barato subirá solo.</li>
+<li><strong>Alta deuda</strong> → en una aerolínea en dificultades, el valor residual del
+  patrimonio puede ser <strong>cero</strong> tras pagar a los acreedores, por mucho EBITDA
+  que genere.</li>
+<li><strong>Ciclicidad extrema</strong> → es exactamente la trampa del caso petrolero de esta
+  misma semana: múltiplos LTM engañosos en el pico del ciclo.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Cómo distinguir una ganga de una trampa</p>
+<p>La pregunta correcta nunca es <em>&ldquo;¿cuál tiene el múltiplo más bajo?&rdquo;</em> sino
+<strong>&ldquo;¿está el múltiplo bajo justificado por los fundamentales?&rdquo;</strong>.</p>
+<p>Cuatro comprobaciones antes de comprar algo &ldquo;barato&rdquo;:</p>
+<ol>
+<li><strong>¿Por qué está barato?</strong> Si la respuesta es &ldquo;deuda, márgenes en caída,
+   disrupción del modelo de negocio&rdquo;, el mercado tiene razón.</li>
+<li><strong>¿Qué &ldquo;E&rdquo; estoy usando?</strong> Múltiplos <strong>forward (NTM)</strong>, nunca <em>trailing</em>
+   (LTM), sobre todo en sectores cíclicos.</li>
+<li><strong>¿Hay un catalizador?</strong> Sin un evento que corrija la percepción —cambio
+   de gestión, venta de una división, fin del ciclo— una acción barata puede
+   seguir barata durante años. <em>Dead money</em>.</li>
+<li><strong>¿Es comparable el comparable?</strong> El EV/EBITDA castiga sistemáticamente a
+   las empresas intensivas en capital: el EBITDA ignora el CapEx, así que
+   una química con inversión masiva y una SaaS sin ella <strong>no son comparables
+   con ese múltiplo</strong>. Para la química conviene EV/EBIT o EV/FCF.</li>
+</ol>
+<p>La valuación relativa nunca decide sola: <strong>contrástala siempre con un DCF</strong>
+(Semana 37). Si ambos métodos apuntan al mismo lado, la tesis es sólida.</p>
+</div>
+</details>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

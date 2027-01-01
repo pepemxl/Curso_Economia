@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 24 · Sesión 2: Profundización</h1>
+<h2>4. El Costo del Patrimonio (<span class="arithmatex">\(r_e\)</span>) y el CAPM</h2>
+<p>Calcular el costo de la deuda es fácil (solo miras el contrato del banco). Pero, ¿cuál es el costo del dinero de los accionistas? No hay contrato. Se usa el <strong>CAPM</strong> (Capital Asset Pricing Model), desarrollado por William Sharpe (Premio Nobel de Economía).</p>
+<ul>
+<li><strong>Fórmula del CAPM:</strong>
+  $$ r_e = R_f + \beta \times (E(R_m) - R_f) $$</li>
+</ul>
+<p><strong>Desglossando la fórmula:</strong></p>
+<ol>
+<li><strong><span class="arithmatex">\(R_f\)</span> (Tasa Libre de Riesgo):</strong> El retorno del activo más seguro del mundo (generalmente el Bono del Tesoro de EE. UU. a 10 años). Aprox. 4%. Es el rendimiento mínimo que un inversor exige solo por apartar su dinero del mercado.</li>
+<li><strong><span class="arithmatex">\((E(R_m) - R_f)\)</span> (Prima por Riesgo de Mercado):</strong> El retorno extra que el inversor exige por invertir en la bolsa de valores en lugar del bono seguro. Suele rondar el 5% al 7%.</li>
+<li><strong><span class="arithmatex">\(\beta\)</span> (Beta):</strong> Es la <strong>medida de riesgo sistemático</strong> (no diversificable). Indica qué tan volátil es la acción respecto al mercado global.</li>
+<li><span class="arithmatex">\(\beta = 1.0\)</span>: La acción se mueve igual que el mercado.</li>
+<li><span class="arithmatex">\(\beta = 1.5\)</span>: Si el mercado sube 10%, la acción sube 15%. (Alto riesgo). (Vimos cómo calcularlo por regresión lineal en la Semana 16).</li>
+<li><span class="arithmatex">\(\beta = 0.5\)</span>: La acción se mueve a la mitad que el mercado. (Bajo riesgo, empresas defensivas).</li>
+</ol>
+<blockquote>
+<p><strong>💥 Impacto Financiero:</strong> El CAPM codifica la regla de oro de las finanzas: <em>&ldquo;A mayor riesgo, mayor rendimiento exigido&rdquo;</em>. Una empresa tecnológica volátil con <span class="arithmatex">\(\beta = 1.5\)</span> tendrá un Costo de Patrimonio altísimo (ej. 14%). Por eso, las startups de tecnología no pueden jugar en modelos de bajo retorno; matemáticamente, destruirían valor.</p>
+</blockquote>
+<hr />
+<h2>5. La Ecuación Maestra del WACC</h2>
+<p>Integramos todo en la fórmula final:</p>
+<div class="arithmatex">\[ WACC = \left( \frac{E}{V} \times r_e \right) + \left( \frac{D}{V} \times r_d \times (1 - T) \right) \]</div>
+<ul>
+<li><span class="arithmatex">\(E/V\)</span>: Porcentaje del capital que proviene de los accionistas.</li>
+<li><span class="arithmatex">\(D/V\)</span>: Porcentaje del capital que proviene de la deuda.</li>
+</ul>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

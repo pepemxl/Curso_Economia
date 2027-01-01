@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 7 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>6. Análisis de Caso: Reconociendo el gasto vs. Activar el costo (El Veredicto de un Auditor)</h2>
+<p><em>Imagina que eres auditor financiero revisando los Estados Financieros de un fabricante antes de que salga a bolsa (IPO).</em></p>
+<p>La empresa, para impresionar a los inversores y mostrar altos beneficios este año, decidió anotar los <span class="arithmatex">\(\$5\)</span> millones que gastó en investigación y desarrollo (I+D) de un nuevo medicamento como un <strong>Activo</strong> en su balance, argumentando que &ldquo;es una inversión que dará frutos el próximo año&rdquo;.
+Al ponerlo como Activo, este gasto no afectó las utilidades de este año (no se registró como Gasto).</p>
+<p><strong>Tu análisis contable (consecuencia financiera directa):</strong>
+La normativa contable internacional (NIIF/IFRS o US GAAP) es estricta en esto: el dinero gastado en I+D con resultados inciertos <strong>debe reconocerse como Gasto inmediatamente</strong> (disminuyendo las utilidades del año), a menos que cumpla criterios específicos y demostrables para ser &ldquo;capitalizado&rdquo; (activado).
+La empresa está incumpliendo la <em>Partida Doble correcta</em>. Al clasificar un gasto como Activo, están inflando artificialmente sus Activos y sus Utilidades Retenidas (Patrimonio). Esto se llama <strong>&ldquo;Maquillaje Contable&rdquo;</strong> o <em>Earnings Management</em>.</p>
+<p><strong>Acción:</strong> Como analista, debes hacer un <strong>Ajuste Contable</strong> en tu propio modelo en Excel: sacar esos <span class="arithmatex">\(\$5\)</span> millones del Activo, meterlos como Gasto en el Estado de Resultados, recalcular el Impuesto a pagar, y ajustar el Patrimonio hacia la baja. Recalculas el Valor de la empresa y, sorprendentemente, ya no parece tan rentable. Acabas de evadir una trampa de inversión gracias al entendimiento de la partida doble.</p>
+<hr />
+<h2>7. Tareas y Evaluación de la Semana 7</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li>Warren, Reeve, Duchac. <em>Contabilidad Financiera</em> (Capítulos 1 y 2). O cualquier manual introductorio de NIIF (Normas Internacionales de Información Financiera) sobre el Marco Conceptual.</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Describe la diferencia fundamental entre un Activo y un Gasto. ¿Por qué el efectivo que pagas por un local comercial se activa, pero el efectivo que pagas por la campaña publicitaria de ese mes se gasta?</li>
+<li>En tus propias palabras, ¿por qué el sistema de &ldquo;Partida Doble&rdquo; es un mecanismo de control y prevención de fraude en comparación con un sistema de &ldquo;partida simple&rdquo; (donde solo anotas lo que entra y lo que sale de la caja)?</li>
+</ol>
+<p><strong>C. Ejercicio Práctico (Libro Diario) a entregar:</strong>
+Eres el contador de la panadería &ldquo;Sweet Crumb&rdquo;. En el primer mes de operaciones ocurren 4 transacciones. Por favor:</p>
+<ol>
+<li>Escribe en formato Libro Diario (Débitos y Créditos) cada una, garantizando que cuadren.</li>
+<li>Al final, comprueba que la Ecuación Contable <span class="arithmatex">\(A = P + E\)</span> siga siendo cierta. Muéstrame el total de Activos, total de Pasivos y total de Patrimonio.</li>
+</ol>
+<p><em>Las transacciones son:</em></p>
+<ol>
+<li>Los dueños aportan <span class="arithmatex">\(\$20,000\)</span> en efectivo.</li>
+<li>Compran hornos industriales por <span class="arithmatex">\(\$8,000\)</span>, pagando <span class="arithmatex">\(\$3,000\)</span> en efectivo y dejando el resto a crédito (deuda).</li>
+<li>Compran harina y azúcar (inventario) por <span class="arithmatex">\(\$2,000\)</span> en efectivo.</li>
+<li>Pagan <span class="arithmatex">\(\$1,000\)</span> de la deuda que tenían pendiente con los hornos, usando efectivo.</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Libro Diario de &ldquo;Sweet Crumb&rdquo;</strong></p>
+<p><em>Asiento 1 — Aporte de los dueños</em></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Débito</th>
+<th>Crédito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Efectivo (Activo)</td>
+<td>20,000</td>
+<td></td>
+</tr>
+<tr>
+<td>Capital Social (Patrimonio)</td>
+<td></td>
+<td>20,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Asiento 2 — Compra de hornos ($8,000: $3,000 al contado, $5,000 a crédito)</em></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Débito</th>
+<th>Crédito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maquinaria y Equipo (Activo)</td>
+<td>8,000</td>
+<td></td>
+</tr>
+<tr>
+<td>Efectivo (Activo)</td>
+<td></td>
+<td>3,000</td>
+</tr>
+<tr>
+<td>Cuentas por Pagar (Pasivo)</td>
+<td></td>
+<td>5,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Asiento 3 — Compra de inventario al contado</em></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Débito</th>
+<th>Crédito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inventario (Activo)</td>
+<td>2,000</td>
+<td></td>
+</tr>
+<tr>
+<td>Efectivo (Activo)</td>
+<td></td>
+<td>2,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Asiento 4 — Pago parcial de la deuda</em></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Débito</th>
+<th>Crédito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cuentas por Pagar (Pasivo)</td>
+<td>1,000</td>
+<td></td>
+</tr>
+<tr>
+<td>Efectivo (Activo)</td>
+<td></td>
+<td>1,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>En los cuatro asientos, <strong>Débitos = Créditos</strong>. ✓</p>
+<p><strong>2. Comprobación de la Ecuación Contable</strong></p>
+<p>Saldo final del Efectivo: <span class="arithmatex">\(20{,}000 - 3{,}000 - 2{,}000 - 1{,}000 = 14{,}000\)</span></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Cuenta</th>
+<th>Saldo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ACTIVO</strong></td>
+<td>Efectivo</td>
+<td>14,000</td>
+</tr>
+<tr>
+<td></td>
+<td>Inventario</td>
+<td>2,000</td>
+</tr>
+<tr>
+<td></td>
+<td>Maquinaria y Equipo</td>
+<td>8,000</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total Activo</strong></td>
+<td><strong>24,000</strong></td>
+</tr>
+<tr>
+<td><strong>PASIVO</strong></td>
+<td>Cuentas por Pagar (<span class="arithmatex">\(5{,}000 - 1{,}000\)</span>)</td>
+<td>4,000</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total Pasivo</strong></td>
+<td><strong>4,000</strong></td>
+</tr>
+<tr>
+<td><strong>PATRIMONIO</strong></td>
+<td>Capital Social</td>
+<td>20,000</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total Patrimonio</strong></td>
+<td><strong>20,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="arithmatex">\[A = P + E \Longrightarrow 24{,}000 = 4{,}000 + 20{,}000 \quad ✓\]</div>
+<div class="admonition tip">
+<p class="admonition-title">Lo que hay que notar</p>
+<p><strong>Ninguna de las 4 transacciones tocó el Estado de Resultados.</strong> No hubo
+ventas ni gastos: solo se movieron activos, pasivos y capital. Es el error
+clásico del principiante — pensar que &ldquo;pagar&rdquo; es un gasto. Comprar un horno
+de <span class="arithmatex">\(\$8{,}000\)</span> no es un gasto de <span class="arithmatex">\(\$8{,}000\)</span>; es cambiar efectivo por otro
+activo. El gasto llegará poco a poco, vía <strong>depreciación</strong> (Semana 8).</p>
+<p>Fíjate también en el asiento 4: pagar deuda <strong>reduce activo y pasivo por
+igual</strong> (<span class="arithmatex">\(-1{,}000\)</span> y <span class="arithmatex">\(-1{,}000\)</span>), así que la ecuación sigue cuadrando y el
+patrimonio no se mueve.</p>
+</div>
+</details>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

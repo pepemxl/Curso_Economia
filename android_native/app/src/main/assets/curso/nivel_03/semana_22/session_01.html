@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 22 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Descomponer el ROE (Return on Equity) utilizando el modelo Dupont de 3 pasos para entender el <em>motor real</em> de la rentabilidad.</li>
+<li>Entender la diferencia fundamental entre Utilidad Contable, EBITDA y Flujo de Caja Libre (FCF).</li>
+<li>Calcular el Flujo de Caja Libre de la Firma (FCFF) y el Flujo de Caja Libre del Accionista (FCFE).</li>
+<li>Identificar las trampas mortales de usar el EBITDA como métrica de valuación.</li>
+</ul>
+<hr />
+<h2>2. El Análisis Dupont: Destrozando el ROE</h2>
+<p>En la Semana 21 vimos que el ROE = Utilidad Neta / Patrimonio. Si dos empresas tienen un ROE del 15%, ¿son igual de buenas? ¡No! El <em>cómo</em> llegaron a ese 15% lo cambia todo. El Análisis Dupont descompone el ROE en 3 motores:</p>
+<div class="arithmatex">\[ ROE = \left( \text{Margen de Utilidad Neta} \right) \times \left( \text{Rotación de Activos} \right) \times \left( \text{Multiplicador del Capital} \right) \]</div>
+<ol>
+<li><strong>Margen de Utilidad Neta (Utilidad Neta / Ventas):</strong> Mide eficiencia operativa y control de costos. <em>(Ej. Una empresa de lujo como Rolex tiene márgenes altísimos).</em></li>
+<li><strong>Rotación de Activos (Ventas / Activos Totales):</strong> Mide eficiencia en el uso de los activos para generar ventas. <em>(Ej. Un supermercado como Walmart tiene márgenes bajísimos, pero rota su inventario decenas de veces al año, por eso su ROE es alto).</em></li>
+<li><strong>Multiplicador del Capital (Activos Totales / Patrimonio):</strong> Mide el <strong>apalancamiento financiero</strong>. Cuánta deuda usa la empresa para comprar activos. <em>(Ej. Un banco tiene un multiplicador altísimo porque trabaja casi 100% con dinero de los depositantes, no de sus accionistas).</em></li>
+</ol>
+<blockquote>
+<p><strong>💥 Impacto Financiero:</strong> Si el ROE de una empresa subió del 10% al 15% solo porque el Multiplicador del Capital subió (pidió mucha deuda), el riesgo de quiebra de la empresa ha aumentado exponencialmente. El modelo Dupont desenmascara el crecimiento artificial por deuda vs. el crecimiento orgánico real.</p>
+</blockquote>
+<hr />
+<h2>3. El EBITDA (La métrica glitter de Wall Street)</h2>
+<p>EBITDA significa <em>Earnings Before Interest, Taxes, Depreciation and Amortization</em> (Utilidad antes de intereses, impuestos, depreciación y amortización).</p>
+<ul>
+<li><strong>Fórmula:</strong> <span class="arithmatex">\(EBITDA = Utilidad \text{ Neta} + Intereses + Impuestos + Depreciación + Amortización\)</span></li>
+<li><strong>Por qué se usa:</strong> Elimina el efecto de la estructura de capital (intereses), los impuestos (que varían por país) y los &ldquo;gastos no desembolsables&rdquo; (depreciación). Sirve para comparar empresas del mismo sector en diferentes países.</li>
+<li><strong>El Gran Peligro:</strong> Warren Buffett odia el EBITDA. La depreciación y la amortización <em>no son salida de efectivo hoy</em>, pero la maquinaria se desgasta y tendrás que reponerla mañana. Ignorar la depreciación es ignorar el gasto más real de una empresa industrial.</li>
+</ul>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

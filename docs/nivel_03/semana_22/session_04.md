@@ -7,9 +7,9 @@ La empresa presume en sus presentaciones de titulares: *"Generamos un EBITDA ré
 
 **Tu Autopsia Financiera:**
 1. **La trampa del EBITDA:** Una empresa de telecom requiere laying miles de kilómetros de cable de fibra óptica y construir torres celulares cada año para seguir compitiendo. Ese desgaste es "Depreciación". El EBITDA lo ignora.
-2. **La Realidad del FCF:** Tomas el EBITDA de $10,000M. Le restas impuestos ( aprox $2,000M). Le restas el **CapEx** requerido para mantener la red viva y expandirla ($5,000M). Le restas aumento en capital de trabajo ($500M). 
-3. **El Resultado:** El FCFF real es de solo $2,500M. 
-4. **El Verdicto:** Si la empresa paga $4,000M en dividendos (basándose en su EBITDA), destruirá su flujo de caja. Tendrá que emitir más deuda ($1,500M) para pagar el dividendo que prometió. Rápidamente, advertimos a los tenedores de bonos que el dividendo es suicida y la calificación crediticia de la empresa debe ser degradada a "Bonos Basura" (High Yield/Junk).
+2. **La Realidad del FCF:** Tomas el EBITDA de \$10,000M. Le restas impuestos ( aprox \$2,000M). Le restas el **CapEx** requerido para mantener la red viva y expandirla (\$5,000M). Le restas aumento en capital de trabajo (\$500M). 
+3. **El Resultado:** El FCFF real es de solo \$2,500M. 
+4. **El Verdicto:** Si la empresa paga \$4,000M en dividendos (basándose en su EBITDA), destruirá su flujo de caja. Tendrá que emitir más deuda ($1,500M) para pagar el dividendo que prometió. Rápidamente, advertimos a los tenedores de bonos que el dividendo es suicida y la calificación crediticia de la empresa debe ser degradada a "Bonos Basura" (High Yield/Junk).
 
 ---
 
@@ -36,7 +36,7 @@ La empresa "LogisticsPro" reporta su año fiscal:
 
 Contesta:
 1. **Análisis Dupont:** Usa los datos (Ventas, Utilidad Neta, Activos Totales, Patrimonio) para calcular los 3 componentes del modelo Dupont y comprueba que el ROE final es del 30%. (Muestra las 3 multiplicaciones).
-2. **Cálculo de FCFF:** Usando el EBITDA de $600k, Depreciación de $100k, y asumiendo que el EBIT es de $500k. Calcula el NOPAT ($EBIT \times (1 - 0.25)$). 
+2. **Cálculo de FCFF:** Usando el EBITDA de \$600k, Depreciación de \$100k, y asumiendo que el EBIT es de \$500k. Calcula el NOPAT ($EBIT \times (1 - 0.25)$). 
 3. Si la empresa tuvo un CapEx de $150,000 y un aumento en capital de trabajo de $50,000, ¿cuál es el Flujo de Caja Libre de la Firma (FCFF)? Muestra el desglose paso a paso.
 
 ??? success "Solución del Ejercicio C"

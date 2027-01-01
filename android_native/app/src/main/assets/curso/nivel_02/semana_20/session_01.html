@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 20 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Comprender la diferencia fundamental entre Sensibilidad, Escenarios y Simulación.</li>
+<li>Dominar las Tablas de Datos (Data Tables) en Excel para análisis de sensibilidad unidimensionales y bidimensionales.</li>
+<li>Entender la lógica estadística detrás de la Simulación de Monte Carlo.</li>
+<li>Construir un modelo básico de Monte Carlo en Excel combinando el Valor Presente Neto (VNA) con la Distribución Normal (vista en la Semana 15).</li>
+</ul>
+<hr />
+<h2>2. El Análisis de Sensibilidad (Pruebas de Estrés Estáticas)</h2>
+<p>El análisis de sensibilidad responde a la pregunta: <em>&ldquo;Si cambio una sola variable, ¿cuánto se altera mi resultado final (VNA o Utilidad)?&rdquo;</em></p>
+<p><strong>A. Sensibilidad Unidimensional (Una variable):</strong>
+Mide el impacto de una sola variable (ej. Precio de venta) sobre el resultado (ej. VNA). </p>
+<ul>
+<li><em>Ejemplo:</em> Si el precio del producto baja de $10 a $8, ¿el VNA sigue siendo positivo o el proyecto destruye valor?</li>
+</ul>
+<p><strong>B. Sensibilidad Bidimensional (Dos variables - &ldquo;Tablas de Datos&rdquo;):</strong>
+Es la herramienta más usada en presentaciones a directivos. Muestra una matriz (una cuadrícula) donde cruzas dos variables simultáneamente.</p>
+<ul>
+<li><em>Ejemplo:</em> Eje horizontal: Tasa de descuento (WACC) del 8% al 12%. Eje vertical: Tasa de crecimiento de ventas del 0% al 10%. En el cruce de cada fila y columna, Excel calcula automáticamente el VNA resultante.<blockquote>
+<p><strong>💥 Cómo hacerlo en Excel:</strong> Usas la herramienta <em>Datos &gt; Análisis de hipótesis &gt; Tabla de datos</em>. Seleccionas la fila de tasas y la columna de crecimientos, y Excel rellena la matriz entera en un segundo. (Esto evita tener que reescribir la fórmula VNA 50 veces).</p>
+</blockquote>
+</li>
+</ul>
+<hr />
+<h2>3. La Simulación de Monte Carlo (Riesgo Probabilístico)</h2>
+<p>El problema del Análisis de Sensibilidad es que asume que las variables son seguros (&ldquo;cambia el precio a $8 y mira qué pasa&rdquo;). En la vida real, el precio puede ser $8.50, $9.10, $7.20, etc. Hay infinitas posibilidades.</p>
+<p>Monte Carlo es una técnica matemática que <strong>simula miles de escenarios posibles al azar</strong>, basándose en las probabilidades estadísticas de cada variable (usando la Distribución Normal o la Triangular), para darte un rango de resultados y la probabilidad de que tu proyecto sea exitoso.</p>
+<p><strong>La Lógica de Monte Carlo:</strong></p>
+<ol>
+<li>Defines una variable (Ej. Precio de venta: Media = $10, Desviación Estándar = $1).</li>
+<li>Le pides a Excel que genere un <strong>número aleatorio</strong> que siga esa distribución.</li>
+<li>Calculas el VNA del proyecto usando ese número aleatorio.</li>
+<li>Repites este proceso <strong>1,000 o 10,000 veces</strong>.</li>
+<li>Al final, puedes decir: <em>&ldquo;De 10,000 simulaciones, el proyecto tuvo un VNA positivo en el 85% de los casos. Hay un 15% de probabilidad de pérdida&rdquo;</em>.</li>
+</ol>
+<figure>
+  <img alt="El VAN medio es positivo, pero el 45 % de los escenarios pierde dinero: lo que el análisis determinista oculta" src="../../images/montecarlo_van.webp" />
+<br />
+<figcaption>El VAN medio es positivo, pero el 45 % de los escenarios pierde dinero: lo que el análisis determinista oculta</figcaption>
+</figure>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

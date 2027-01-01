@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 30 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Comprender la utilidad de los derivados como herramientas de cobertura y apalancamiento.</li>
+<li>Diferenciar entre Forwards (OTC) y Futuros (Bolsa organizada).</li>
+<li>Dominar la mecánica de las Opciones (Calls y Puts) y el concepto de &ldquo;Prima&rdquo; (Premium).</li>
+<li>Entender cómo funcionan los Swaps y su aplicación en la gestión de deuda corporativa.</li>
+</ul>
+<hr />
+<h2>2. Forwards y Futuros: El Compromiso de Comprar/Vender</h2>
+<p>Ambos son contratos donde dos partes acuerdan comprar/vender un activo en una fecha futura a un precio fijado <strong>hoy</strong>. Eliminan la incertidumbre del precio.</p>
+<p><strong>A. Contratos Forward (OTC - Over The Counter):</strong></p>
+<ul>
+<li>Son privados, personalizados y se firman directamente entre dos empresas (o entre una empresa y un banco).</li>
+<li><em>Ejemplo:</em> Una panadería acuerda con un agricultor comprar 1,000 toneladas de trigo a $200 la tonelada dentro de 6 meses.</li>
+<li><em>Riesgo:</em> <strong>Contraparte</strong>. Si en 6 meses el trigo vale $500, el agricultor pierde mucho y podría negarse a entregarlo o quebrar. Nadie garantiza el contrato.</li>
+</ul>
+<p><strong>B. Contratos de Futuros (Mercado Organizado):</strong></p>
+<ul>
+<li>Son estándar y se negocian en una Bolsa (ej. Chicago Mercantile Exchange - CME).</li>
+<li><strong>La Cámara de Compensación (Clearinghouse):</strong> La bolsa actúa como intermediario. Tú no compras al agricultor, le compras a la bolsa. La bolsa <em>garantiza</em> el contrato.</li>
+<li><strong>Margen (Margin):</strong> Para evitar que la gente quiebre y no pague, la bolsa exige un depósito de garantía (Margen). Si el precio se mueve en tu contra, te hacen un &ldquo;Llamado de Margen&rdquo; (Margin Call) pidiéndote más efectivo ese mismo día. <em>(Veremos esto en el caso práctico).</em></li>
+</ul>
+<hr />
+<h2>3. Opciones: El Derecho, pero no la Obligación</h2>
+<p>Los Forwards y Futuros te obligan a ejecutar la compra, ganes o pierdas. Las <strong>Opciones</strong> son diferentes: te dan el <em>derecho</em> a comprar o vender, pero no la obligación. Para tener este lujo, debes pagar una prima (Premium) upfront.</p>
+<ul>
+<li><strong>Call (Opción de Compra):</strong> Te da el derecho a <strong>comprar</strong> un activo a un precio preestablecido (Strike Price) antes de una fecha (Vencimiento).</li>
+<li>Se compra cuando crees que el precio va a subir.</li>
+<li><strong>Put (Opción de Venta):</strong> Te da el derecho a <strong>vender</strong> un activo a un precio preestablecido.</li>
+<li>Se compra cuando crees que el precio va a bajar (o para proteger tu cartera de acciones).</li>
+</ul>
+<blockquote>
+<p><strong>💥 Impacto Financiero (Asimetría de Retornos):</strong>
+* Si compras una acción a $100 y baja a $0, pierdes $100 (100%).
+* Si compras una Call con Strike a $100 pagando una prima de $5, y la acción baja a $0, solo pierdes $5. Tu pérdida máxima es la prima. Pero si la acción sube a $200, ganas $95 (apalancamiento brutal). Las opciones son el instrumento favorito de los Hedge Funds por esta asimetría matemática.</p>
+</blockquote>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

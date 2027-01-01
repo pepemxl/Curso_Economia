@@ -32,7 +32,7 @@ Calcula el WACC de la minera "GoldRush Inc.":
 * Prima por Riesgo de Mercado ($MRP$): 5.5%
 * Costo de la deuda antes de impuestos ($r_d$): 7%
 * Tasa de Impuestos: 30%
-* Valor de Mercado del Patrimonio ($E$): $400 millones
+* Valor de Mercado del Patrimonio ($E$): \$400 millones
 * Valor de Mercado de la Deuda ($D$): $200 millones
 
 Contesta:

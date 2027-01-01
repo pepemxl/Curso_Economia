@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 3 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Comprender el objetivo de la firma (maximización de beneficios) y la diferencia entre costo económico y costo contable.</li>
+<li>Distinguir entre el corto y el largo plazo, y entender la Ley de Rendimientos Marginales Decrecientes.</li>
+<li>Calcular y graficar los distintos tipos de costos (Fijos, Variables, Marginales, Medios).</li>
+<li>Analizar las 3 estructuras de mercado principales y cómo afectan la estrategia de precios y el valor de la empresa.</li>
+</ul>
+<hr />
+<h2>2. Teoría de la Firma y la Maximización de Beneficios</h2>
+<p>La teoría económica asume que el objetivo principal de una empresa es <strong>maximizar sus beneficios económicos (<span class="arithmatex">\(\pi\)</span>)</strong>.</p>
+<ul>
+<li><strong>Beneficio Económico:</strong> <span class="arithmatex">\(\pi = \text{Ingreso Total (IT)} - \text{Costo Total Económico (CT)}\)</span></li>
+</ul>
+<blockquote>
+<p><strong>⚠️ Aclaración Crucial para Analistas Financieros:</strong>
+* El <strong>Costo Contable</strong> solo incluye gastos explícitos (efectivo pagado por salarios, alquileres, materias primas).
+* El <strong>Costo Económico</strong> incluye los costos explícitos MÁS los <strong>costos de oportunidad</strong> (el retorno que los inversores podrían obtener en otro lugar con el mismo capital y riesgo).
+* Por esto, una empresa puede tener &ldquo;beneficios contables&rdquo; positivos (gana dinero según su estado de resultados) pero &ldquo;beneficios económicos&rdquo; negativos o cero si esa ganancia no supera el costo de capital exigido por sus accionistas. <em>(Este concepto es la base del EVA - Valor Económico Añadido, que veremos en finanzas corporativas).</em></p>
+</blockquote>
+<hr />
+<h2>3. Los Costos de Producción</h2>
+<p>Para producir bienes, las empresas incurren en costos. Debemos diferenciar el corto plazo (donde hay costos fijos) del largo plazo (donde todos los costos son variables).</p>
+<p><strong>A. Tipos de Costos a Corto Plazo:</strong></p>
+<ol>
+<li><strong>Costos Fijos Totales (CFT):</strong> No cambian sin importar el nivel de producción. Ej: El alquiler de una fábrica, los salarios de los ejecutivos. Si produces 0 o 1000 unidades, pagas lo mismo.</li>
+<li><strong>Costos Variables Totales (CVT):</strong> Cambian según el nivel de producción. Ej: Materias primas, empaque, Horas extra.</li>
+<li><strong>Costo Total (CT):</strong> <span class="arithmatex">\(CT = CFT + CVT\)</span></li>
+</ol>
+<p><strong>B. Costos por Unidad (Medios y Marginal):</strong></p>
+<ol>
+<li><strong>Costo Fijo Medio (CFMe):</strong> <span class="arithmatex">\(CFT / Q\)</span>. Disminuye a medida que produces más (se &ldquo;reparte&rdquo; el alquiler entre más unidades).</li>
+<li><strong>Costo Variable Medio (CVMe):</strong> <span class="arithmatex">\(CVT / Q\)</span>.</li>
+<li><strong>Costo Total Medio (CTMe):</strong> <span class="arithmatex">\(CT / Q\)</span>. Es el costo promedio de producir una unidad. Tiene forma de &ldquo;U&rdquo;.</li>
+<li><strong>Costo Marginal (CMg):</strong> El costo de producir <strong>una unidad adicional</strong>. Es la métrica más importante para tomar decisiones. <span class="arithmatex">\(\Delta CT / \Delta Q\)</span>.</li>
+</ol>
+<p><strong>C. La Ley de los Rendimientos Marginales Decrecientes:</strong>
+Agregando unidades adicionales de un insumo variable (trabajadores) a un insumo fijo (una máquina), el producto adicional aportado por cada nuevo trabajador eventualmente disminuirá. </p>
+<ul>
+<li><em>Impacto financiero:</em> Esto hace que el Costo Marginal (CMg) al principio baje (eficiencia) pero luego suba drásticamente (congestión).</li>
+</ul>
+<p><strong>Regla de Oro de la Producción:</strong> El Costo Marginal (CMg) siempre cruza al Costo Total Medio (CTMe) exactamente en su <strong>punto mínimo</strong>. Si el costo de producir el siguiente unit es menor que el promedio, el promedio baja. Si es mayor, el promedio sube.</p>
+<figure>
+  <img alt="El CMg corta al CTMe y al CVMe exactamente en sus mínimos; el óptimo se da donde \(P = CMg\)" src="../../images/costos_produccion.webp" />
+<br />
+<figcaption>El CMg corta al CTMe y al CVMe exactamente en sus mínimos; el óptimo se da donde $P = CMg$</figcaption>
+</figure>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

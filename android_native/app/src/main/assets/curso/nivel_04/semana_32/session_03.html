@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 32 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: El VaR y CVaR de un Portafolio en Excel</h2>
+<p>Gestionas un portafolio de acciones de tecnología valorado en <strong>$10,000,000</strong>. Descargas el historial de los últimos 5 años de retornos diarios. En Excel calculas que la volatilidad diaria (<span class="arithmatex">\(\sigma\)</span>) es de <strong>1.5%</strong> (0.015). Asumimos que el retorno promedio diario (<span class="arithmatex">\(\mu\)</span>) es 0% para ser conservadores. (Confianza del 99% -&gt; <span class="arithmatex">\(Z = 2.326\)</span>).</p>
+<p><strong>Cálculo del VaR Paramétrico en Excel:</strong></p>
+<ol>
+<li>Valor = 10,000,000</li>
+<li><span class="arithmatex">\(Z = 2.326\)</span></li>
+<li><span class="arithmatex">\(\sigma = 0.015\)</span></li>
+<li><strong>VaR (1 día, 99%)</strong> = <span class="arithmatex">\(10,000,000 \times 2.326 \times 0.015 = \mathbf{\$348,900}\)</span></li>
+<li><em>Interpretación:</em> Estás 99% seguro de que mañana no perderás más de $348,900.</li>
+</ol>
+<p><strong>Calculando el CVaR en Excel (Método Histórico simulado):</strong>
+Sabes que el VaR es el límite (el $348,900). Pero estás preocupado por el 1% de probabilidad de que ocurra un Cisne Negro.
+Para calcular el Expected Shortfall, usas la función de Excel sobre tu base de datos histórica: <code>=PROMEDIO.SI.CONJUNTO(rango_retornos; rango_retornos; "&lt;-0.03489")</code>.
+(Sacas el promedio de todos los días en la historia donde la pérdida fue mayor al 3.489%).
+El Excel te arroja que el promedio de esos días desastrosos fue un retorno de <strong>-4.8%</strong>.</p>
+<ul>
+<li><strong>CVaR (1 día, 99%)</strong> = <span class="arithmatex">\(10,000,000 \times 0.048 = \mathbf{\$480,000}\)</span></li>
+<li><em>Interpretación:</em> Si ocurre un evento extremo (caes en el 1% de la cola), tu pérdida esperada real será de $480,000, no de $348,900. Por eso el regulador te exige reservar capital por $480,000.</li>
+</ul>
+<h2>Plantilla de Excel</h2>
+<div class="admonition abstract">
+<p class="admonition-title">Descarga: VaR paramétrico y cobertura</p>
+<p><strong><a href="../../assets/plantillas/var_montecarlo.xlsx">📊 var_montecarlo.xlsx</a></strong></p>
+<p>La hoja <strong>VaR paramétrico</strong> calcula el VaR a 1 y a <em>T</em> días, el <strong>Expected Shortfall</strong> y el
+número de contratos de futuros para cubrir la cartera ajustando por <em>beta</em>.</p>
+<p>Con los datos del ejercicio: VaR 1 día ≈ <strong>$232.635</strong>, VaR 10 días ≈ <strong>$735.656</strong> y
+<strong>24 contratos</strong> a vender.</p>
+<p>(El libro usa <code>NORM.S.INV(99%)</code> = 2,32635 en lugar del 2,326 redondeado del enunciado; de
+ahí la pequeña diferencia respecto a los $232.600 de la solución.)</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

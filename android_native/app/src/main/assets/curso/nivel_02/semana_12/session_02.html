@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 12 · Sesión 2: Profundización</h1>
+<h2>4. La Inflación y la Ecuación de Fisher (Tasa Real vs. Tasa Nominal)</h2>
+<p>Hasta ahora, hemos trabajado con tasas &ldquo;de mercado&rdquo;. Pero la inflación actúa como un impuesto invisible que erosiona el poder adquisitivo del dinero. </p>
+<p>El economista Irving Fisher formuló la relación exacta entre la inflación y las tasas de interés:</p>
+<ol>
+<li><strong>Tasa Nominal (<span class="arithmatex">\(i\)</span>):</strong> Es la tasa que ves en el cartel del banco o en el contrato.</li>
+<li><strong>Tasa Real (<span class="arithmatex">\(r\)</span>):</strong> Es el verdadero aumento en tu poder adquisitivo (lo que puedes comprar de más al final del año).</li>
+<li>
+<p><strong>Inflación (<span class="arithmatex">\(h\)</span> o <span class="arithmatex">\(\pi\)</span>):</strong> El porcentaje de aumento en el nivel general de precios.</p>
+</li>
+<li>
+<p><strong>Fórmula Aproximada de Fisher (solo para inflaciones bajas, &lt; 5%):</strong>
+  $$ r \approx i - h $$
+  <em>(Si el banco te paga 6% y la inflación es 4%, tu tasa real es 2%).</em></p>
+</li>
+<li>
+<p><strong>Fórmula Exacta de Fisher (debe usarse siempre para análisis riguroso):</strong>
+  $$ 1 + r = \frac{1 + i}{1 + h} \quad \rightarrow \quad r = \left( \frac{1 + i}{1 + h} \right) - 1 $$</p>
+</li>
+</ol>
+<blockquote>
+<p><strong>💥 Impacto Financiero:</strong> La Tasa Real es lo que <em>realmente</em> enriquece a un inversor. Si compras un bono del gobierno que paga 15% anual, pero la inflación del país es del 18%, tu <strong>tasa real es -2.55%</strong>. Estás perdiendo poder adquisitivo a pesar de tener más billetes en la mano.</p>
+</blockquote>
+<hr />
+<h2>5. Tratamiento de la Inflación en los Flujos de Caja (Nominal vs. Real)</h2>
+<p>Al modelar un proyecto de inversión en Excel (lo que haremos en la Semana 18), los flujos de caja pueden proyectarse de dos maneras estrictas:</p>
+<ol>
+<li><strong>Flujos Nominales (<span class="arithmatex">\(Q_t\)</span>):</strong> Proyectas los ingresos incluyendo el aumento de precios cada año según la inflación. Para descontarlos a Valor Presente, <strong>debes usar la Tasa Nominal (<span class="arithmatex">\(i\)</span>)</strong>.</li>
+<li><strong>Flujos Reales (<span class="arithmatex">\(q_t\)</span>):</strong> Proyectas los ingresos a precios de hoy (sin inflación). Para descontarlos a Valor Presente, <strong>debes usar la Tasa Real (<span class="arithmatex">\(r\)</span>)</strong>.</li>
+<li><strong>La regla de consistencia:</strong> <em>Nunca</em> mezcles flujos nominales con tasa real, ni flujos reales con tasa nominal. El resultado del Valor Presente (VP) será exactamente el mismo en ambos métodos si se aplica la matemática correcta.</li>
+</ol>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

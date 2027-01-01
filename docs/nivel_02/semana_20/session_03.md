@@ -2,7 +2,7 @@
 
 ## 5. Ejercicio Práctico: Monte Carlo Básico para un VNA
 
-Tienes un proyecto de 1 año. La inversión inicial es de **$1,000** (segura). Las Ventas son inciertas: Media = **$1,500**, Desviación Estándar = **$300**. Costos fijos de $200. Tasa de descuento 10%.
+Tienes un proyecto de 1 año. La inversión inicial es de **\$1,000** (segura). Las Ventas son inciertas: Media = **\$1,500**, Desviación Estándar = **$300**. Costos fijos de $200. Tasa de descuento 10%.
 
 **Construcción en Excel:**
 1. En la celda A1 escribes el generador aleatorio de Ventas: 

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 35 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>6. Análisis de Caso: El &ldquo;Leasing&rdquo; vs. &ldquo;Compraventa&rdquo; y la aceleración del Escudo Fiscal</h2>
+<p><em>Eres el CFO de una aerolínea. NecesitasAgregar un avión de $100 Millones a tu flota. Lo mantendrás por 5 años. La tasa de impuesto corporativa es del 30%.</em></p>
+<p><strong>Opción A: Compraventa Tradicional</strong>
+Compras el avión. Contablemente, la ley te obliga a depreciarlo en línea recta a 20 años, es decir, $5 Millones de depreciación anual.</p>
+<ul>
+<li><em>Escudo Fiscal Anual:</em> $5M × 30% = <strong>$1.5 Millones de ahorro de impuestos al año</strong>. (Empiezas a ver el efecto en el año 1).</li>
+</ul>
+<p><strong>Opción B: Arrendamiento Financiero (Leasing)</strong>
+No compras el avión, lo alquilas (Leasing). Bajo las normas contables (NIIF 16), el alquiler se trata como deuda y el avión se activa en el balance. PERO, en el contrato de leasing pagas una cuota anual de $15 Millones (que cubre capital e intereses). Los $15 Millones son <strong>gastos deducibles en su totalidad el año 1</strong> (no estás limitado a la depreciación de 20 años).</p>
+<ul>
+<li><em>Escudo Fiscal Año 1:</em> $15M × 30% = <strong>$4.5 Millones de ahorro de impuestos este año</strong>.</li>
+</ul>
+<p><strong>Veredicto Financiero:</strong>
+El costo matemático del leasing es exactamente el mismo que el préstamo bancario (por el Teorema de Modigliani-Miller visto en la Semana 26). Pero eliges el Leasing por una razón estratégica: el <strong>Valor del Dinero en el Tiempo</strong>. Prefieres ahorrar $4.5 Millones en impuestos el Año 1 (leasing) a que ahorrar $1.5 Millones anuales (compraventa). El escudo fiscal acelerado, descontado a tu WACC, genera un VAN positivo que el banco recompensa apoyando la transacción. <em>Los impuestos distorsionan la decisión de inversión puramente financiera.</em></p>
+<hr />
+<h2>7. Tareas y Evaluación de la Semana 35</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li><em>Fundamentos de Finanzas Corporativas</em> (Ross, Westerfield, Jordan). Capítulo sobre &ldquo;Impuestos y Flujos de Caja&rdquo;.</li>
+<li><em>Lectura macro:</em> Repasa el capítulo de Contabilidad sobre el tratamiento de los impuestos diferidos (DTA / DTL).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Explica la diferencia fundamental de cómo el IGV/IVA impacta el Estado de Resultados y el Flujo de Efectivo de una empresa comercializadora. ¿Por qué una empresa con altísima utilidad contable puede suspender pagos por culpa de la &ldquo;trampa del IVA&rdquo;?</li>
+<li>¿Por qué en la fórmula del Flujo de Caja Libre de la Firma (FCFF) sumamos la De representación los impuestos se calculan sobre el EBIT (utilidad operativa) y NO sobre el EBT (utilidad antes de impuestos que ya tiene intereses restados)?</li>
+</ol>
+<p><strong>C. Ejercicio Práctico a entregar:</strong>
+La empresa industrial GreenSolar está evaluando su Flujo de Caja Libre para este año. Tienes los siguientes datos:</p>
+<ul>
+<li>EBIT: $2,000,000</li>
+<li>Depreciación: $500,000</li>
+<li>Intereses: $200,000 (No incluidos en el EBIT)</li>
+<li>CapEx (Nueva inversión en paneles): $800,000</li>
+<li>Aumento en Capital de Trabajo: $300,000</li>
+<li>Tasa de Impuesto a las Sociedades: 20%</li>
+</ul>
+<p>Contesta:</p>
+<ol>
+<li>Calcula el NOPAT: <span class="arithmatex">\(EBIT \times (1 - \text{Tasa de Impuestos})\)</span>.</li>
+<li>Calcula el Valor del Escudo Fiscal de la depreciación (en efectivo).</li>
+<li>Construye el Flujo de Caja Libre de la Firma (FCFF): NOPAT + Depreciación - CapEx - Aumento en Capital de Trabajo. Muestra el resultado final en dólares.</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. NOPAT (Utilidad Operativa Neta Después de Impuestos)</strong></p>
+<div class="arithmatex">\[NOPAT = EBIT \times (1 - t) = \$2{,}000{,}000 \times (1 - 0.20)\]</div>
+<div class="arithmatex">\[\mathbf{NOPAT = \$1{,}600{,}000}\]</div>
+<p><strong>2. Escudo fiscal de la depreciación</strong></p>
+<div class="arithmatex">\[\text{Escudo}_{dep} = \text{Depreciación} \times t = \$500{,}000 \times 0.20\]</div>
+<div class="arithmatex">\[\mathbf{= \$100{,}000}\]</div>
+<p>Este es uno de los conceptos más elegantes de la fiscalidad corporativa: <strong>la
+depreciación no cuesta efectivo, pero ahorra efectivo.</strong></p>
+<p>El razonamiento en dos columnas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Sin depreciación</th>
+<th>Con depreciación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base gravable</td>
+<td>2,500,000</td>
+<td>2,000,000</td>
+</tr>
+<tr>
+<td>Impuestos (20 %)</td>
+<td>500,000</td>
+<td>400,000</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><strong>−$100,000 de impuestos</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>La empresa <strong>no desembolsa</strong> los <span class="arithmatex">\(\$500{,}000\)</span> de depreciación —ese dinero ya
+salió cuando compró el activo— pero sí <strong>deja de pagar <span class="arithmatex">\(\$100{,}000\)</span> al fisco</strong>.
+Es efectivo real que se queda en la caja.</p>
+<p>Por eso los gobiernos usan la <strong>depreciación acelerada</strong> como incentivo a la
+inversión: no cambia el impuesto total pagado a lo largo de la vida del activo,
+pero lo <strong>adelanta en el tiempo</strong>, y por valor del dinero en el tiempo eso vale
+dinero para la empresa.</p>
+<p><strong>3. Flujo de Caja Libre de la Firma (FCFF)</strong></p>
+<div class="arithmatex">\[FCFF = NOPAT + \text{Depreciación} - CapEx - \Delta CT\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Monto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOPAT</td>
+<td>1,600,000</td>
+</tr>
+<tr>
+<td>(+) Depreciación</td>
+<td>500,000</td>
+</tr>
+<tr>
+<td>(−) CapEx</td>
+<td>(800,000)</td>
+</tr>
+<tr>
+<td>(−) Aumento en Capital de Trabajo</td>
+<td>(300,000)</td>
+</tr>
+<tr>
+<td><strong>= FCFF</strong></td>
+<td><strong>1,000,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="arithmatex">\[\mathbf{FCFF = \$1{,}000{,}000}\]</div>
+<div class="admonition warning">
+<p class="admonition-title">Por qué los intereses de $200,000 no aparecen por ningún lado</p>
+<p>Es el error más frecuente en este cálculo, y el enunciado tiende la trampa al
+dar el dato.</p>
+<p>El <strong>FCFF</strong> es el flujo disponible para <strong>todos</strong> los proveedores de capital
+—accionistas <em>y</em> acreedores— <strong>antes</strong> de repartirlo. Restar los intereses
+sería descontar el pago a los acreedores de un flujo que precisamente les
+pertenece en parte: los estarías contando dos veces.</p>
+<p>El efecto del financiamiento <strong>ya está incorporado en el WACC</strong>, que es la
+tasa a la que se descuenta este FCFF (Semana 24). Meter los intereses aquí
+<em>y</em> usar el WACC sería doble contabilidad, y subvaluaría la empresa.</p>
+<p>Por eso se parte del <strong>EBIT</strong> (antes de intereses) y no del EBT.</p>
+<p>Si en cambio quisieras el <strong>FCFE</strong> (flujo para el accionista), entonces sí:</p>
+<div class="arithmatex">\[FCFE = FCFF - \text{Intereses}(1-t) + \text{Nueva deuda neta}\]</div>
+<p>Con estos datos y sin deuda nueva:
+<span class="arithmatex">\(1{,}000{,}000 - 200{,}000(1-0.20) = \$840{,}000\)</span>.</p>
+<p><strong>Regla para no equivocarse:</strong> FCFF se descuenta al <strong>WACC</strong> y da el
+<em>Enterprise Value</em>; FCFE se descuenta al <strong>costo del patrimonio (<span class="arithmatex">\(r_e\)</span>)</strong> y da
+directamente el <em>Equity Value</em>. Nunca mezcles los pares.</p>
+</div>
+</details>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 31 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>5. Análisis de Caso: El escándalo de &ldquo;Fat Finger&rdquo; en Knight Capital (La fusión de los 3 riesgos)</h2>
+<p><em>Eres un regulador el 1 de agosto de 2012. Knight Capital Group, uno de los mayores creadores de mercado de Wall Street, pierde $440 millones en 45 minutos.</em></p>
+<p><strong>La Autopsia del Riesgo:</strong></p>
+<ol>
+<li><strong>Riesgo Operativo (El origen):</strong> Knight Capital actualizó su software de trading. En un servidor viejo, olvidaron borrar un código de prueba. Al abrir el mercado, ese código muerto se activó y empezó a comprar acciones al precio más alto del día y venderlas al precio más bajo, automáticamente y miles de veces por segundo.</li>
+<li><strong>Riesgo de Mercado (El efecto):</strong> Este error operativo se tradujo en una posición masiva y desastrosa en el mercado de acciones. El algoritmo compró millones de acciones que no valían nada en nanosegundos. El mercado reaccionó bajando los precios.</li>
+<li><strong>Riesgo de Crédito (El desenlace):</strong> Knight Capital quedó en bancarrota técnica. No podía pagar a sus contrapartes (Clearinghouses). Tuvo que ser rescatada por un consorcio de bancos a un precio de liquidación.</li>
+</ol>
+<p><strong>Lección de Gestión de Riesgos:</strong> Los riesgos no viven en frascos separados. Un fallo tecnológico (Op Risk) se convierte instantáneamente en una pérdida masiva de trading (Market Risk), lo que desencadena un impago a los clearinghouses (Credit Risk). El Risk Management moderno exige pruebas de estrés cruzadas: <em>&ldquo;¿Qué pasa si nuestro sistema falla (Op) justo el día que la Reserva Federal sube tasas sorpresivamente (Market) y nuestro mayor cliente se declara en bancarrota (Credit)?&rdquo;</em></p>
+<hr />
+<h2>6. Tareas y Evaluación de la Semana 31</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li><em>Risk Management and Financial Institutions</em> (John C. Hull). Capítulos 2 y 3 (Tipos de Riesgo y Riesgo de Crédito).</li>
+<li><em>Lectura recomendada:</em> Normativa de Basilea III (Resumen ejecutivo del Banco de Pagos Internacionales - BIS).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Menciona por qué el riesgo operativo es más difícil de cuantificar matemáticamente y de cubrir con derivados financieros que el riesgo de mercado o el riesgo de crédito.</li>
+<li>Si una empresa vende sus productos a crédito a 90 días a clientes en el extranjero (ej. el cliente está en Europa y la empresa en USA), ¿Qué dos tipos de riesgos de los tres vistos en clase está enfrentando simultáneamente la empresa? Explica cómo interactúan.</li>
+</ol>
+<p><strong>C. Ejercicio Práctico a entregar:</strong>
+Evalúas a una empresa petrolera que pidió un préstamo corporativo de <strong>$50 Millones</strong> al banco donde trabajas. Debido a la caída del precio del petróleo, tu equipo de análisis ajusta sus métricas de riesgo:</p>
+<ul>
+<li><strong>Exposición al Default (EAD):</strong> $50 Millones ( la empresa aún debe todo el principal).</li>
+<li><strong>Probabilidad de Default (PD):</strong> Aumenta del 2% al 8% anual (recesión inminente).</li>
+<li><strong>Pérdida Dado el Default (LGD):</strong> Si quiebra, sus plataformas petroleras (inservibles para otros fines) sólo se venden a precio de chatarra. Tu recuperación será del 30% (LGD = 70%).</li>
+</ul>
+<p>Contesta:</p>
+<ol>
+<li>Calcula la Pérdida Esperada (Expected Loss - EL) para el banco en el escenario actual (PD 8% y LGD 70%). Muestra la fórmula detallada.</li>
+<li>El banco exige provisiones de capital iguales a la Pérdida Esperada más un colchón de seguridad (Capital Económico). Si esta pérdida esperada es mayor al 1% de la cartera total del banco, el regulador intervendrá la institución. ¿Cuánto dinero en efectivo debe apartar el banco hoy en su cuenta de provisiones para cubrir este único cliente?</li>
+<li>Como Director de Riesgos, ¿qué instrumento de los vistos en la Semana 30 (Derivados) sugerirías usar para mitigar el Riesgo de Crédito si la empresa efectivamente entra en default en 12 meses? (Pista: Piensa en un contrato que pague si la empresa se va a cero).</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Pérdida Esperada (Expected Loss)</strong></p>
+<div class="arithmatex">\[EL = PD \times LGD \times EAD\]</div>
+<div class="arithmatex">\[EL = 0.08 \times 0.70 \times \$50{,}000{,}000\]</div>
+<div class="arithmatex">\[\mathbf{EL = \$2{,}800{,}000}\]</div>
+<p>Cada factor responde una pregunta distinta:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Pregunta</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(PD\)</span></td>
+<td>¿Qué probabilidad hay de que quiebre?</td>
+<td>8 %</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(LGD\)</span></td>
+<td>Si quiebra, ¿qué fracción pierdo?</td>
+<td>70 %</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(EAD\)</span></td>
+<td>¿Cuánto tengo expuesto en ese momento?</td>
+<td>$50 M</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El efecto del deterioro macro es brutal.</strong> Con la PD original del 2 %:</p>
+<div class="arithmatex">\[EL_{anterior} = 0.02 \times 0.70 \times 50{,}000{,}000 = \$700{,}000\]</div>
+<p>La pérdida esperada <strong>se cuadruplicó</strong> (<span class="arithmatex">\(+\$2.1\)</span> millones) sin que la empresa
+dejara de pagar un solo peso todavía. Solo cambió la <em>probabilidad</em>. Así es como
+una recesión golpea el balance de un banco antes de que aparezca el primer
+impago real.</p>
+<p>Nota además de dónde viene el <span class="arithmatex">\(LGD\)</span> tan alto: las plataformas petroleras son
+<strong>activos específicos</strong>, sin uso alternativo ni mercado secundario. Un colateral
+genérico —bienes raíces urbanos, flota de camiones— tendría un LGD mucho menor.
+La calidad de la garantía importa tanto como la salud del deudor.</p>
+<p><strong>2. Provisiones que debe apartar el banco</strong></p>
+<p>El banco debe provisionar como mínimo la pérdida esperada:</p>
+<div class="arithmatex">\[\text{Provisión} = EL = \mathbf{\$2{,}800{,}000}\]</div>
+<p>Sobre el umbral regulatorio del enunciado: para que esta pérdida esperada
+represente <strong>como máximo el 1 %</strong> de la cartera total, el banco necesitaría una
+cartera de al menos</p>
+<div class="arithmatex">\[\frac{2{,}800{,}000}{0.01} = \mathbf{\$280 \text{ millones}}\]</div>
+<p>Si la cartera total del banco es menor a <span class="arithmatex">\(\$280\)</span> millones, este <strong>único cliente</strong>
+dispara la intervención del regulador. Es un caso de libro de <strong>riesgo de
+concentración</strong>: un préstamo de <span class="arithmatex">\(\$50\)</span> millones a un solo deudor de un solo sector
+cíclico.</p>
+<div class="admonition note">
+<p class="admonition-title">EL vs. Capital Económico: dos colchones distintos</p>
+<p>La distinción es central en gestión de riesgos:</p>
+<ul>
+<li>La <strong>Pérdida Esperada</strong> es un <strong>costo previsible del negocio</strong>. Se cubre con
+  provisiones contables y, en el fondo, se financia cobrando un <em>spread</em> de
+  crédito a todos los clientes. No es una sorpresa: es el precio de prestar.</li>
+<li>La <strong>Pérdida Inesperada</strong> —la desviación por encima de la media— se cubre
+  con <strong>Capital Económico</strong>, es decir, patrimonio de los accionistas. Ese es
+  el colchón para los años malos, y es lo que Basilea III regula (Semana 34).</li>
+</ul>
+<p>Regla mental: <strong>las provisiones absorben lo que esperas; el capital absorbe lo
+que te sorprende.</strong></p>
+</div>
+<p><strong>3. Instrumento de mitigación: el Credit Default Swap (CDS)</strong></p>
+<p>El derivado indicado es un <strong>CDS (Credit Default Swap)</strong> sobre la deuda de la
+petrolera.</p>
+<p><strong>Cómo funciona:</strong> el banco paga una prima periódica (el <em>spread</em> del CDS,
+típicamente en puntos básicos anuales sobre el nocional) a un vendedor de
+protección. A cambio, si ocurre un <strong>evento de crédito</strong> —impago, quiebra,
+reestructuración forzosa—, el vendedor compensa al banco por la pérdida.</p>
+<p>Es <strong>exactamente un seguro contra el impago de un tercero</strong>, con la misma
+estructura de la <em>protective put</em> de la Semana 30: prima cierta y pequeña hoy a
+cambio de protección contra una pérdida grande e incierta.</p>
+<p>El efecto sobre las métricas: el CDS <strong>no reduce la PD de la petrolera</strong> —esa
+sigue siendo 8 %—, sino que <strong>reduce el LGD efectivo del banco</strong>, y con él la
+pérdida esperada y el capital regulatorio requerido.</p>
+<p>Alternativas complementarias, por si el CDS resulta caro o ilíquido:</p>
+<ul>
+<li><strong>Sindicar el préstamo:</strong> repartir la exposición con otros bancos y bajar el EAD.</li>
+<li><strong>Vender la posición</strong> en el mercado secundario de préstamos.</li>
+<li><strong>Exigir colateral adicional</strong> o garantías de la matriz.</li>
+<li><strong>Cubrir el factor de riesgo subyacente</strong> con futuros sobre el crudo: si el
+  problema real es el precio del petróleo, cubrirlo ataca la causa de la PD.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Riesgo de contraparte: quién asegura al asegurador</p>
+<p>Un CDS traslada el riesgo, <strong>no lo elimina</strong>. Si el vendedor de protección
+quiebra justo cuando lo necesitas, te quedas sin cobertura y sin las primas
+pagadas.</p>
+<p>Es literalmente lo que ocurrió en 2008: AIG había vendido cientos de miles de
+millones en CDS sobre hipotecas subprime sin capital que los respaldara.
+Cuando los eventos de crédito llegaron todos a la vez, AIG no pudo pagar y
+requirió un rescate de <span class="arithmatex">\(\$182\)</span> mil millones.</p>
+<p>Por eso hoy la mayoría de los CDS se liquidan a través de <strong>cámaras de
+compensación centrales (CCP)</strong> con márgenes diarios — una de las reformas
+estructurales post-crisis.</p>
+</div>
+</details>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

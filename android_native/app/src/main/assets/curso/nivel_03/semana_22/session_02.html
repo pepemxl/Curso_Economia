@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 22 · Sesión 2: Profundización</h1>
+<h2>4. El Flujo de Caja Libre (FCF - Free Cash Flow)</h2>
+<p>El EBITDA te dice cuánta caja genera el negocio <em>antes</em> de pagar impuestos y antes de mantener la maquinaria. El <strong>FCF</strong> te dice cuánta caja <strong>realmente sobra</strong> para repartir entre bancos y accionistas <em>después</em> de pagar impuestos y mantener el negocio vivo (CapEx).</p>
+<p>Existen dos tipos de FCF:</p>
+<p><strong>A. FCFF (Free Cash Flow to the Firm - Flujo de Caja Libre de la Firma):</strong>
+Es el efectivo que sobra para TODOS los inversores (bancos y accionistas). Se usa para valorar toda la empresa (Valuación Enterprise Value).</p>
+<ul>
+<li><strong>Fórmula:</strong> 
+  <span class="arithmatex">\(FCFF = EBIT \times (1 - \text{Tasa de Impuestos}) + \text{Depreciación} - \text{CapEx} - \text{Aumento en Capital de Trabajo}\)</span>
+  <em>(Nota: <span class="arithmatex">\(EBIT \times (1-T)\)</span> se conoce como NOPAT - Net Operating Profit After Taxes).</em></li>
+</ul>
+<p><strong>B. FCFE (Free Cash Flow to Equity - Flujo de Caja Libre del Accionista):</strong>
+Es el efectivo que sobra <strong>únicamente para los accionistas</strong>, después de pagar impuestos, CapEx, y <strong>después de pagar intereses y recibir/pagar deuda</strong>. Se usa para valorar directamente las acciones (Market Cap).</p>
+<ul>
+<li><strong>Fórmula simplificada:</strong> 
+  <span class="arithmatex">\(FCFE = FCFF - \text{Intereses} \times (1 - T) + \text{Nueva Deuda} - \text{Amortización de Deuda}\)</span></li>
+</ul>
+<hr />
+<h2>El Dupont extendido de cinco factores</h2>
+<p>La versión de tres factores dice <strong>qué</strong> impulsa el ROE. La de cinco dice <strong>dónde exactamente</strong>
+está el problema, separando lo operativo de lo financiero y lo fiscal:</p>
+<div class="arithmatex">\[ROE = \underbrace{\frac{UN}{EBT}}_{\text{carga fiscal}} \times \underbrace{\frac{EBT}{EBIT}}_{\text{carga financiera}} \times \underbrace{\frac{EBIT}{Ventas}}_{\text{margen operativo}} \times \underbrace{\frac{Ventas}{Activos}}_{\text{rotación}} \times \underbrace{\frac{Activos}{Patrimonio}}_{\text{apalancamiento}}\]</div>
+<p><strong>Qué mide cada factor:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Rango típico</th>
+<th>Qué revela</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carga fiscal</td>
+<td>0,70–0,80</td>
+<td>Eficiencia fiscal (1 − tasa efectiva)</td>
+</tr>
+<tr>
+<td>Carga financiera</td>
+<td>0,80–1,00</td>
+<td>Cuánto se lleva la deuda; <strong>cae al endeudarse más</strong></td>
+</tr>
+<tr>
+<td>Margen operativo</td>
+<td>varía por sector</td>
+<td>La calidad real del negocio</td>
+</tr>
+<tr>
+<td>Rotación de activos</td>
+<td>varía por sector</td>
+<td>Eficiencia en el uso del capital</td>
+</tr>
+<tr>
+<td>Apalancamiento</td>
+<td>1,5–3,0</td>
+<td>Riesgo financiero</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La utilidad de separar los dos primeros:</strong> en la versión de tres factores, un ROE que cae
+podría deberse a márgenes, eficiencia o desapalancamiento. En la de cinco se ve si el problema
+es <strong>operativo</strong> (margen), <strong>financiero</strong> (carga financiera cayendo porque los intereses
+crecen) o <strong>fiscal</strong> (pérdida de un beneficio tributario).</p>
+<p><em>Ejemplo:</em> una empresa cuyo ROE cae del 18 % al 12 %. Con cinco factores descubres que el margen
+operativo y la rotación <strong>no cambiaron</strong>; lo que cayó fue la carga financiera, de 0,90 a 0,65.
+<strong>El negocio está igual de sano: lo que pasó es que los intereses se comieron la utilidad.</strong> Es
+un problema de balance, no de operación, y la solución es refinanciar, no reestructurar.</p>
+<div class="admonition tip">
+<p class="admonition-title">El apalancamiento que mejora el ROE y el que lo destruye</p>
+<p>Endeudarse sube el <strong>apalancamiento</strong> (quinto factor) pero baja la <strong>carga financiera</strong>
+(segundo). El efecto neto sobre el ROE depende de una sola condición:</p>
+<div class="arithmatex">\[ROE \uparrow \iff ROA &gt; \text{costo de la deuda después de impuestos}\]</div>
+<p>Si la empresa genera un 10 % sobre sus activos y la deuda le cuesta un 6 % neto, cada peso
+prestado añade 4 puntos al accionista: <strong>el apalancamiento crea valor</strong>.</p>
+<p>Si el ROA cae al 5 % y la deuda sigue costando 6 %, <strong>cada peso prestado destruye valor</strong>, y
+el apalancamiento amplifica la caída en lugar de la subida.</p>
+<p>Por eso el apalancamiento es especialmente peligroso en negocios cíclicos: funciona
+magníficamente en la expansión y mata en la recesión, que es exactamente cuando el ROA cae
+por debajo del costo de la deuda.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 8 · Sesión 2: Profundización</h1>
+<h2>3. El Estado de Situación Financiera (Balance General)</h2>
+<p>A diferencia del P&amp;L, el Balance General muestra la situación financiera de la empresa en un <strong>momento exacto</strong> (ej. &ldquo;al 31 de diciembre de 2024&rdquo;). Se rigen por la ecuación contable: <span class="arithmatex">\(Activo = Pasivo + Patrimonio\)</span>.</p>
+<p>Las cuentas en el Balance General se ordenan por su <strong>liquidez</strong> (qué tan rápido se convierten en efectivo) en el caso de los activos, y por su <strong>exigibilidad</strong> (qué tan rápido hay que pagarlos) en el caso de los pasivos.</p>
+<p><strong>A. Activos (Lo que la empresa tiene)</strong></p>
+<ul>
+<li><strong>Activos Corrientes (Corto Plazo):</strong> Efectivo, Inversiones temporales, Cuentas por Cobrar (clientes que deben), Inventario. (Se convertirán en efectivo en menos de 12 meses).</li>
+<li><strong>Activos No Corrientes (Largo Plazo):</strong> Propiedad, Planta y Equipo (Maquinaria, edificios neto de depreciación), Activos Intangibles (patentes, goodwill), Inversiones a largo plazo.</li>
+</ul>
+<p><strong>B. Pasivos (Lo que la empresa debe)</strong></p>
+<ul>
+<li><strong>Pasivos Corrientes (Corto Plazo):</strong> Cuentas por Pagar (proveedores), préstamos bancarios a corto plazo, impuestos por pagar, parte de la deuda a largo plazo que vence este año.</li>
+<li><strong>Pasivos No Corrientes (Largo Plazo):</strong> Bonos emitidos a 10 años, hipotecas, préstamos a largo plazo.</li>
+</ul>
+<p><strong>C. Patrimonio (Lo que pertenece a los accionistas)</strong></p>
+<ul>
+<li><strong>Capital Social:</strong> Dinero que los accionistas invirtieron comprando acciones.</li>
+<li><strong>Ganancias Retenidas (Retained Earnings):</strong> Las utilidades netas de toda la historia de la empresa que NO se han pagado como dividendos, sino que se han reinvertido en el negocio.</li>
+</ul>
+<blockquote>
+<p><strong>El Puente Vital:</strong> Las Ganancias Retenidas son el punto de unión entre el P&amp;L y el Balance General. Si en 2024 la Utilidad Neta fue de $100, y se pagaron $20 en dividendos, $80 pasan a engrosar la cuenta de Ganancias Retenidas en el Balance General de 2024.</p>
+</blockquote>
+<hr />
+<h2>Las líneas del Estado de Resultados y qué mide cada una</h2>
+<p>No todas las utilidades responden la misma pregunta. Bajar por el P&amp;L es ir despejando capas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Qué se resta</th>
+<th>Qué mide realmente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Utilidad bruta</strong></td>
+<td>Costo de ventas</td>
+<td>Eficiencia del producto y poder de fijación de precios</td>
+</tr>
+<tr>
+<td><strong>EBITDA</strong></td>
+<td>Gastos operativos (sin D&amp;A)</td>
+<td>Generación de caja operativa aproximada</td>
+</tr>
+<tr>
+<td><strong>EBIT / Utilidad operativa</strong></td>
+<td>Depreciación y amortización</td>
+<td>Rentabilidad del negocio <strong>sin</strong> decisiones de financiamiento</td>
+</tr>
+<tr>
+<td><strong>EBT</strong></td>
+<td>Intereses</td>
+<td>Efecto de la estructura de capital</td>
+</tr>
+<tr>
+<td><strong>Utilidad neta</strong></td>
+<td>Impuestos</td>
+<td>Lo que queda para los accionistas</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Por qué el EBIT es la línea favorita del analista.</strong> Es la última que <strong>no depende de cómo se
+financió la empresa</strong>. Dos compañías idénticas operativamente, una con deuda y otra sin ella,
+tienen el mismo EBIT pero utilidades netas muy distintas. Para comparar la calidad de dos
+negocios, se compara arriba; para evaluar el riesgo financiero, se mira abajo.</p>
+<div class="admonition warning">
+<p class="admonition-title">El EBITDA no es flujo de caja</p>
+<p>Es la simplificación más peligrosa de las finanzas. El EBITDA ignora tres cosas que
+consumen efectivo real: <strong>impuestos</strong>, <strong>inversión en capital de trabajo</strong> y sobre todo
+<strong>CapEx</strong>.</p>
+<p>Sumar de vuelta la depreciación equivale a fingir que los activos no se desgastan. En una
+empresa intensiva en capital —una minera, una telco, una aerolínea— el CapEx de
+mantenimiento es enorme y perpetuo. Charlie Munger lo resumía preguntando si alguien cree
+de verdad que la depreciación no es un gasto.</p>
+<p>Por eso la Semana 22 construye el <strong>FCFF</strong>, que sí resta CapEx y capital de trabajo, y por
+eso el DCF descuenta flujos, no EBITDA.</p>
+</div>
+<hr />
+<h2>Los gastos operativos: dónde mirar las señales</h2>
+<p>Bajo el epígrafe de gastos operativos se agrupan partidas que cuentan historias muy distintas:</p>
+<ul>
+<li><strong>Gastos de venta y marketing.</strong> En una empresa en crecimiento son inversión disfrazada de
+  gasto; el ratio clave es cuánto cuesta adquirir un cliente frente a lo que ese cliente
+  aportará en toda su vida.</li>
+<li><strong>Gastos de administración (G&amp;A).</strong> Deberían crecer <strong>más despacio</strong> que las ventas: si no,
+  no hay apalancamiento operativo y la escala no está funcionando.</li>
+<li><strong>Investigación y desarrollo.</strong> Bajo NIIF parte puede <strong>capitalizarse</strong> (pasar al balance como
+  activo) en lugar de gastarse. Capitalizar infla la utilidad de hoy a costa de amortizaciones
+  futuras — comparar el criterio con el de los competidores es obligatorio.</li>
+<li><strong>Deterioros y partidas no recurrentes.</strong> Se presentan como &ldquo;extraordinarias&rdquo;, pero cuando una
+  empresa tiene cargos extraordinarios <strong>todos los años</strong>, ya no son extraordinarios: son parte
+  del negocio.</li>
+</ul>
+<p><strong>El apalancamiento operativo.</strong> Cuanto mayor sea la proporción de costos <strong>fijos</strong> en la
+estructura, más amplifica la empresa los cambios en ventas:</p>
+<div class="arithmatex">\[\text{Apalancamiento operativo} = \frac{\%\Delta EBIT}{\%\Delta \text{Ventas}}\]</div>
+<p>Un software con costos casi todos fijos tiene apalancamiento altísimo: cada venta adicional cae
+casi entera al EBIT. Una distribuidora con costos casi todos variables, muy bajo. El primero es
+espectacular en expansión y letal en recesión.</p>
+<hr />
+<h2>Cómo se conectan los tres estados financieros</h2>
+<p>Esta es la idea que hay que llevarse de la semana, porque es el esqueleto de todo modelo
+financiero (y del que construirás en la Semana 18):</p>
+<div class="mermaid">flowchart LR
+    PL["ESTADO DE RESULTADOS&lt;br/&gt;Ventas → EBIT → Utilidad Neta"]
+    CF["FLUJO DE EFECTIVO&lt;br/&gt;CFO + CFI + CFF"]
+    BG["BALANCE GENERAL&lt;br/&gt;Activo = Pasivo + Patrimonio"]
+
+    PL --&gt;|"Utilidad neta&lt;br/&gt;(punto de partida)"| CF
+    PL --&gt;|"Utilidad neta − dividendos&lt;br/&gt;→ Ganancias retenidas"| BG
+    CF --&gt;|"Efectivo final&lt;br/&gt;(el 'plug')"| BG
+    BG --&gt;|"Deuda × tasa&lt;br/&gt;→ gasto financiero"| PL
+    BG --&gt;|"PP&amp;E → depreciación"| PL
+
+    style PL fill:#1f77b4,color:#fff
+    style CF fill:#ff7f0e,color:#fff
+    style BG fill:#2ca02c,color:#fff</div>
+<p>Los tres enlaces que <strong>siempre</strong> hay que verificar:</p>
+<ol>
+<li>La <strong>utilidad neta</strong> encabeza el flujo de efectivo y alimenta las ganancias retenidas.</li>
+<li>El <strong>efectivo final</strong> del flujo es el saldo de caja del balance.</li>
+<li>El <strong>PP&amp;E</strong> del balance genera la depreciación que aparece en el P&amp;L y se suma de vuelta en
+   el flujo.</li>
+</ol>
+<p>Si esos tres enlaces están bien montados, el balance cuadra solo. Si no cuadra, uno de ellos
+está roto — nunca es un problema de &ldquo;redondeo&rdquo;.</p>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/mermaid/mermaid.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

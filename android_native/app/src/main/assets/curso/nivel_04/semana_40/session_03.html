@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entregables y Caso de Referencia</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 40 · Sesión 3: Entregables y Caso de Referencia</h1>
+<h2>4. Entregables y Formato de Presentación</h2>
+<ol>
+<li><strong>Reporte en PDF:</strong> Diseño profesional, limpio, usando gráficos (barras, líneas y tablas resumen). Evita parrafos enormes; usa bullet points. Wall Street no tiene tiempo de leer.</li>
+<li><strong>Modelo en Excel:</strong> Debes entregar el archivo <code>.xlsx</code> con:</li>
+<li>Pestaña de Supuestos (validación de datos y escenarios).</li>
+<li>Modelo de 3 Estados proyectados (formulas congeladas con F4, estructura azul para inputs, negro para fórmulas).</li>
+<li>Pestaña de Valuación (Cálculo del WACC, TV y puente al Equity Value).</li>
+<li>El Excel NO debe contener errores (<code>#REF!</code>, <code>#DIV/0!</code>). Usa <code>SI.ERROR</code> si es necesario.</li>
+</ol>
+<hr />
+<h2>5. Análisis de Caso Ejemplo: &ldquo;Caso Tesla (TSLA) en su etapa de maduración&rdquo;</h2>
+<p><em>(Este es un ejemplo de cómo estructurar la tesis, NO copies esta empresa, elige la tuya).</em></p>
+<ol>
+<li><strong>Tesis:</strong> <em>Comprar.</em> Tesla ya no es una startup, es un oligopolio global de vehículos eléctricos. El mercado la valúa como una automotriz (P/E 10x), pero su verdadero valor yace en su división de/software (márgenes del 80%) y su avanzada tecnología de baterías.</li>
+<li><strong>Macro:</strong> La inflación y las tasas altas enfrían el CapEx del sector, pero el gobierno de EE.UU. inyecta subsidios fiscales (Inflation Reduction Act) que sostienen la demanda.</li>
+<li><strong>Contable:</strong> ROE creciente de 10% a 20% impulsado puramente por Margen Neto (Dupont). El problema oculto: El Inventario de autos no vendidos crece un 40% vs Ventas que crecen 15% (Red Flag de demanda frenada). </li>
+<li><strong>Valuación DCF:</strong> WACC de 11% (es una empresa Beta 1.8, altamente riesgosa). Proyectamos que el software pesará el 30% del EBITDA en 5 años. Valor Terminal con <span class="arithmatex">\(g\)</span> = 3%. Target Price = $280 (actual $170). Upside 65%.</li>
+<li><strong>Comps:</strong> Comparado con Ford (P/E 8x), Tesla transa a 40x. Pero si ajustamos Tesla como una empresa de Software/SaaS (EV/Sales 8x), Tesla justifica su múltiplo mixto. Precio Relativo: $250.</li>
+<li><strong>Riesgos:</strong> Si China invade Taiwán y se corta el suministro de chips, la producción cae un 50%. El Z-Score es de 3.5 (sin riesgo de quiebra financiera).</li>
+<li><strong>Recomendación Final:</strong> <strong>COMPRAR</strong>. Catalyst: Lanzamiento del modelo económico (Model 2) en 2025. El riesgo a la baja es la guerra comercial con China.</li>
+</ol>
+<h2>Plantilla de Excel del proyecto final</h2>
+<div class="admonition abstract">
+<p class="admonition-title">Descarga: andamiaje del modelo de valuación</p>
+<p><strong><a href="../../assets/plantillas/plantilla_reporte_final.xlsx">📊 plantilla_reporte_final.xlsx</a></strong></p>
+<p>Cinco hojas que cubren el entregable de Excel exigido por la rúbrica:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Hoja</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 Supuestos</strong></td>
+<td>Escenarios con <code>ELEGIR</code>, datos históricos y cálculo del WACC</td>
+</tr>
+<tr>
+<td><strong>2 Proyección</strong></td>
+<td>Ventas → EBIT → NOPAT → <strong>FCFF</strong> a 5 años</td>
+</tr>
+<tr>
+<td><strong>3 Valuación DCF</strong></td>
+<td>Descuento, valor terminal y puente EV → Equity → <em>target price</em></td>
+</tr>
+<tr>
+<td><strong>4 Comparables</strong></td>
+<td>Múltiplos del sector por <strong>mediana</strong>, valuación relativa y precio mezclado</td>
+</tr>
+<tr>
+<td><strong>5 Rúbrica</strong></td>
+<td>Autoevaluación sobre 100 puntos y comprobaciones técnicas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Viene con datos de ejemplo coherentes para que funcione desde el primer momento: DCF
+<strong>$47,12</strong>, Comps <strong>$47,32</strong>, mezclado <strong>$47,20</strong> frente a un precio de mercado de $42
+(+12,4 % → <strong>MANTENER</strong>). Que dos métodos independientes converjan es precisamente la
+señal de una valuación sana.</p>
+<p><strong>Sustituye los datos de la hoja 1 por los de tu empresa.</strong> La regla del modelo es que
+ningún número escrito a mano viva fuera de esa hoja.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

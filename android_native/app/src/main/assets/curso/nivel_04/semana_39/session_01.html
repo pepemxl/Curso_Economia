@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 39 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Comprender la Teoría Moderna de Portafolios (Markowitz) y la matemática de la Diversificación.</li>
+<li>Diferenciar entre Riesgo Sistemático (de mercado) y Riesgo No Sistemático (específico).</li>
+<li>Entender la Frontera Eficiente y el Ratio de Sharpe (Retorno ajustado por riesgo).</li>
+<li>Distinguir operativamente entre Asset Management (Gestión de Activos) y Wealth Management (Gestión de Patrimonios).</li>
+</ul>
+<hr />
+<h2>2. La Matemática de la Diversificación (Markowitz)</h2>
+<p>El dicho &ldquo;no pongas todos los huevos en una canasta&rdquo; es la base de las finanzas modernas. Pero Markowitz fue más allá: demostró que lo que importa no es cuántas canastas tienes, sino <strong>cómo se mueven los huevos entre sí</strong>. </p>
+<p>El motor de la diversificación es la <strong>Correlación (<span class="arithmatex">\(\rho\)</span>)</strong>, que mide cómo se mueven dos activos (de -1 a +1).</p>
+<ul>
+<li>Si dos acciones tienen correlación +1, suben y bajan juntas. Comprar ambas no reduce el riesgo.</li>
+<li>Si tienen correlación -1, cuando una baja, la otra sube. Combinarlas puede eliminar el riesgo matemáticamente.</li>
+</ul>
+<blockquote>
+<p><strong>💥 La Regla de Oro de Markowitz:</strong> Combinar activos con baja o negativa correlación reduce la varianza total del portafolio. El riesgo del portafolio siempre será menor que el promedio ponderado de los riesgos individuales. <em>Esa es la &ldquo;magia&rdquo; de la diversificación: obtienes rendimiento &ldquo;gratis&rdquo; eliminando volatilidad.</em></p>
+</blockquote>
+<hr />
+<h2>3. Riesgo Sistemático vs. Riesgo No Sistemático</h2>
+<p>Cuando construyes un portafolio, el riesgo total se divide en dos:</p>
+<ol>
+<li><strong>Riesgo No Sistemático (Específico):</strong> Es el riesgo de que el CEO de una de tus empresas renuncie, o que una fábrica se incendie. Se <strong>elimina completamente</strong> añadiendo acciones al portafolio (con 20-30 acciones de sectores distintos, este riesgo casi desaparece).</li>
+<li><strong>Riesgo Sistemático (De Mercado):</strong> Es el riesgo de que haya una recesión global, una pandemia o una guerra. Afecta a todas las acciones. <strong>No se puede eliminar diversificando</strong>. El mercado solo premia (con mayor retorno) a los inversores por asumir el Riesgo Sistemático (medido por la Beta que vimos en la Semana 24).</li>
+</ol>
+<hr />
+<h2>4. La Frontera Eficiente y el Ratio de Sharpe</h2>
+<p>Markowitz dibujó en un gráfico todas las combinaciones posibles de riesgo (Eje X) vs. retorno (Eje Y). </p>
+<ul>
+<li><strong>Frontera Eficiente:</strong> Es la línea curva superior del gráfico. Cualquier portafolio por debajo de esa línea es &ldquo;ineficiente&rdquo; porque asumes más riesgo del necesario para ese nivel de retorno. Un buen gestor de fondos siempre busca estar en la Frontera.</li>
+</ul>
+<p>Para medir si un portafolio es bueno, no miramos el retorno absoluto, miramos el <strong>Ratio de Sharpe</strong>:
+$$ \text{Sharpe} = \frac{R_p - R_f}{\sigma_p} $$
+<em>(Retorno del Portafolio - Tasa Libre de Riesgo) / Volatilidad del Portafolio).</em>
+Te dice cuánto retorno extra generó el gestor por cada unidad de riesgo asumido. Un Sharpe mayor a 1.0 es bueno; mayor a 2.0 es excepcional. (Recuerda el caso del Trader con retornos volátiles de la Semana 14).</p>
+<figure>
+  <img alt="El Fondo Beta apalancado domina al Fondo Alfa: mismo riesgo, 600 puntos básicos más de retorno" src="../../images/frontera_eficiente.webp" />
+<br />
+<figcaption>El Fondo Beta apalancado domina al Fondo Alfa: mismo riesgo, 600 puntos básicos más de retorno</figcaption>
+</figure>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

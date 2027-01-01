@@ -1,0 +1,30 @@
+.gradle/
+build/
+/local.properties
+/.idea/
+*.iml
+.DS_Store
+/captures
+.externalNativeBuild
+.cxx
+.kotlin/
+# Release signing — el keystore y las contraseñas son secretos, no van al repo.
+/keystore/
+/keystore.properties
+
+# APKs listos para repartir, que make.bat copia aquí.
+dist/
+# Cualquier keystore suelto, aunque quede fuera de keystore/.
+*.jks
+*.keystore
+
+# Artefactos de compilación y de Android Studio fuera de build/.
+*.apk
+*.aab
+*.ap_
+*.dex
+/app/release/
+/app/debug/
+*.hprof
+.navigation/
+*.log

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 27 · Sesión 2: Profundización</h1>
+<h2>3. Valoración de Startups: El &ldquo;Método VC&rdquo;</h2>
+<p>¿Cómo valora una empresa de quant en Wall Street a un equipo de 3 universitarios en un garaje con una app de Inteligencia Artificial que no ha generado ni un dólar de ingresos?</p>
+<p>La respuesta es: No puedes usar un Descuento de Flujos de Caja tradicional (DCF) porque el WACC es inestimable (la beta de una startup no existe) y los flujos de caja a 5 años son pura ciencia ficción (IncrementalCash = 0).</p>
+<p>Se utiliza el <strong>Método de Capital de Riesgo (Venture Capital Method)</strong>, cuyos pasos son:</p>
+<ol>
+<li><strong>Proyectar el Valor Terminal en el &ldquo;Exit&rdquo; (Salida):</strong> Generalmente, los fondos VC esperan que la startup sea comprada o salga a bolsa en 5 años. Estiman el Valor de la empresa en el Año 5 usando múltiplos de empresas comparables (ej. Valor = 10x Ventas del Año 5).</li>
+<li><strong>Aplicar una Tasa de Descuento Gigantesca:</strong> Como el riesgo de que la startup quiebre es altísimo (30-40% de ellas mueren), el VC no usa WACC. Usa una tasa objetivo de retorno (Target Rate) del 40% al 80% anual.</li>
+<li><strong>Calcular el Valor Post-Money (Postinversión):</strong> <span class="arithmatex">\(VP = \text{Valor Terminal} / (1 + Target Rate)^5\)</span></li>
+<li><strong>Calcular Valor Pre-Money (Preinversión):</strong> <span class="arithmatex">\(Pre-money = Post-money - Inversión Recibida\)</span>.</li>
+<li><strong>Calcular la Participación (Ownership):</strong> <span class="arithmatex">\(Participación = Inversión / Post-money Value\)</span>.</li>
+</ol>
+<hr />
+<h2>Cómo se estructura una operación de M&amp;A</h2>
+<p>Las decisiones de estructura determinan quién asume qué riesgo, y a menudo importan más que el
+precio.</p>
+<p><strong>Compra de acciones frente a compra de activos</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Acciones</strong> (<em>share deal</em>)</th>
+<th><strong>Activos</strong> (<em>asset deal</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué se adquiere</td>
+<td>La sociedad entera</td>
+<td>Activos y pasivos seleccionados</td>
+</tr>
+<tr>
+<td>Pasivos ocultos</td>
+<td><strong>Se heredan todos</strong></td>
+<td>Se dejan atrás los no asumidos</td>
+</tr>
+<tr>
+<td>Contratos y licencias</td>
+<td>Continúan</td>
+<td>Hay que renovarlos uno a uno</td>
+</tr>
+<tr>
+<td>Fiscalidad</td>
+<td>Suele favorecer al <strong>vendedor</strong></td>
+<td>Suele favorecer al <strong>comprador</strong> (revaloriza la base)</td>
+</tr>
+<tr>
+<td>Complejidad</td>
+<td>Menor</td>
+<td>Mayor</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Forma de pago</strong></p>
+<ul>
+<li><strong>Efectivo:</strong> el vendedor no asume riesgo del negocio combinado. Suele exigir menos prima.</li>
+<li><strong>Acciones del comprador:</strong> el vendedor comparte el riesgo (y el potencial) de las sinergias.
+  Señala que el comprador cree que <strong>sus propias acciones están caras</strong>.</li>
+<li><strong>Earn-out:</strong> parte del precio se paga solo si se cumplen objetivos futuros. Resuelve la
+  discrepancia de valoración cuando comprador y vendedor no se ponen de acuerdo sobre el futuro.</li>
+</ul>
+<p><strong>Las etapas de un proceso</strong></p>
+<ol>
+<li><strong>Teaser y NDA</strong> — información anónima; acuerdo de confidencialidad.</li>
+<li><strong>Cuaderno de venta (<em>Information Memorandum</em>)</strong> — la información completa.</li>
+<li><strong>Ofertas no vinculantes</strong> — rango de precio indicativo.</li>
+<li><strong>Due diligence</strong> — financiera, legal, fiscal, laboral, ambiental, tecnológica.</li>
+<li><strong>Oferta vinculante y SPA</strong> — contrato de compraventa con garantías (<em>reps &amp; warranties</em>).</li>
+<li><strong>Cierre e integración</strong> — donde se gana o se pierde el valor de verdad.</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">Dónde se destruye el valor: la integración</p>
+<p>Los estudios coinciden en que entre el 50 % y el 70 % de las fusiones destruyen valor para
+el accionista del comprador. Las causas casi nunca son de valuación:</p>
+<ul>
+<li><strong>Choque cultural.</strong> Es la causa citada con más frecuencia en las post-mortem.</li>
+<li><strong>Fuga de talento.</strong> Los mejores profesionales de la adquirida son los que tienen más
+  alternativas, y se van primero.</li>
+<li><strong>Sinergias de ingresos que no llegan.</strong> Las de <strong>costos</strong> (cerrar duplicidades) se
+  cumplen razonablemente; las de venta cruzada casi nunca.</li>
+<li><strong>Distracción de la dirección.</strong> Una integración consume 18-24 meses de atención directiva
+  que el negocio base deja de recibir.</li>
+</ul>
+<p>Por eso, al modelar una adquisición, la disciplina es: <strong>sé conservador con las sinergias de
+ingresos, realista con las de costos, y presupuesta explícitamente los costos de
+integración</strong>, que suelen equivaler a un año entero de las sinergias esperadas.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

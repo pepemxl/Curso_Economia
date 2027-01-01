@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 6 · Sesión 3: Aplicación Práctica</h1>
+<h2>5. Ejercicio Práctico: Impuestos y Balanza Fiscal</h2>
+<p>El país de &ldquo;Fiscalandia&rdquo; tiene los siguientes datos anuales:</p>
+<ul>
+<li>Recaudación por Impuestos (<span class="arithmatex">\(T\)</span>) = <span class="arithmatex">\(\$80,000\)</span> millones</li>
+<li>Gasto Público (<span class="arithmatex">\(G\)</span>) = <span class="arithmatex">\(\$120,000\)</span> millones</li>
+<li>PIB de Fiscalandia = <span class="arithmatex">\(\$500,000\)</span> millones</li>
+</ul>
+<p><strong>Análisis:</strong></p>
+<ol>
+<li><strong>Déficit Fiscal:</strong> <span class="arithmatex">\(\$120,000\)</span> (Gasto) - <span class="arithmatex">\(\$80,000\)</span> (Ingresos) = <strong><span class="arithmatex">\(\$40,000\)</span> millones de déficit</strong>.</li>
+<li><strong>Deuda:</strong> Para pagar ese déficit, el Ministerio de Finanzas tendrá que emitir <span class="arithmatex">\(\$40,000\)</span> millones en Bonos Soberanos.</li>
+<li><strong>Porcentaje del PIB:</strong> Si el PIB es <span class="arithmatex">\(\$500,000\)</span>, el déficit representa el <strong>8% del PIB</strong>. Un nivel muy alto para un solo año que probablemente obligará al Banco Central a subir tasas para atraer compradores para esos bonos, frenando la economía privada (Efecto Expulsión).</li>
+</ol>
+<hr />
+<h2>Segundo ejercicio: la sostenibilidad de la deuda</h2>
+<p>Fiscalandia sigue preocupada. Su deuda pública acumulada es de <strong><span class="arithmatex">\(\$300{,}000\)</span> millones</strong> sobre
+un PIB de <span class="arithmatex">\(\$500{,}000\)</span> millones.</p>
+<p><strong>Paso 1 — Ratio Deuda / PIB</strong></p>
+<div class="arithmatex">\[\frac{300{,}000}{500{,}000} = \mathbf{60\%}\]</div>
+<p><strong>Paso 2 — La ecuación de la dinámica de la deuda</strong></p>
+<p>Lo que determina si una deuda es sostenible no es su nivel, sino si el ratio <strong>crece o
+decrece</strong>. La condición depende de tres variables:</p>
+<div class="arithmatex">\[\Delta\left(\frac{D}{Y}\right) \approx (r - g)\frac{D}{Y} - sp\]</div>
+<p>donde <span class="arithmatex">\(r\)</span> es la tasa de interés real de la deuda, <span class="arithmatex">\(g\)</span> el crecimiento real del PIB y <span class="arithmatex">\(sp\)</span> el
+<strong>superávit primario</strong> (balance fiscal <em>antes</em> de intereses) como porcentaje del PIB.</p>
+<p><strong>Paso 3 — Aplicación con dos escenarios</strong></p>
+<p>Fiscalandia paga un <span class="arithmatex">\(r = 5\%\)</span> real y tiene un déficit primario. Recordemos su déficit total de
+<span class="arithmatex">\(\$40{,}000\)</span> millones (8 % del PIB). Si los intereses son <span class="arithmatex">\(5\% \times 300{,}000 = \$15{,}000\)</span>
+millones (3 % del PIB), su <strong>déficit primario</strong> es del 5 % (<span class="arithmatex">\(sp = -0.05\)</span>).</p>
+<p><em>Escenario A — La economía crece al 2 %:</em></p>
+<div class="arithmatex">\[\Delta(D/Y) = (0.05 - 0.02)(0.60) + 0.05 = 0.018 + 0.05 = \mathbf{+6.8 \text{ pp por año}}\]</div>
+<p>La deuda pasaría del 60 % al 66,8 % del PIB <strong>en un solo año</strong>. Insostenible.</p>
+<p><em>Escenario B — La economía crece al 6 %:</em></p>
+<div class="arithmatex">\[\Delta(D/Y) = (0.05 - 0.06)(0.60) + 0.05 = -0.006 + 0.05 = \mathbf{+4.4 \text{ pp}}\]</div>
+<p>Mejor, pero sigue creciendo: el déficit primario del 5 % es demasiado grande para compensarlo
+solo con crecimiento.</p>
+<p><strong>Paso 4 — ¿Cuánto tendría que ajustar?</strong></p>
+<p>Para estabilizar el ratio (<span class="arithmatex">\(\Delta = 0\)</span>) con <span class="arithmatex">\(g = 2\%\)</span>:</p>
+<div class="arithmatex">\[sp = (r - g)\frac{D}{Y} = (0.05 - 0.02)(0.60) = 0.018\]</div>
+<p>Fiscalandia necesita un <strong>superávit primario del 1,8 % del PIB</strong>, cuando hoy tiene un déficit
+primario del 5 %. <strong>El ajuste requerido es de 6,8 puntos del PIB</strong> — políticamente brutal:
+equivale a subir impuestos o recortar gasto por <span class="arithmatex">\(\$34{,}000\)</span> millones.</p>
+<div class="admonition danger">
+<p class="admonition-title">La condición <span class="arithmatex">\(r &gt; g\)</span> y por qué es el corazón del problema</p>
+<ul>
+<li>Si <span class="arithmatex">\(r &lt; g\)</span> (la economía crece más rápido que el costo de su deuda), el ratio se <strong>licúa
+  solo</strong>, incluso con déficit primario moderado. Es lo que ocurrió en las economías
+  desarrolladas entre 2010 y 2021, con tasas cerca de cero.</li>
+<li>Si <span class="arithmatex">\(r &gt; g\)</span>, la deuda crece por sí sola por el interés compuesto, y <strong>hace falta superávit
+  primario solo para no empeorar</strong>.</li>
+</ul>
+<p>Cuando los bancos centrales subieron tasas en 2022, muchos países pasaron de <span class="arithmatex">\(r &lt; g\)</span> a
+<span class="arithmatex">\(r &gt; g\)</span> de golpe. Ese cambio de régimen es la razón de fondo de las tensiones actuales sobre
+deuda soberana, y explica por qué la prima de riesgo de algunos países se disparó sin que su
+nivel de deuda hubiera cambiado.</p>
+</div>
+<hr />
+<h2>Tercer ejercicio: el impacto en una empresa concreta</h2>
+<p>Eres el CFO de una constructora de Fiscalandia. El Banco Central sube la tasa de referencia del
+<strong>4 % al 9 %</strong> para financiar el déficit y contener la inflación. Tus datos:</p>
+<ul>
+<li>Deuda a tasa variable: <strong><span class="arithmatex">\(\$50\)</span> millones</strong></li>
+<li>EBIT anual: <strong><span class="arithmatex">\(\$12\)</span> millones</strong></li>
+<li>El 60 % de tus ingresos proviene de obra pública</li>
+</ul>
+<p><strong>a) Impacto en el gasto financiero</strong></p>
+<div class="arithmatex">\[\text{Antes: } 50 \times 4\% = \$2.0\text{M} \qquad \text{Después: } 50 \times 9\% = \$4.5\text{M}\]</div>
+<p><strong>b) Cobertura de intereses</strong></p>
+<div class="arithmatex">\[\text{Antes: } \frac{12}{2.0} = 6.0\times \qquad \text{Después: } \frac{12}{4.5} = 2.7\times\]</div>
+<p>Todavía por encima del umbral habitual de 2,0×, pero el margen se ha reducido a menos de la
+mitad.</p>
+<p><strong>c) El segundo golpe, que casi nadie modela</strong></p>
+<p>El gobierno subió tasas porque tiene déficit. Para cerrarlo, lo más probable es que <strong>recorte
+inversión pública</strong> — que es el 60 % de tu cartera. Si la obra pública cae un 30 %:</p>
+<div class="arithmatex">\[\text{Ingresos} \downarrow 18\% \Longrightarrow EBIT \approx \$8\text{M (asumiendo margen constante)}\]</div>
+<div class="arithmatex">\[\text{Cobertura} = \frac{8}{4.5} = \mathbf{1.8\times} \;\Rightarrow\; \textbf{incumplimiento de covenant}\]</div>
+<p><strong>d) Qué haría el CFO</strong></p>
+<ol>
+<li><strong>Cubrir el riesgo de tasa</strong> con un swap de variable a fijo (Semana 30), fijando el costo
+   antes de que suba más.</li>
+<li><strong>Alargar vencimientos</strong> ahora, aunque cueste más, para no tener que refinanciar en el peor
+   momento.</li>
+<li><strong>Renegociar covenants</strong> con el banco <em>antes</em> de incumplirlos: la posición negociadora es
+   incomparablemente mejor.</li>
+<li><strong>Diversificar la cartera</strong> hacia obra privada, reduciendo la correlación con el ciclo fiscal.</li>
+</ol>
+<p><strong>La lección de método:</strong> el análisis macroeconómico no es contexto decorativo para el modelo.
+Aquí, una única decisión del Banco Central golpea <strong>simultáneamente</strong> el numerador (EBIT, vía
+menor obra pública) y el denominador (intereses) del mismo ratio. Modelar solo uno de los dos
+efectos subestima gravemente el riesgo.</p>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

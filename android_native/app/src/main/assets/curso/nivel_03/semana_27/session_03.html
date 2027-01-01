@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 27 · Sesión 3: Aplicación Práctica</h1>
+<h2>4. Ejercicio Práctico: El Método de Capital de Riesgo</h2>
+<p>Eres socio de un fondo de Venture Capital. Dos estudiantes te presentan &ldquo;CitrusAI&rdquo;, una app de agronomía. Piden <strong>$2,000,000</strong>.
+Tú analizas el mercado:</p>
+<ul>
+<li>Estimas que en 5 años, la startup generará $10M de ventas. Los múltiplos de empresas tech agrícolas en ese momento son de 5x Ventas. <strong>Valor Terminal = $50,000,000</strong>.</li>
+<li>Tu fondo exige una tasa de retorno objetivo del <strong>50% anual</strong> por el altísimo riesgo.</li>
+</ul>
+<p><strong>Calculando la Valoración:</strong></p>
+<ol>
+<li><strong>Valor Post-Money (Hoy):</strong> <span class="arithmatex">\(\frac{50,000,000}{(1 + 0.50)^5} = \frac{50,000,000}{7.59} = \mathbf{\$6,585,774}\)</span></li>
+<li><strong>Valor Pre-Money:</strong> Post-Money - Inversión = <span class="arithmatex">\(\$6,585,774 - \$2,000,000 = \mathbf{\$4,585,774}\)</span></li>
+<li><strong>Participación de tu fondo (Ownership):</strong> Inversión / Post-Money = <span class="arithmatex">\(\$2M / \$6.58M = \mathbf{30.37\%}\)</span></li>
+</ol>
+<p><strong>El Veredicto Financiero:</strong>
+Le dices a los fundadores: <em>&ldquo;Les daremos $2 millones. Su empresa vale $4.58 millones antes de nuestra inversión (Pre-money). Nos quedaremos con el 30.37% de las acciones de la compañía. Si en 5 años venden la empresa en $50 millones, nuestro 30% valdrá $15 millones, cumpliendo nuestro retorno del 50% anual. Tomen o dejen&rdquo;</em>. (Los fundadores aceptan porque necesitan el dinero para sobrevivir, aceptando la dilución).</p>
+<hr />
+<h2>Segundo ejercicio: la dilución que el método de VC ignora</h2>
+<p>El cálculo anterior asume que <strong>no habrá más rondas</strong>. Veamos qué pasa en la realidad.</p>
+<p>Tu fondo entra con el <strong>30,37 %</strong> de CitrusAI. Dos años después, la empresa levanta una <strong>Serie
+B</strong> de <span class="arithmatex">\(\$5\)</span> millones con una valoración pre-money de <span class="arithmatex">\(\$20\)</span> millones.</p>
+<p><strong>Paso 1 — Nueva estructura tras la Serie B</strong></p>
+<div class="arithmatex">\[\text{Post-money} = 20 + 5 = \$25\text{M} \qquad \text{Nuevo inversor} = \frac{5}{25} = 20\%\]</div>
+<p><strong>Paso 2 — Tu participación diluida</strong></p>
+<div class="arithmatex">\[30.37\% \times (1 - 0.20) = \mathbf{24.30\%}\]</div>
+<p><strong>Paso 3 — Una Serie C de <span class="arithmatex">\(\$15\)</span> M sobre <span class="arithmatex">\(\$60\)</span> M pre-money</strong></p>
+<div class="arithmatex">\[\text{Nuevo inversor} = \frac{15}{75} = 20\% \quad \Rightarrow \quad 24.30\% \times 0.80 = \mathbf{19.44\%}\]</div>
+<p><strong>Paso 4 — El <em>pool</em> de opciones para empleados</strong></p>
+<p>Antes de la salida, el consejo amplía el <em>pool</em> de opciones en un 10 %:</p>
+<div class="arithmatex">\[19.44\% \times 0.90 = \mathbf{17.50\%}\]</div>
+<p><strong>Resumen de la dilución:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Momento</th>
+<th>Tu participación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Serie A (tu entrada)</td>
+<td><strong>30,37 %</strong></td>
+</tr>
+<tr>
+<td>Tras Serie B</td>
+<td>24,30 %</td>
+</tr>
+<tr>
+<td>Tras Serie C</td>
+<td>19,44 %</td>
+</tr>
+<tr>
+<td>Tras ampliar el <em>pool</em></td>
+<td><strong>17,50 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Perdiste el 42 % de tu participación sin vender una sola acción.</strong></p>
+<p><strong>Paso 5 — ¿Se cumple el retorno objetivo?</strong></p>
+<p>Si la salida es de <span class="arithmatex">\(\$50\)</span> M como se proyectó:</p>
+<div class="arithmatex">\[0.1750 \times 50{,}000{,}000 = \$8.75\text{M}\]</div>
+<p>Sobre <span class="arithmatex">\(\$2\)</span> M invertidos son <strong>4,37×</strong> en 5 años, es decir un <strong>34,3 % anual</strong>. Muy lejos del
+50 % objetivo.</p>
+<p>Para alcanzar realmente el 50 % anual con esa dilución, la salida tendría que ser:</p>
+<div class="arithmatex">\[\frac{2{,}000{,}000 \times (1.50)^5}{0.1750} = \frac{15{,}187{,}500}{0.1750} = \mathbf{\$86.8 \text{ millones}}\]</div>
+<p><strong>La salida tendría que ser un 73 % mayor de lo proyectado.</strong></p>
+<div class="admonition tip">
+<p class="admonition-title">Cómo se protege un fondo en la práctica</p>
+<ul>
+<li><strong>Derechos <em>pro-rata</em>:</strong> el derecho (no la obligación) a participar en rondas futuras para
+  mantener el porcentaje. Es la protección más común y la más valiosa.</li>
+<li><strong>Cláusulas antidilución.</strong> Si una ronda futura se hace a <strong>menor</strong> valoración (<em>down
+  round</em>), ajustan el precio de conversión de tus acciones:<ul>
+<li><em>Full ratchet:</em> tu precio se reajusta al de la nueva ronda. Brutal para los fundadores.</li>
+<li><em>Weighted average:</em> ajuste proporcional al tamaño de la ronda. Es el estándar de mercado.</li>
+</ul>
+</li>
+<li><strong>Preferencia de liquidación.</strong> En una salida, cobras <strong>antes</strong> que los ordinarios. Una
+  preferencia 1× no participativa significa que recuperas tu inversión primero, o conviertes
+  a ordinarias y cobras tu porcentaje — lo que sea mayor.</li>
+<li><strong>Calcular siempre sobre la base totalmente diluida</strong> (<em>fully diluted</em>), incluyendo
+  opciones, notas convertibles y SAFE pendientes. Un 30 % sobre acciones emitidas puede ser
+  un 22 % sobre la base diluida.</li>
+</ul>
+</div>
+<hr />
+<h2>Los tres métodos de valuación en M&amp;A y por qué dan resultados distintos</h2>
+<p>En una operación real nunca se presenta un solo número. Se presenta el <strong>campo de fútbol</strong>
+(<em>football field</em>): un gráfico de barras con el rango que da cada método.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Qué mide</th>
+<th>Sesgo típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DCF</strong></td>
+<td>Valor intrínseco de los flujos</td>
+<td>El más sensible a supuestos; rango amplio</td>
+</tr>
+<tr>
+<td><strong>Trading comps</strong></td>
+<td>Lo que el mercado paga hoy por empresas similares</td>
+<td><strong>El más bajo</strong>: no incluye prima de control</td>
+</tr>
+<tr>
+<td><strong>Transaction comps</strong></td>
+<td>Lo que compradores pagaron en operaciones pasadas</td>
+<td><strong>El más alto</strong>: incluye prima de control y sinergias</td>
+</tr>
+<tr>
+<td><strong>LBO</strong></td>
+<td>El máximo que un fondo de private equity podría pagar</td>
+<td>Suelo de la valoración</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Por qué los <em>transaction comps</em> son sistemáticamente más altos.</strong> Tres razones acumulativas:</p>
+<ol>
+<li><strong>Prima de control.</strong> Quien compra el 100 % puede cambiar la dirección, la estrategia y la
+   estructura de capital. Eso vale, y se paga: típicamente <strong>20-40 %</strong> sobre el precio de mercado.</li>
+<li><strong>Sinergias.</strong> El comprador espera ahorros de costos o ingresos adicionales que un accionista
+   minoritario no puede capturar.</li>
+<li><strong>Competencia en la subasta.</strong> Si hay varios postores, el precio final incorpora parte del
+   valor que el ganador esperaba capturar — la llamada <strong>maldición del ganador</strong>.</li>
+</ol>
+<div class="admonition danger">
+<p class="admonition-title">La aritmética de las sinergias</p>
+<p>La regla que decide si una adquisición crea valor:</p>
+<div class="arithmatex">\[\text{Valor creado} = \text{Sinergias} - \text{Prima pagada}\]</div>
+<p>Si compras una empresa que vale <span class="arithmatex">\(\$100\)</span> M pagando <span class="arithmatex">\(\$130\)</span> M porque esperas <span class="arithmatex">\(\$50\)</span> M de
+sinergias, creas <span class="arithmatex">\(\$20\)</span> M. Si las sinergias resultan ser <span class="arithmatex">\(\$20\)</span> M, <strong>destruyes <span class="arithmatex">\(\$10\)</span> M</strong>.</p>
+<p>Los estudios empíricos son consistentes y desalentadores: entre el <strong>50 % y el 70 %</strong> de las
+fusiones destruyen valor para el accionista del comprador. Las sinergias de <strong>costos</strong> (cerrar
+duplicidades) se materializan razonablemente; las de <strong>ingresos</strong> (venta cruzada) casi nunca.</p>
+<p>Por eso la reacción típica del mercado al anuncio de una gran adquisición es: <strong>sube la
+acción del comprado, baja la del comprador</strong>. El mercado está diciendo que la prima es
+demasiado alta.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

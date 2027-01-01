@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 12 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: El &ldquo;Impuesto Inflacionario&rdquo; y la trampa de los bonos largos</h2>
+<p><em>Eres analista de renta fija en un fondo de pensiones. Hay una crisis mundial de suministros y la inflación global, que estaba en 2%, salta de golpe al 8%. El Banco Central reacciona subiendo la tasa de interés nominal del 4% al 11%.</em></p>
+<p>Tienes en el portafolio del fondo un Bono del Tesoro a 10 años que paga un cupón fijo del 4% nominal. El precio de mercado de ese bono hoy es de $100.</p>
+<p><strong>Tu Análisis Matemático y Decision:</strong></p>
+<ol>
+<li><strong>Tasa Real Negativa:</strong> Antes, el inversor ganaba <span class="arithmatex">\(4\% - 2\% = 2\%\)</span> real. Hoy, si la inflación es 8% y el bono sigue pagando 4%, la <strong>Tasa Real es</strong> <span class="arithmatex">\((1.04 / 1.08) - 1 = -3.7\%\)</span> anual real. Es una pérdida asegurada del poder adquisitivo.</li>
+<li><strong>Ajuste de Mercado (Mark to Market):</strong> Como ningún inversor racional querrá un bono que le da una tasa real negativa, todos venderán ese bono. Para que el bono sea atractivo, su precio debe caer drásticamente (ej. a $75) para que el &ldquo;rendimiento al vencimiento&rdquo; suba hacia el 11% (la nueva tasa nominal del mercado).</li>
+<li><strong>Acción:</strong> ¡Venta en pánico del bono de 10 años! Migración a un bono &ldquo;inflation-linked&rdquo; (bono atado a la inflación, como los TIPS o el Udibono mexicano), donde el principal se ajusta por la inflación, garantizando matemáticamente una Tasa Real positiva sin importar lo que haga el IPC.</li>
+</ol>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 12</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li>Ross, Westerfield, Jordan. <em>Fundamentos de Finanzas Corporativas</em>. Capítulo 5 (Tasas de interés, inflación y equivalencia). </li>
+<li><em>Lecture complementaria:</em> Investopedia sobre el &ldquo;Efecto Fisher&rdquo;.</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>¿Por qué la fórmula de la Tasa Real Aproximada (<span class="arithmatex">\(r = i - h\)</span>) es peligrosa en países latinoamericanos con inflaciones superiores al 10% anual? Explica matemáticamente el &ldquo;error&rdquo; que se comete.</li>
+<li>Si mañana announce que la inflación cae a 0% (deflación total o precios estables), ¿se dispararían o desplomarían las tasas nominales que ofrecen los bancos? ¿Por qué?</li>
+</ol>
+<p><strong>C. Ejercicio Matemático a entregar:</strong></p>
+<ol>
+<li><strong>Equivalencia de Tasas:</strong> Tienes una tarjeta de crédito que cobra una Tasa Nominal Anual del 36% capitalizable mensualmente. El banco te ofrece refinanciarla a una Tasa Nominal Semestral. ¿Cuál debe ser exactamente la Tasa Nominal Semestral capitalizable trimestralmente (<span class="arithmatex">\(m=2\)</span>) para que el préstamo sea matemáticamente equivalente? (Muestra tu fórmula y despeje).</li>
+<li><strong>Ecuación de Fisher:</strong> El gobierno emite un certificado de ahorro que paga una tasa nominal del 15% capitalizable mensual. La inflación anual proyectada es del 9%. Calcula:
+   a) La Tasa Efectiva Anual (EAR) de este certificado.
+   b) La Tasa Real Efectiva Anual usando la fórmula exacta de Fisher.</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Equivalencia de tasas</strong></p>
+<p>Dos tasas son equivalentes cuando producen <strong>la misma EAR</strong>. Primero calculamos
+la de la tarjeta (36 % nominal anual, capitalizable mensualmente):</p>
+<div class="arithmatex">\[i_{mensual} = \frac{0.36}{12} = 0.03\]</div>
+<div class="arithmatex">\[EAR = (1.03)^{12} - 1 = 1.425761 - 1 = 42.5761\%\]</div>
+<p>Ahora buscamos la tasa nominal semestral <span class="arithmatex">\(j\)</span> con <span class="arithmatex">\(m=2\)</span> <strong>capitalizaciones por
+semestre</strong> (es decir, capitalización trimestral: 4 trimestres al año). Igualamos
+ambas EAR:</p>
+<div class="arithmatex">\[\left(1 + \frac{j}{2}\right)^{4} = 1.425761\]</div>
+<div class="arithmatex">\[1 + \frac{j}{2} = (1.425761)^{1/4} = 1.0927271\]</div>
+<div class="arithmatex">\[\frac{j}{2} = 0.0927271 \Longrightarrow j = \mathbf{18.5454\%}\]</div>
+<p><strong>Comprobación:</strong> tasa trimestral <span class="arithmatex">\(= 9.27271\%\)</span>, y
+<span class="arithmatex">\((1.0927271)^4 - 1 = 42.5761\%\)</span> ✓ — idéntica a la de la tarjeta.</p>
+<p>El refinanciamiento es <strong>puro maquillaje</strong>: &ldquo;18.55 % semestral&rdquo; suena mucho mejor
+que &ldquo;36 % anual&rdquo;, pero el costo real es exactamente el mismo 42.58 % efectivo.</p>
+<p><strong>2. Ecuación de Fisher</strong></p>
+<p><em>a) Tasa Efectiva Anual del certificado (15 % nominal, capitalizable mensual):</em></p>
+<div class="arithmatex">\[i_{mensual} = \frac{0.15}{12} = 0.0125\]</div>
+<div class="arithmatex">\[EAR = (1.0125)^{12} - 1 = 1.160755 - 1 = \mathbf{16.0755\%}\]</div>
+<p><em>b) Tasa Real Efectiva Anual — fórmula exacta de Fisher:</em></p>
+<div class="arithmatex">\[1 + r_{real} = \frac{1 + r_{nominal}}{1 + \pi}\]</div>
+<div class="arithmatex">\[1 + r_{real} = \frac{1.160755}{1.09} = 1.0649124\]</div>
+<div class="arithmatex">\[r_{real} = \mathbf{6.4912\%}\]</div>
+<div class="admonition warning">
+<p class="admonition-title">Por qué la aproximación no basta</p>
+<p>La regla rápida <span class="arithmatex">\(r_{real} \approx r_{nom} - \pi\)</span> daría
+<span class="arithmatex">\(16.0755\% - 9\% = 7.08\%\)</span>, <strong>sobreestimando el rendimiento real en 0.59
+puntos porcentuales</strong>.</p>
+<p>La aproximación solo es aceptable con inflación baja (por debajo del 3-4 %).
+En economías con inflación de dos dígitos el error se vuelve enorme, y es
+justo ahí donde más importa acertar. Usa siempre la fórmula exacta.</p>
+<p><strong>Conclusión de inversión:</strong> el certificado sí protege el poder adquisitivo
+—gana 6.49 % real— pero rinde bastante menos de lo que sugiere el &ldquo;15 %&rdquo;
+del cartel. Y ese 6.49 % es <em>antes</em> de impuestos, que en muchos países se
+cobran sobre el rendimiento <strong>nominal</strong>, no el real.</p>
+</div>
+</details>
+<hr />
+<p><em>¡Felicidades por completar la Semana 12! Ya nadie podrá engañarte con tasas de cartelera infladas por la capitalización o destruidas por la inflación. En la Semana 13 subiremos la dificultad: Series de Pagos (Anualidades, perpetuidades) y cómo se amortizan los préstamos.</em></p>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

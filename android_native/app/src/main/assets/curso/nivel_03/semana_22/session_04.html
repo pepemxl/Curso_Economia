@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 22 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>6. Análisis de Caso: La narco-economía del EBITDA en las Telecomunicaciones</h2>
+<p><em>Eres un analista de renta fija evalUando comprar los bonos de una gran empresa de telecomunicaciones (ej. estilo AT&amp;T o Vodafone).</em></p>
+<p>La empresa presume en sus presentaciones de titulares: <em>&ldquo;Generamos un EBITDA récord de $10,000 millones este año&rdquo;</em>. El CEO propone pagar un dividendo gigantesco usando ese dinero.</p>
+<p><strong>Tu Autopsia Financiera:</strong></p>
+<ol>
+<li><strong>La trampa del EBITDA:</strong> Una empresa de telecom requiere laying miles de kilómetros de cable de fibra óptica y construir torres celulares cada año para seguir compitiendo. Ese desgaste es &ldquo;Depreciación&rdquo;. El EBITDA lo ignora.</li>
+<li><strong>La Realidad del FCF:</strong> Tomas el EBITDA de $10,000M. Le restas impuestos ( aprox $2,000M). Le restas el <strong>CapEx</strong> requerido para mantener la red viva y expandirla ($5,000M). Le restas aumento en capital de trabajo ($500M). </li>
+<li><strong>El Resultado:</strong> El FCFF real es de solo $2,500M. </li>
+<li><strong>El Verdicto:</strong> Si la empresa paga $4,000M en dividendos (basándose en su EBITDA), destruirá su flujo de caja. Tendrá que emitir más deuda ($1,500M) para pagar el dividendo que prometió. Rápidamente, advertimos a los tenedores de bonos que el dividendo es suicida y la calificación crediticia de la empresa debe ser degradada a &ldquo;Bonos Basura&rdquo; (High Yield/Junk).</li>
+</ol>
+<hr />
+<h2>7. Tareas y Evaluación de la Semana 22</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li><em>Fundamentos de Finanzas Corporativas</em> (Ross, Westerfield, Jordan). Capítulo 3 (Análisis de Estados Financieros y Dupont) y lectura de Capítulo sobre Flujos de Caja y Valuación de Empresas.</li>
+<li><em>Lectura recomendada:</em> Cartas de Warren Buffett a accionistas de Berkshire Hathaway (Busca &ldquo;Buffett EBITDA quote&rdquo; para leer sus argumentos sobre la depreciación y los capex fantasma).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Basado en el Modelo Dupont, describe una empresa que tenga un ROE alto totalmente impulsado por el &ldquo;Multiplicador del Capital&rdquo;. ¿Qué le pasaría a ese ROE si el Banco Central sube las tasas de interés de forma agresiva?</li>
+<li>¿Por qué el EBITDA puede ser una métrica engañosa para empresas de software y tecnología en comparación con empresas de aviación o acero? (Pista: Diferencia de CapEx y Depreciación).</li>
+</ol>
+<p><strong>C. Ejercicio Práctico a entregar:</strong>
+La empresa &ldquo;LogisticsPro&rdquo; reporta su año fiscal:</p>
+<ul>
+<li>Ventas: $5,000,000</li>
+<li>Utilidad Neta: $300,000</li>
+<li>Activos Totales: $2,500,000</li>
+<li>Patrimonio: $1,000,000 (Lo demás es deuda)</li>
+<li>EBITDA: $600,000</li>
+<li>Depreciación: $100,000</li>
+<li>Tasa de Impuestos: 25% (Nota: Para simplificar, asume que los impuestos pagados son exactamente el 25% del EBT. El EBT es el EBIT menos gastos financieros. Asumamos que el EBIT = $500,000 y el Gasto Financiero fue de $50,000. El EBT = $450,000. Impuestos = $112,500. Comprueba que la Utilidad Neta cuadra con el inventario de cuentas dadas).
+<em>(Nota 2: La Utilidad Neta fue $300,000, para que ignore el desglose impositivo y se focalice en las fórmulas que te doy abajo).</em></li>
+</ul>
+<p>Contesta:</p>
+<ol>
+<li><strong>Análisis Dupont:</strong> Usa los datos (Ventas, Utilidad Neta, Activos Totales, Patrimonio) para calcular los 3 componentes del modelo Dupont y comprueba que el ROE final es del 30%. (Muestra las 3 multiplicaciones).</li>
+<li><strong>Cálculo de FCFF:</strong> Usando el EBITDA de $600k, Depreciación de $100k, y asumiendo que el EBIT es de $500k. Calcula el NOPAT (<span class="arithmatex">\(EBIT \times (1 - 0.25)\)</span>). </li>
+<li>Si la empresa tuvo un CapEx de $150,000 y un aumento en capital de trabajo de $50,000, ¿cuál es el Flujo de Caja Libre de la Firma (FCFF)? Muestra el desglose paso a paso.</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Análisis Dupont de &ldquo;LogisticsPro&rdquo;</strong></p>
+<p>El modelo descompone el ROE en tres palancas independientes:</p>
+<div class="arithmatex">\[ROE = \underbrace{\frac{UN}{Ventas}}_{\text{Margen}} \times \underbrace{\frac{Ventas}{Activos}}_{\text{Rotación}} \times \underbrace{\frac{Activos}{Patrimonio}}_{\text{Apalancamiento}}\]</div>
+<p><em>Componente 1 — Margen Neto (rentabilidad):</em></p>
+<div class="arithmatex">\[\frac{300{,}000}{5{,}000{,}000} = 0.06 = \mathbf{6\%}\]</div>
+<p><em>Componente 2 — Rotación de Activos (eficiencia):</em></p>
+<div class="arithmatex">\[\frac{5{,}000{,}000}{2{,}500{,}000} = \mathbf{2.0\times}\]</div>
+<p><em>Componente 3 — Multiplicador de Apalancamiento (financiamiento):</em></p>
+<div class="arithmatex">\[\frac{2{,}500{,}000}{1{,}000{,}000} = \mathbf{2.5\times}\]</div>
+<p><em>Producto de los tres:</em></p>
+<div class="arithmatex">\[ROE = 0.06 \times 2.0 \times 2.5 = 0.30 = \mathbf{30\%} \quad ✓\]</div>
+<p><strong>Comprobación directa:</strong> <span class="arithmatex">\(300{,}000 / 1{,}000{,}000 = 30\%\)</span> ✓</p>
+<div class="admonition warning">
+<p class="admonition-title">De dónde sale realmente ese 30 %</p>
+<p>Un ROE del 30 % suena espectacular, pero el Dupont revela su origen: el
+margen es modesto (6 %) y la eficiencia es normal (2.0×). <strong>El
+apalancamiento de 2.5× es lo que infla el resultado.</strong></p>
+<p>Traducido: de los <span class="arithmatex">\(\$2.5\)</span> millones de activos, <strong><span class="arithmatex">\(\$1.5\)</span> millones son deuda</strong>
+(<span class="arithmatex">\(2{,}500{,}000 - 1{,}000{,}000\)</span>). La empresa opera con 60 % de deuda sobre
+activos.</p>
+<p>Sin apalancamiento (financiada 100 % con patrimonio), su ROE sería
+<span class="arithmatex">\(6\% \times 2.0 = 12\%\)</span>. El resto —18 puntos porcentuales— es <strong>riesgo
+financiero, no talento operativo</strong>. Y ese mismo apalancamiento multiplica las
+pérdidas cuando el ciclo se voltea. Es exactamente la razón por la que se
+descompone el ROE en lugar de mirarlo como un solo número.</p>
+</div>
+<p><strong>2. Cálculo del NOPAT</strong></p>
+<div class="arithmatex">\[NOPAT = EBIT \times (1 - t) = 500{,}000 \times (1 - 0.25) = \mathbf{\$375{,}000}\]</div>
+<p>El NOPAT es la utilidad operativa después de impuestos <strong>como si la empresa no
+tuviera deuda</strong>. Se parte del EBIT, no del EBT, precisamente para excluir el
+efecto del financiamiento: el FCFF pertenece a <em>todos</em> los proveedores de capital
+(accionistas <strong>y</strong> acreedores), así que el ahorro fiscal de la deuda no se cuenta
+aquí — ya está recogido en el WACC (Semana 24).</p>
+<p><strong>3. Flujo de Caja Libre de la Firma (FCFF)</strong></p>
+<div class="arithmatex">\[FCFF = NOPAT + D\&amp;A - CapEx - \Delta \text{Capital de Trabajo}\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Monto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOPAT</td>
+<td>375,000</td>
+</tr>
+<tr>
+<td>(+) Depreciación y Amortización</td>
+<td>100,000</td>
+</tr>
+<tr>
+<td>(−) CapEx</td>
+<td>(150,000)</td>
+</tr>
+<tr>
+<td>(−) Aumento en Capital de Trabajo</td>
+<td>(50,000)</td>
+</tr>
+<tr>
+<td><strong>= FCFF</strong></td>
+<td><strong>275,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>FCFF = $275,000.</strong></p>
+<p>Los signos, uno a uno: la <strong>D&amp;A se suma</strong> porque redujo el EBIT sin salida de
+caja; el <strong>CapEx se resta</strong> porque es caja real que sale a mantener la capacidad
+productiva; y el <strong>aumento de capital de trabajo se resta</strong> porque más inventario
+o más cartera por cobrar inmovilizan efectivo.</p>
+<p>Estos <span class="arithmatex">\(\$275{,}000\)</span> son lo que se descuenta al WACC en un modelo DCF (Semana 37).
+Nota la distancia con el EBITDA de <span class="arithmatex">\(\$600{,}000\)</span>: <strong>el EBITDA sobreestima la caja
+disponible en más del doble</strong>, porque ignora impuestos, inversión y capital de
+trabajo. Por eso se dice que el EBITDA no es flujo de caja.</p>
+</details>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

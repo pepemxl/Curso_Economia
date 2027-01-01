@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 20 · Sesión 2: Profundización</h1>
+<h2>4. Las Funciones Clave en Excel para Monte Carlo</h2>
+<p>Para hacer Monte Carlo sin necesidad de programar en Python o VBA, usamos dos funciones de Excel combinadas:</p>
+<ol>
+<li><strong>=ALEATORIO() o =ALEATORIO.ENTRE():</strong> Genera un número al azar entre 0 y 1. Es el &ldquo;motor aleatorio&rdquo; de la simulación (representa la probabilidad acumulada).</li>
+<li>
+<p><strong>=INV.NORM(probabilidad; media; desv_estándar):</strong> Toma un número de probabilidad (entre 0 y 1) y lo traduce a un valor real basado en la Campana de Gauss (Distribución Normal de la Semana 15).</p>
+</li>
+<li>
+<p><strong>La Magia:</strong> <code>=INV.NORM(ALEATORIO(); 10; 1)</code>
+  Excel generará un número aleatorio (ej. 0.45), lo meterá en la inversa de la distribución normal con media 10 y desviación 1, y te arrojará un precio de venta aleatorio de $9.87. Cada vez que presiones F9 (recalcular), Excel lanzará los &ldquo;dados&rdquo; y te dará un nuevo escenario completo.</p>
+</li>
+</ol>
+<hr />
+<h2>Análisis de sensibilidad, escenarios y simulación: tres herramientas distintas</h2>
+<p>Se confunden constantemente, pero responden preguntas diferentes:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Qué varía</th>
+<th>Qué responde</th>
+<th>Limitación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sensibilidad</strong></td>
+<td>Una variable a la vez</td>
+<td>¿A qué soy más sensible?</td>
+<td>Ignora que las variables se mueven juntas</td>
+</tr>
+<tr>
+<td><strong>Escenarios</strong></td>
+<td>Varias a la vez, en combinaciones coherentes</td>
+<td>¿Qué pasa si se cumple esta historia?</td>
+<td>Solo 3 o 4 futuros posibles</td>
+</tr>
+<tr>
+<td><strong>Monte Carlo</strong></td>
+<td>Todas, miles de veces, según su distribución</td>
+<td>¿Cuál es la <strong>distribución</strong> de resultados?</td>
+<td>Exige estimar distribuciones y correlaciones</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sensibilidad: el gráfico tornado.</strong> Se varía cada supuesto ±20 % manteniendo el resto fijo y
+se ordenan las variables por el ancho de su efecto sobre el resultado. La forma resultante —
+barras largas arriba, cortas abajo— da nombre al gráfico. Su utilidad es de priorización: <strong>te
+dice dónde invertir el esfuerzo de investigación.</strong> No tiene sentido afinar una variable que
+mueve el VAN un 2 % mientras otra lo mueve un 60 %.</p>
+<p><strong>Escenarios: coherencia interna.</strong> El error de la sensibilidad es que trata las variables como
+independientes. En una recesión no cae solo el volumen de ventas: también bajan los precios,
+suben los días de cobro y se encarece el crédito. Un escenario pesimista <strong>debe mover todas
+esas variables a la vez y en la dirección correcta</strong>. Por eso se construyen como narrativas, no
+como porcentajes sueltos.</p>
+<p><strong>Monte Carlo: la distribución completa.</strong> Es el único de los tres que devuelve
+<strong>probabilidades</strong>. No dice &ldquo;el VAN pesimista es −$500,000&rdquo;, dice &ldquo;hay un 12 % de probabilidad
+de perder más de $500,000&rdquo;. Esa diferencia es la que permite decidir con criterio de riesgo.</p>
+<hr />
+<h2>Cómo elegir la distribución de cada variable</h2>
+<p>Es la decisión que más determina la calidad de una simulación, y la que más se improvisa:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Distribución</th>
+<th>Cuándo usarla</th>
+<th>Parámetros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Normal</strong></td>
+<td>Variables simétricas alrededor de un valor central (precios, retornos)</td>
+<td>media, <span class="arithmatex">\(\sigma\)</span></td>
+</tr>
+<tr>
+<td><strong>Lognormal</strong></td>
+<td>Variables que <strong>no pueden ser negativas</strong> y tienen cola derecha (precios de activos, ingresos)</td>
+<td>media y <span class="arithmatex">\(\sigma\)</span> del logaritmo</td>
+</tr>
+<tr>
+<td><strong>Triangular</strong></td>
+<td>Cuando solo tienes las estimaciones de un experto: mínimo, más probable, máximo</td>
+<td>3 puntos</td>
+</tr>
+<tr>
+<td><strong>Uniforme</strong></td>
+<td>Ignorancia total dentro de un rango</td>
+<td>mínimo, máximo</td>
+</tr>
+<tr>
+<td><strong>PERT / Beta</strong></td>
+<td>Como la triangular, pero con más peso en el valor más probable</td>
+<td>3 puntos</td>
+</tr>
+<tr>
+<td><strong>Discreta</strong></td>
+<td>Eventos con resultados contables (¿aprueban la licencia?)</td>
+<td>valores y probabilidades</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning">
+<p class="admonition-title">Los dos errores que invalidan una simulación</p>
+<p><strong>1. Usar la normal para variables acotadas.</strong> Un costo de construcción no puede ser
+negativo, pero la normal siempre asigna probabilidad a la cola izquierda. Con media 300,000
+y <span class="arithmatex">\(\sigma\)</span> 50,000, la probabilidad de un costo negativo es despreciable; con media 100,000
+y <span class="arithmatex">\(\sigma\)</span> 80,000, ya no lo es. Para esos casos, <strong>lognormal o triangular</strong>.</p>
+<p><strong>2. Ignorar las correlaciones.</strong> Es el error grave. Si simulas precio de venta y costo de
+construcción como <strong>independientes</strong>, estás asumiendo que pueden moverse en direcciones
+opuestas libremente. En la realidad ambos dependen del ciclo inmobiliario y están
+<strong>positivamente correlacionados</strong>.</p>
+<p>El efecto es sistemático: <strong>ignorar correlaciones positivas subestima el riesgo</strong>, porque
+la diversificación aparente no existe. Es exactamente el fallo que hundió a LTCM en 1998
+(Semana 39) y a los modelos de hipotecas subprime en 2008: se asumió que los impagos de
+distintas regiones eran independientes.</p>
+</div>
+<hr />
+<h2>Cuántas iteraciones hacen falta</h2>
+<p>El error estándar de la media simulada decrece con la raíz del número de iteraciones:</p>
+<div class="arithmatex">\[SE = \frac{\sigma}{\sqrt{N}}\]</div>
+<p><strong>Para reducir el error a la mitad hay que cuadruplicar las iteraciones.</strong> Órdenes de magnitud
+prácticos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Iteraciones</th>
+<th>Para qué alcanza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,000</td>
+<td>Estimar la media y la probabilidad de éxito</td>
+</tr>
+<tr>
+<td>10,000</td>
+<td>Percentiles centrales (P10, P90)</td>
+</tr>
+<tr>
+<td>100,000+</td>
+<td>Colas extremas (P99, VaR al 99 %)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Convergencia:</strong> grafica la media acumulada frente al número de iteraciones. Cuando la línea se
+aplana, has convergido. Si sigue oscilando, necesitas más.</p>
+<p><strong>Semilla aleatoria.</strong> Para que un resultado sea <strong>reproducible</strong> —y por tanto auditable— hay
+que fijar la semilla del generador. Excel no lo permite de forma nativa con <code>ALEATORIO()</code>, que
+es una de las razones por las que las simulaciones serias se hacen en Python o R. El script que
+genera la figura de esta semana usa <code>default_rng(42)</code> precisamente para eso.</p>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

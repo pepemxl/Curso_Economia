@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 14 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: Comparando dos Fondos de Inversión</h2>
+<p>Eres un asesor financiero y tienes que recomendar un fondo a un cliente conservador. Analizas los retornos anuales de los últimos 5 años de dos fondos:</p>
+<ul>
+<li><strong>Fondo &ldquo;Crecimiento Agresivo&rdquo; (Retornos %):</strong> 5, 15, -20, 30, 20</li>
+<li><strong>Fondo &ldquo;Value Conservador&rdquo; (Retornos %):</strong> 6, 8, 5, 7, 9</li>
+</ul>
+<p><strong>Cálculo para el Fondo &ldquo;Crecimiento Agresivo&rdquo;:</strong></p>
+<ol>
+<li><strong>Media:</strong> <span class="arithmatex">\((5 + 15 - 20 + 30 + 20) / 5 = 50 / 5 = \mathbf{10\%}\)</span></li>
+<li><strong>Desviaciones respecto a la media:</strong> <span class="arithmatex">\((5-10) = -5\)</span>; <span class="arithmatex">\((15-10) = 5\)</span>; <span class="arithmatex">\((-20-10) = -30\)</span>; <span class="arithmatex">\((30-10) = 20\)</span>; <span class="arithmatex">\((20-10) = 10\)</span>.</li>
+<li><strong>Varianza:</strong> <span class="arithmatex">\([(-5)^2 + (5)^2 + (-30)^2 + (20)^2 + (10)^2] / (5-1) = [25 + 25 + 900 + 400 + 100] / 4 = 1450 / 4 = \mathbf{362.5}\)</span></li>
+<li><strong>Desviación Estándar:</strong> <span class="arithmatex">\(\sqrt{362.5} = \mathbf{19.03\%}\)</span></li>
+</ol>
+<p><strong>Cálculo para el Fondo &ldquo;Value Conservador&rdquo;:</strong></p>
+<ol>
+<li><strong>Media:</strong> <span class="arithmatex">\((6 + 8 + 5 + 7 + 9) / 5 = 35 / 5 = \mathbf{7\%}\)</span></li>
+<li><strong>Varianza:</strong> <span class="arithmatex">\([(-1)^2 + (1)^2 + (-2)^2 + (0)^2 + (2)^2] / 4 = 10 / 4 = \mathbf{2.5}\)</span></li>
+<li><strong>Desviación Estándar:</strong> <span class="arithmatex">\(\sqrt{2.5} = \mathbf{1.58\%}\)</span></li>
+</ol>
+<p><strong>Conclusión Financiera con Coeficiente de Variación:</strong></p>
+<ul>
+<li>Fondo Agresivo: <span class="arithmatex">\(CV = 19.03 / 10 = 1.90\)</span> (1.9 unidades de riesgo por cada 1 de retorno).</li>
+<li>Fondo Conservador: <span class="arithmatex">\(CV = 1.58 / 7 = 0.22\)</span> (0.22 unidades de riesgo por cada 1 de retorno).
+<em>El Fondo Conservador es matemáticamente superior en relación riesgo/return. Se lo recomiendas al cliente.</em></li>
+</ul>
+<hr />
+<h2>Segundo ejercicio: comparar dos activos con el coeficiente de variación</h2>
+<p>Un cliente te pide elegir entre dos fondos con estos retornos anuales de los últimos 5 años:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Año</th>
+<th>Fondo Conservador</th>
+<th>Fondo Agresivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>6 %</td>
+<td>22 %</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5 %</td>
+<td>−12 %</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7 %</td>
+<td>30 %</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4 %</td>
+<td>−8 %</td>
+</tr>
+<tr>
+<td>5</td>
+<td>8 %</td>
+<td>28 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Paso 1 — Media aritmética</strong></p>
+<div class="arithmatex">\[\bar{x}_C = \frac{6+5+7+4+8}{5} = 6.0\% \qquad \bar{x}_A = \frac{22-12+30-8+28}{5} = 12.0\%\]</div>
+<p><strong>Paso 2 — Desviación estándar muestral</strong></p>
+<p><em>Conservador:</em> desviaciones <span class="arithmatex">\(0, -1, 1, -2, 2\)</span> → suma de cuadrados <span class="arithmatex">\(= 10\)</span></p>
+<div class="arithmatex">\[s_C = \sqrt{\frac{10}{4}} = \sqrt{2.5} = \mathbf{1.58\%}\]</div>
+<p><em>Agresivo:</em> desviaciones <span class="arithmatex">\(10, -24, 18, -20, 16\)</span> → suma de cuadrados <span class="arithmatex">\(= 100+576+324+400+256 = 1656\)</span></p>
+<div class="arithmatex">\[s_A = \sqrt{\frac{1656}{4}} = \sqrt{414} = \mathbf{20.35\%}\]</div>
+<p><strong>Paso 3 — Coeficiente de variación</strong></p>
+<div class="arithmatex">\[CV_C = \frac{1.58}{6.0} = \mathbf{0.26} \qquad CV_A = \frac{20.35}{12.0} = \mathbf{1.70}\]</div>
+<p><strong>El Agresivo rinde el doble pero asume 6,5 veces más riesgo por unidad de retorno.</strong></p>
+<p><strong>Paso 4 — La media geométrica, que es la que el cliente cobra</strong></p>
+<div class="arithmatex">\[CAGR_C = (1.06 \times 1.05 \times 1.07 \times 1.04 \times 1.08)^{1/5} - 1 = \mathbf{5.99\%}\]</div>
+<div class="arithmatex">\[CAGR_A = (1.22 \times 0.88 \times 1.30 \times 0.92 \times 1.28)^{1/5} - 1 = \mathbf{10.45\%}\]</div>
+<p>Fíjate en la brecha: el Conservador pierde 0,01 puntos entre media aritmética y geométrica; el
+Agresivo pierde <strong>1,55 puntos</strong>. Es el <em>arrastre de volatilidad</em> que anticipaba la fórmula
+<span class="arithmatex">\(\approx \sigma^2/2\)</span>: con <span class="arithmatex">\(\sigma = 20{,}35\%\)</span>, la pérdida esperada es
+<span class="arithmatex">\(0.2035^2/2 = 2.07\)</span> puntos, del mismo orden de magnitud.</p>
+<p><strong>La volatilidad no solo es riesgo: se come rentabilidad real.</strong></p>
+<hr />
+<h2>Tercer ejercicio: por qué la media puede mentir</h2>
+<p>Una consultora informa que el <strong>salario promedio</strong> de una empresa de 10 empleados es de
+<span class="arithmatex">\(\$85,000\)</span> anuales. Los salarios reales:</p>
+<p><code>[30, 32, 33, 34, 35, 36, 38, 40, 42, 530]</code> (en miles)</p>
+<p><strong>Media:</strong> <span class="arithmatex">\(850/10 = \mathbf{\$85{,}000}\)</span></p>
+<p><strong>Mediana:</strong> promedio del 5.º y 6.º valor ordenados <span class="arithmatex">\(= (35+36)/2 = \mathbf{\$35{,}500}\)</span></p>
+<p><strong>El &ldquo;empleado promedio&rdquo; gana $85,000, pero 9 de cada 10 ganan menos de $42,000.</strong> El fundador,
+con <span class="arithmatex">\(\$530,000\)</span>, arrastra la media él solo.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Medida</th>
+<th>Valor</th>
+<th>Cuándo usarla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Media</strong></td>
+<td>$85,000</td>
+<td>Datos simétricos, sin valores extremos</td>
+</tr>
+<tr>
+<td><strong>Mediana</strong></td>
+<td>$35,500</td>
+<td>Datos asimétricos: salarios, precios de vivienda, patrimonios</td>
+</tr>
+<tr>
+<td><strong>Moda</strong></td>
+<td>—</td>
+<td>Datos categóricos</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">Dónde importa esto en finanzas</p>
+<ul>
+<li><strong>Múltiplos de comparables (Semana 38).</strong> Se usa la <strong>mediana</strong> del sector, no la media:
+  un solo comparable con un P/E de 90 distorsionaría la valuación entera.</li>
+<li><strong>Retornos de un portafolio de capital riesgo.</strong> La distribución es extremadamente
+  asimétrica (unos pocos aciertos enormes); la mediana de los retornos de las participadas
+  suele ser negativa aunque el fondo gane dinero.</li>
+<li><strong>Ingresos de un país.</strong> El PIB per cápita es una media. La mediana del ingreso cuenta una
+  historia muy distinta, y es la que explica por qué &ldquo;la economía va bien&rdquo; y la gente no lo
+  siente.</li>
+</ul>
+<p><strong>La regla:</strong> si la media y la mediana difieren mucho, la distribución es asimétrica y la
+media por sí sola es engañosa. Repórtalas siempre juntas, junto con la desviación estándar.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

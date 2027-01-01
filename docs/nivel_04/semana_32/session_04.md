@@ -26,7 +26,7 @@ Si hubieran ido al mercado de Swaps y hubieran firmado un contrato para recibir 
 2. ¿Por qué el Expected Shortfall (CVaR) es considerado por Basilea III como una métrica superior al VaR para determinar el capital de reserva de un banco?
 
 **C. Ejercicio Práctico a entregar:**
-Gestionas un portafolio accionario valorado en **$5,000,000**. Descargas el historial y calculas que la volatilidad diaria ($\sigma_{diaria}$) es del **2%** (0.02). El promedio de retorno diario ($\mu$) será asumido como 0% para ser conservadores. Necesitas calcular el riesgo al **99% de confianza** ($Z = 2.326$).
+Gestionas un portafolio accionario valorado en **\$5,000,000**. Descargas el historial y calculas que la volatilidad diaria ($\sigma_{diaria}$) es del **2%** (0.02). El promedio de retorno diario ($\mu$) será asumido como 0% para ser conservadores. Necesitas calcular el riesgo al **99% de confianza** ($Z = 2.326$).
 
 Contesta y muestra las fórmulas:
 1. Calcula el **VaR Paramétrico** para 1 día. ¿Cuánto es la máxima pérdida esperada en un día normal?

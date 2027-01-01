@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 37 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Entender la filosofía del Descuento de Flujos de Caja (DCF) como método intrínseco de valuación.</li>
+<li>Calcular el Valor Terminal (TV) usando el Modelo de Crecimiento Perpetuo (Gordon) y el Método de Múltiplos de Salida.</li>
+<li>Integrar el WACC para hallar el Enterprise Value (Valor de la Firma).</li>
+<li>Realizar el &ldquo;Puente&rdquo; desde el Enterprise Value hasta el Valor por Acción (Target Price).</li>
+</ul>
+<hr />
+<h2>2. La Filosofía del DCF</h2>
+<p>El DCF se basa en un principio inquebrantable: <strong>Una empresa vale lo que genera en efectivo libre, descontado a su riesgo (WACC).</strong>
+No vale lo que dice la prensa, ni lo que cotiza hoy, ni lo que dice su balance. Vale el Valor Presente de sus Flujos de Caja Libre futuros (FCFF).</p>
+<p><strong>La Estructura Matemática del DCF:</strong>
+$$ \text{Valor de la Empresa (EV)} = \sum_{t=1}^{n} \frac{FCFF_t}{(1 + WACC)^t} + \frac{\text{Valor Terminal (TV)}}{(1 + WACC)^n} $$</p>
+<p>El DCF se divide en dos partes:</p>
+<ol>
+<li><strong>Período Explícito:</strong> Los próximos 5 a 10 años, donde modelas el P&amp;L, Balance y Flujo de Efectivo detalle por detalle (Semana 18).</li>
+<li><strong>Valor Terminal (TV):</strong> El valor de la empresa desde el año 10 hasta el infinito. Matemáticamente, no puedes proyectar 10,000 años en Excel. Calculas un &ldquo;valor de cierre&rdquo; al final del año 5 o 10.</li>
+</ol>
+<blockquote>
+<p><strong>💥 La realidad de Wall Street:</strong> El Valor Terminal suele representar entre el 60% y el 80% del Valor Total de la Empresa. Esto significa que la valuación DCF es extremadamente sensible a los supuestos del Valor Terminal. Un pequeño cambio en la tasa de crecimiento a perpetuidad cambia el valor de la empresa por miles de millones.</p>
+</blockquote>
+<hr />
+<h2>3. Estimando el Valor Terminal (TV)</h2>
+<p>Existen dos métodos para calcular el Valor Terminal. Un buen analista calcula ambos para tener un rango de referencia.</p>
+<p><strong>A. Método de Crecimiento Perpetuo (Modelo de Gordon):</strong>
+Asume que la empresa crecerá a una tasa constante (<span class="arithmatex">\(g\)</span>) para siempre. (Conecta con la Semana 13 - Perpetuidades).</p>
+<ul>
+<li><strong>Fórmula:</strong> 
+  $$ TV = \frac{FCFF_{n+1}}{WACC - g} $$
+  <em>(Donde <span class="arithmatex">\(FCFF_{n+1}\)</span> es el flujo del último año proyectado multiplicado por <span class="arithmatex">\((1+g)\)</span>).</em></li>
+<li><strong>La Regla de Oro de &ldquo;g&rdquo;:</strong> La tasa de crecimiento a perpetuidad (<span class="arithmatex">\(g\)</span>) <strong>JAMÁS</strong> puede ser mayor al crecimiento a largo plazo de la economía global (ej. 2% o 3%). Si pones <span class="arithmatex">\(g\)</span> = 10%, asumirás que la empresa crecerá más rápido que el PIB mundial para siempre, lo cual es matemáticamente absurdo (la empresa acabaría comprando el universo).</li>
+</ul>
+<p><strong>B. Método de Múltiplos de Salida (Exit Multiple):</strong>
+Asume que la empresa será vendida al final del año 5 por un múltiplo de mercado razonable.</p>
+<ul>
+<li><strong>Fórmula:</strong> 
+  $$ TV = EBITDA_{año5} \times (\text{Múltiplo EV/EBITDA del sector}) $$</li>
+<li><em>Ejemplo:</em> Si el sector se transa a 8 veces el EBITDA y tu empresa generará $100M de EBITDA en el año 5, el TV será $800M. (Veremos a fondo los múltiplos en la Semana 38).</li>
+</ul>
+<hr />
+<h2>Del Enterprise Value al precio por acción</h2>
+<p>El error más común al terminar un DCF es confundir el valor de <strong>la empresa</strong> con el valor de
+<strong>las acciones</strong>. El puente entre ambos es este:</p>
+<div class="mermaid">flowchart TD
+    A["VP de los flujos explícitos&lt;br/&gt;(años 1 a n)"] --&gt; C["ENTERPRISE VALUE&lt;br/&gt;(valor de toda la operación)"]
+    B["VP del Valor Terminal&lt;br/&gt;(perpetuidad de Gordon)"] --&gt; C
+    C --&gt; D["− Deuda financiera"]
+    D --&gt; E["+ Efectivo y equivalentes"]
+    E --&gt; F["EQUITY VALUE&lt;br/&gt;(valor de los accionistas)"]
+    F --&gt; G["÷ Acciones en circulación"]
+    G --&gt; H["TARGET PRICE&lt;br/&gt;valor intrínseco por acción"]
+    H --&gt; I{"¿Compara con el&lt;br/&gt;precio de mercado?"}
+    I --&gt;|"Intrínseco &gt; mercado"| J["COMPRAR&lt;br/&gt;(infravalorada)"]
+    I --&gt;|"Intrínseco &lt; mercado"| K["VENDER&lt;br/&gt;(sobrevalorada)"]
+
+    style C fill:#1f77b4,color:#fff
+    style F fill:#ff7f0e,color:#fff
+    style H fill:#2ca02c,color:#fff
+    style J fill:#2ca02c,color:#fff
+    style K fill:#d62728,color:#fff</div>
+<p><strong>Por qué se resta la deuda:</strong> el Enterprise Value mide lo que vale el negocio completo,
+financiado por accionistas <em>y</em> acreedores. Los acreedores cobran primero, así que a los
+accionistas les corresponde solo lo que queda después de saldar la deuda.</p>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/mermaid/mermaid.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

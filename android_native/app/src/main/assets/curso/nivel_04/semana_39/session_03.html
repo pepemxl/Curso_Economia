@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 39 · Sesión 3: Aplicación Práctica</h1>
+<h2>7. Ejercicio Práctico: Diversificación y Ratio de Sharpe</h2>
+<p>Tienes dos activos en tu portafolio:</p>
+<ul>
+<li><strong>Activo A (Acciones Tech):</strong> Retorno = 15%, Volatilidad (<span class="arithmatex">\(\sigma\)</span>) = 20%.</li>
+<li><strong>Activo B (Bonos Gubernamentales):</strong> Retorno = 5%, Volatilidad (<span class="arithmatex">\(\sigma\)</span>) = 5%.</li>
+<li><strong>Correlación entre A y B:</strong> 0.0 (Cero. Suben y bajan de forma totalmente independiente).</li>
+</ul>
+<p>Montas un portafolio 50% Acciones y 50% Bonos. Calculemos su rendimiento y su riesgo:</p>
+<p><strong>1. Retorno del Portafolio (Promedio Ponderado):</strong></p>
+<ul>
+<li><span class="arithmatex">\(R_p = (0.5 \times 15\%) + (0.5 \times 5\%) = 7.5\% + 2.5\% = \mathbf{10\%}\)</span>.</li>
+</ul>
+<p><strong>2. Volatilidad del Portafolio (La Magia de Markowitz):</strong>
+La fórmula de la varianza de un portafolio es: <span class="arithmatex">\(\sigma_p = \sqrt{w_A^2\sigma_A^2 + w_B^2\sigma_B^2 + 2w_Aw_B(\rho_{AB}\sigma_A\sigma_B)}\)</span></p>
+<ul>
+<li>Como la correlación (<span class="arithmatex">\(\rho\)</span>) es 0, el último término se vuelve cero.</li>
+<li><span class="arithmatex">\(\sigma_p = \sqrt{(0.5^2 \times 20^2) + (0.5^2 \times 5^2)} = \sqrt{(0.25 \times 400) + (0.25 \times 25)} = \sqrt{100 + 6.25} = \sqrt{106.25} = \mathbf{10.3\%}\)</span></li>
+</ul>
+<p><strong>El Veredicto:</strong>
+El promedio simple de la volatilidad sería <span class="arithmatex">\((20\% + 5\%) / 2 = 12.5\%\)</span>. Pero gracias a la falta de correlación, la volatilidad real del portafolio bajó a <strong>10.3%</strong>. 
+Obtuviste un 10% de retorno asumiendo 2 puntos porcentuales <em>menos</em> de riesgo que si hubieras hecho un promedio simple. Acabas de crear valor matemático de la nada. (Un fondo indexado a 1 sola acción no logra esto).</p>
+<hr />
+<h2>Ejercicio: el poder de la diversificación, con números</h2>
+<p>La afirmación <em>&ldquo;diversificar reduce el riesgo&rdquo;</em> se demuestra con una sola fórmula. La varianza
+de un portafolio de dos activos:</p>
+<div class="arithmatex">\[\sigma_p^2 = w_1^2\sigma_1^2 + w_2^2\sigma_2^2 + 2w_1w_2\rho_{12}\sigma_1\sigma_2\]</div>
+<p><strong>Lo decisivo es el tercer término</strong>, y en concreto la correlación <span class="arithmatex">\(\rho\)</span>.</p>
+<p>Dos activos, cada uno con retorno esperado del <strong>10 %</strong> y volatilidad del <strong>20 %</strong>, en una
+cartera 50/50:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Correlación</th>
+<th>Cálculo de <span class="arithmatex">\(\sigma_p\)</span></th>
+<th><span class="arithmatex">\(\sigma_p\)</span></th>
+<th>Reducción del riesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\rho = +1.0\)</span></td>
+<td><span class="arithmatex">\(\sqrt{0.01+0.01+0.02}\)</span></td>
+<td><strong>20,0 %</strong></td>
+<td><strong>Ninguna</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\rho = +0.5\)</span></td>
+<td><span class="arithmatex">\(\sqrt{0.01+0.01+0.01}\)</span></td>
+<td><strong>17,3 %</strong></td>
+<td>13 %</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\rho = 0\)</span></td>
+<td><span class="arithmatex">\(\sqrt{0.01+0.01+0}\)</span></td>
+<td><strong>14,1 %</strong></td>
+<td>29 %</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\rho = -0.5\)</span></td>
+<td><span class="arithmatex">\(\sqrt{0.01+0.01-0.01}\)</span></td>
+<td><strong>10,0 %</strong></td>
+<td>50 %</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\rho = -1.0\)</span></td>
+<td><span class="arithmatex">\(\sqrt{0.01+0.01-0.02}\)</span></td>
+<td><strong>0,0 %</strong></td>
+<td><strong>Riesgo eliminado</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El retorno esperado es del 10 % en las cinco filas.</strong> Solo cambia el riesgo.</p>
+<p>Esto es lo más parecido a un almuerzo gratis que existe en finanzas: <strong>combinar activos
+imperfectamente correlacionados reduce el riesgo sin sacrificar retorno esperado.</strong> Y funciona
+con cualquier <span class="arithmatex">\(\rho &lt; 1\)</span>: no hacen falta activos que se muevan en contra, basta con que <strong>no se
+muevan exactamente igual</strong>.</p>
+<hr />
+<h2>Cuántos activos hacen falta</h2>
+<p>Al añadir activos a una cartera, el riesgo total cae — pero no indefinidamente:</p>
+<div class="arithmatex">\[\sigma_p^2 = \underbrace{\frac{1}{n}\overline{\sigma^2}}_{\text{idiosincrásico} \to 0} + \underbrace{\frac{n-1}{n}\overline{cov}}_{\to \overline{cov}}\]</div>
+<p>Cuando <span class="arithmatex">\(n \to \infty\)</span>, el primer término desaparece y <strong>solo queda la covarianza media</strong>. Ese
+residuo es el <strong>riesgo sistemático</strong>, y no hay diversificación que lo elimine.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Nº de acciones</th>
+<th>Riesgo total típico</th>
+<th>Riesgo eliminado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>49 %</td>
+<td>0 %</td>
+</tr>
+<tr>
+<td>5</td>
+<td>28 %</td>
+<td>43 %</td>
+</tr>
+<tr>
+<td>10</td>
+<td>24 %</td>
+<td>51 %</td>
+</tr>
+<tr>
+<td>20</td>
+<td>22 %</td>
+<td>55 %</td>
+</tr>
+<tr>
+<td>50</td>
+<td>20,5 %</td>
+<td>58 %</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>19,2 %</td>
+<td>61 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Con 20-30 acciones bien elegidas se captura casi toda la diversificación posible.</strong> Pasar de
+30 a 1,000 apenas mejora nada.</p>
+<div class="admonition tip">
+<p class="admonition-title">Por qué el mercado solo paga por el riesgo sistemático</p>
+<p>Esta tabla <strong>es</strong> la justificación del CAPM que usaste en la Semana 24.</p>
+<p>El riesgo <strong>idiosincrásico</strong> (que a una empresa se le queme la fábrica) se puede eliminar
+gratis: basta con diversificar. Como cualquiera puede hacerlo sin costo, <strong>el mercado no
+paga prima por asumirlo</strong>. Quien concentra su cartera en una sola acción asume riesgo
+adicional sin compensación esperada.</p>
+<p>El riesgo <strong>sistemático</strong> (<span class="arithmatex">\(\beta\)</span>) es inevitable: no hay cartera de acciones que escape a
+una recesión global. Como nadie puede eliminarlo, <strong>es el único por el que el mercado paga
+una prima</strong>.</p>
+<p>De ahí la fórmula del CAPM: <span class="arithmatex">\(r_e = R_f + \beta \times MRP\)</span>. La beta y solo la beta.</p>
+</div>
+<hr />
+<h2>Los límites prácticos de Markowitz</h2>
+<p>El caso de LTCM muestra el fallo espectacular. Los fallos cotidianos son más aburridos y más
+frecuentes:</p>
+<ol>
+<li><strong>Los inputs son estimaciones ruidosas.</strong> Con <span class="arithmatex">\(n\)</span> activos hay que estimar <span class="arithmatex">\(n\)</span> retornos, <span class="arithmatex">\(n\)</span>
+   varianzas y <span class="arithmatex">\(n(n-1)/2\)</span> covarianzas. Con 100 activos son <strong>5,150 parámetros</strong> a partir de
+   datos históricos limitados.</li>
+<li><strong>El optimizador amplifica los errores.</strong> Markowitz es notoriamente inestable: un cambio
+   pequeño en un retorno esperado produce carteras radicalmente distintas, a menudo
+   concentradas en dos o tres activos. Se le llama <em>maximizador de errores de estimación</em>.</li>
+<li><strong>Las correlaciones no son estables</strong>, y se disparan justo en las crisis — cuando la
+   diversificación más falta hace.</li>
+<li><strong>La volatilidad no es riesgo.</strong> <span class="arithmatex">\(\sigma\)</span> penaliza igual las sorpresas al alza que a la baja.
+   El <strong>ratio de Sortino</strong>, que solo penaliza la desviación negativa, corrige esto.</li>
+</ol>
+<p><strong>Cómo se responde en la práctica moderna:</strong></p>
+<ul>
+<li><strong>Restricciones de peso</strong> (mínimos y máximos por activo) para evitar concentraciones absurdas.</li>
+<li><strong>Estimadores robustos</strong> (contracción de Ledoit-Wolf) para la matriz de covarianzas.</li>
+<li><strong>Paridad de riesgo:</strong> ponderar por contribución al riesgo, no por retorno esperado — evita
+  tener que estimar retornos, que es lo más difícil.</li>
+<li><strong>Black-Litterman:</strong> parte del equilibrio de mercado y solo incorpora las opiniones del
+  gestor donde las tenga, con su nivel de confianza.</li>
+<li><strong>Activos con correlación negativa estructural</strong> (oro, bonos largos, estrategias de
+  volatilidad larga) como cobertura de cola, aceptando su costo de acarreo.</li>
+</ul>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

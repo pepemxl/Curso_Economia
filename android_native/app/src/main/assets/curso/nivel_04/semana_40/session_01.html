@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planteamiento del Proyecto</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 40 · Sesión 1: Planteamiento del Proyecto</h1>
+<h2>1. Objetivo del Proyecto</h2>
+<p>Seleccionar una empresa pública, analizar su entorno macroeconómico y microeconómico, auditar sus estados financieros históricos, proyectar su futuro en Excel, valorar la empresa mediante dos metodologías (DCF y Múltiplos), evaluar sus riesgos y emitir una recomendación final de inversión (Comprar, Mantener o Vender).</p>
+<h2>2. Selección de la Empresa</h2>
+<p>Puedes elegir cualquier empresa que cotice en bolsa (ej. Apple, Netflix, Tesla, Mercado Libre, Coca-Cola, Starbucks). Debe tener estados financieros públicos y accesibles (descargables de Yahoo Finance, Bloomberg o la web de Investor Relations de la empresa).</p>
+<hr />
+<h2>Cómo elegir la empresa (y no arrepentirte a mitad del proyecto)</h2>
+<p>La elección de empresa determina el 50 % de la dificultad del trabajo. Criterios prácticos:</p>
+<p><strong>Elige una empresa que:</strong></p>
+<ul>
+<li><strong>Cotice con al menos 5 años de historia pública.</strong> Necesitas 3 años de estados financieros
+  auditados para calibrar supuestos y ver tendencias.</li>
+<li><strong>Tenga un modelo de negocio que puedas explicar en dos frases.</strong> Si no entiendes cómo gana
+  dinero, no podrás proyectar sus flujos.</li>
+<li><strong>Opere en un sector con comparables claros.</strong> Necesitarás 3-5 empresas similares para la
+  valuación relativa (Semana 38).</li>
+<li><strong>Publique en un idioma que domines</strong> y con informes accesibles (sección <em>Investor Relations</em>).</li>
+</ul>
+<p><strong>Evita, salvo que quieras complicarte deliberadamente:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo de empresa</th>
+<th>Por qué es difícil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Bancos y aseguradoras</strong></td>
+<td>El FCFF no aplica; se valoran con FCFE, exceso de capital o P/B. La deuda es su materia prima.</td>
+</tr>
+<tr>
+<td><strong>Conglomerados</strong></td>
+<td>Requieren valuación por suma de partes (<em>sum of the parts</em>), con un WACC por división.</td>
+</tr>
+<tr>
+<td><strong>Empresas prerrevenue</strong> (biotech, minería junior)</td>
+<td>No hay flujos que descontar; se valoran con opciones reales o VAN ajustado por probabilidad.</td>
+</tr>
+<tr>
+<td><strong>Empresas en reestructuración</strong></td>
+<td>Los históricos no sirven para proyectar nada.</td>
+</tr>
+<tr>
+<td><strong>Utilities muy reguladas</strong></td>
+<td>El valor depende de decisiones regulatorias, no de la competencia.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Las candidatas más agradecidas</strong> para un primer reporte son empresas maduras, rentables, con
+un solo negocio principal y comparables evidentes: consumo básico, retail, alimentación,
+industria ligera, software consolidado.</p>
+<hr />
+<h2>Dónde encontrar los datos</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Necesitas</th>
+<th>Dónde buscarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estados financieros históricos</td>
+<td>Web de <em>Investor Relations</em> de la empresa; SEC EDGAR (EE. UU.); CNMV (España); BMV (México)</td>
+</tr>
+<tr>
+<td>Informe anual y notas</td>
+<td>El <strong>10-K</strong> (EE. UU.) o <em>Informe Anual Integrado</em>. <strong>Las notas son lo más valioso.</strong></td>
+</tr>
+<tr>
+<td>Precio, acciones en circulación, beta</td>
+<td>Yahoo Finance, Google Finance, la propia bolsa</td>
+</tr>
+<tr>
+<td>Múltiplos de comparables</td>
+<td>Calcúlalos tú mismo desde los estados de cada comparable</td>
+</tr>
+<tr>
+<td>Tasa libre de riesgo</td>
+<td>Rendimiento del bono soberano a 10 años en la moneda del modelo</td>
+</tr>
+<tr>
+<td>Prima de riesgo de mercado</td>
+<td>Damodaran publica estimaciones actualizadas por país, de acceso libre</td>
+</tr>
+<tr>
+<td>Datos macro del sector</td>
+<td>Banco central, instituto de estadística, asociaciones sectoriales</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Advertencia sobre los datos de terceros.</strong> Las betas y los múltiplos que publican los
+portales financieros se calculan con metodologías distintas y a menudo no documentadas. Para el
+proyecto, <strong>calcula tú los múltiplos de los comparables</strong> a partir de sus estados financieros: es
+la única forma de garantizar que todos están medidos igual, y es exactamente el error nº 2 de la
+tabla de comparables de la Semana 38.</p>
+<hr />
+<h2>Calendario sugerido de las cuatro semanas</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Trabajo</th>
+<th>Entregable parcial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Elegir empresa, descargar 3 años de estados, análisis macro y de sector</td>
+<td>Secciones 1 y 2 del reporte</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Análisis contable e histórico: ratios, Dupont, Z-Score, banderas rojas</td>
+<td>Sección 3</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Modelo de Excel: supuestos, proyección, WACC, DCF, comps</td>
+<td>Secciones 4 y 5 + modelo</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Riesgos, sensibilidad, redacción del resumen ejecutivo y revisión</td>
+<td>Secciones 6 y 7 + reporte final</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">El error de secuencia más común</p>
+<p><strong>No empieces por el modelo de Excel.</strong> Es tentador, porque es la parte más concreta, pero
+un modelo construido antes de entender el negocio produce supuestos arbitrarios que luego
+hay que rehacer.</p>
+<p>El orden correcto es: <strong>entender el negocio → entender el sector → entender los históricos →
+y solo entonces proyectar</strong>. Cada supuesto de tu modelo debería poder justificarse con una
+frase que empiece por &ldquo;porque en los últimos tres años&hellip;&rdquo; o &ldquo;porque el sector&hellip;&rdquo;.</p>
+<p>Y escribe el <strong>resumen ejecutivo al final</strong>, aunque vaya primero en el documento. No puedes
+resumir una tesis que todavía no tienes.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

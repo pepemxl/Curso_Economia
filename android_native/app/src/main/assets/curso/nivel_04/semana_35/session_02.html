@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 35 · Sesión 2: Profundización</h1>
+<h2>4. El Impacto en el Flujo de Caja Libre (FCFF)</h2>
+<p>A diferencia del Estado de Resultados, el Flujo de Caja Libre (FCFF) que usas para valorar proyectos descuenta los impuestos reales pagados en efectivo. </p>
+<ul>
+<li>Vimos en la Semana 22 la fórmula del FCFF:
+  $$ FCFF = EBIT \times (1 - \text{Tasa de Impuestos}) + \text{Depreciación} - \text{CapEx} - \Delta \text{Capital de Trabajo} $$</li>
+<li>El término <span class="arithmatex">\(EBIT \times (1 - T)\)</span> es el <strong>NOPAT</strong> (Utilidad Operativa Después de Impuestos). Es el efectivo que le queda a la empresa para pagar a bancos y accionistas, <em>después</em> de que el gobierno se lleva su parte, pero <em>antes</em> de pagar intereses (para no mezclar el escudo fiscal de la deuda con el operativo).</li>
+</ul>
+<hr />
+<h2>Los impuestos en el flujo de caja de un proyecto</h2>
+<p>En un modelo de proyecto, los impuestos entran por tres vías, y olvidar cualquiera de ellas
+distorsiona el VAN:</p>
+<p><strong>1. Impuesto sobre la utilidad operativa.</strong> Es el <span class="arithmatex">\(EBIT \times t\)</span> del NOPAT.</p>
+<p><strong>2. El escudo fiscal de la depreciación.</strong> Aunque la depreciación no sea flujo, <strong>reduce la
+base gravable</strong>, y ese ahorro sí es caja:</p>
+<div class="arithmatex">\[\text{Escudo} = \text{Depreciación} \times t\]</div>
+<p><strong>3. El tratamiento fiscal del valor residual.</strong> Si al final del proyecto vendes el activo por
+encima de su valor en libros, esa ganancia <strong>tributa</strong>:</p>
+<div class="arithmatex">\[\text{Flujo neto por venta} = \text{Precio} - t \times (\text{Precio} - \text{Valor en libros})\]</div>
+<p><em>Ejemplo:</em> vendes por <span class="arithmatex">\(\$50,000\)</span> un activo cuyo valor en libros es <span class="arithmatex">\(\$20,000\)</span>, con <span class="arithmatex">\(t = 25\%\)</span>:</p>
+<div class="arithmatex">\[50{,}000 - 0.25(30{,}000) = \mathbf{\$42{,}500}\]</div>
+<p>Si lo vendieras <strong>por debajo</strong> del valor en libros, la pérdida genera un <strong>ahorro</strong> fiscal, y el
+flujo neto sería mayor que el precio de venta.</p>
+<hr />
+<h2>Cómo la fiscalidad cambia la decisión de invertir</h2>
+<p>Dos proyectos idénticos en un país con 25 % de impuesto y en otro con 35 %:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>País A (<span class="arithmatex">\(t = 25\%\)</span>)</th>
+<th>País B (<span class="arithmatex">\(t = 35\%\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EBIT</td>
+<td>1,000</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>NOPAT</td>
+<td>750</td>
+<td>650</td>
+</tr>
+<tr>
+<td>(+) Depreciación</td>
+<td>200</td>
+<td>200</td>
+</tr>
+<tr>
+<td>(−) CapEx</td>
+<td>(250)</td>
+<td>(250)</td>
+</tr>
+<tr>
+<td><strong>FCFF</strong></td>
+<td><strong>700</strong></td>
+<td><strong>600</strong></td>
+</tr>
+<tr>
+<td>A perpetuidad al 10 %</td>
+<td><strong>7,000</strong></td>
+<td><strong>6,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Una diferencia de 10 puntos en la tasa cambia el valor del proyecto un 14 %.</strong> Es la razón
+económica —no la moral— de que las multinacionales dediquen tanto esfuerzo a la localización
+fiscal, y el tema que desarrollarás en la Semana 36.</p>
+<p><strong>Los tres instrumentos fiscales que más mueven la aguja en un proyecto:</strong></p>
+<ul>
+<li><strong>Depreciación acelerada.</strong> No cambia el impuesto total, pero lo <strong>difiere</strong>, y por valor del
+  dinero en el tiempo eso vale dinero.</li>
+<li><strong>Créditos fiscales a la inversión.</strong> Descuentan directamente de la cuota, no de la base: un
+  crédito de <span class="arithmatex">\(\$100\)</span> vale mucho más que una deducción de <span class="arithmatex">\(\$100\)</span>.</li>
+<li><strong>Compensación de pérdidas (NOL).</strong> Si el proyecto pierde dinero los primeros años, esas
+  pérdidas pueden compensar utilidades futuras. Un proyecto dentro de una empresa ya rentable
+  aprovecha el escudo <strong>de inmediato</strong>; el mismo proyecto en una empresa nueva tiene que esperar.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">La tasa impositiva que debes usar en un DCF</p>
+<p>Usa la <strong>tasa marginal</strong>, no la media.</p>
+<p>La decisión de invertir es incremental: lo relevante es el impuesto que se pagará <strong>sobre
+la utilidad adicional</strong> que genere el proyecto, no la tasa media histórica de la empresa
+(que puede estar distorsionada por créditos puntuales o pérdidas antiguas).</p>
+<p>Y para el <strong>valor terminal</strong>, converge hacia la tasa <strong>estatutaria</strong>: ninguna ventaja fiscal
+dura para siempre, y asumir a perpetuidad una tasa efectiva anormalmente baja es uno de los
+errores que más infla las valuaciones.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

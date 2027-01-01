@@ -26,8 +26,8 @@ Ahora tus Dólares valen 20% menos en Yenes. Cuando intentas devolver el présta
 2. En tiempos de guerra geopolítica o pandemia, ¿qué suele ocurrir con el riesgo fiscal y el tipo de cambio de emerging markets respecto a la "Renta Fija Refugio" (el dólar / bonos del tesoro de EE.UU.)?
 
 **C. Ejercicio Práctico a entregar:**
-1. **Renta Variable:** Si la empresa "TechGlobal" tiene 50 millones de acciones en circulación y cada acción cotiza a $120 en bolsa. Su Utilidad Neta fue de $200 millones. Calcula su Market Cap (Capitalización de mercado) y su Ratio P/E (Precio / Utilidad por acción, EPS). ¿Qué significa este P/E para el mercado?
-2. **Renta Fija:** Tienes un bono corporativo con valor nominal de $10,000 que vence en exactamente 1 año y paga un cupón final del 8% ($10,800 en total al vencimiento). La inflación y la crisis han hecho que los inversores exijan un rendimiento de mercado (YTM) del 12% para comprar bonos de tu empresa. ¿A qué precio máximo un inversor estará dispuesto a comprarte el bono en el mercado secundario hoy? (Usa la fórmula de Valor Presente).
+1. **Renta Variable:** Si la empresa "TechGlobal" tiene 50 millones de acciones en circulación y cada acción cotiza a \$120 en bolsa. Su Utilidad Neta fue de \$200 millones. Calcula su Market Cap (Capitalización de mercado) y su Ratio P/E (Precio / Utilidad por acción, EPS). ¿Qué significa este P/E para el mercado?
+2. **Renta Fija:** Tienes un bono corporativo con valor nominal de \$10,000 que vence en exactamente 1 año y paga un cupón final del 8% ($10,800 en total al vencimiento). La inflación y la crisis han hecho que los inversores exijan un rendimiento de mercado (YTM) del 12% para comprar bonos de tu empresa. ¿A qué precio máximo un inversor estará dispuesto a comprarte el bono en el mercado secundario hoy? (Usa la fórmula de Valor Presente).
 
 ??? success "Solución del Ejercicio C"
 

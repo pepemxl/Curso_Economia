@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 33 · Sesión 2: Profundización</h1>
+<h2>3. La Creación de Dinero: El Sistema de Reserva Fraccional</h2>
+<p>Cuando depositas $100 en el banco, no los guarda en una caja fuerte. El banco guarda una fracción (ej. 10%) predefinida por el Banco Central y presta el resto.</p>
+<p>El <strong>Coeficiente de Reserva (<span class="arithmatex">\(r\)</span>)</strong> es el porcentaje que el banco debe congelar.
+Por la lógica matemática del sistema bancario interconectado, cada préstamo se convierte en un nuevo depósito en otro banco, el cual vuelve a prestar una fracción, creando un efecto dominó. A esto se le llama <strong>Creación de Dinero Secundario</strong> (dinero scriptural).</p>
+<p>El <strong>Multiplicador Bancario (<span class="arithmatex">\(m\)</span>)</strong> te dice cuánto se expande la masa monetaria por cada dólar que inyecta el Banco Central.</p>
+<ul>
+<li><strong>Fórmula del Multiplicador:</strong>
+  $$ m = \frac{1}{r} $$</li>
+<li><strong>Oferta Monetaria Total creada (<span class="arithmatex">\(M\)</span>):</strong>
+  $$ M = \text{Depósito Inicial} \times m $$</li>
+</ul>
+<hr />
+<h2>Banca comercial frente a banca de inversión</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Banca comercial</strong></th>
+<th><strong>Banca de inversión</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clientes</td>
+<td>Particulares y empresas</td>
+<td>Grandes corporaciones, gobiernos, institucionales</td>
+</tr>
+<tr>
+<td>Modelo de ingreso</td>
+<td><strong>Margen de intermediación</strong> (presta caro, capta barato)</td>
+<td><strong>Comisiones</strong> por asesoría y colocación</td>
+</tr>
+<tr>
+<td>Balance</td>
+<td>Enorme: depósitos y préstamos</td>
+<td>Ligero en relación a su actividad</td>
+</tr>
+<tr>
+<td>Riesgo principal</td>
+<td>De crédito y de liquidez</td>
+<td>De mercado y reputacional</td>
+</tr>
+<tr>
+<td>Regulación</td>
+<td>Muy intensa (protege depósitos)</td>
+<td>Menor, aunque creciente desde 2008</td>
+</tr>
+<tr>
+<td>Actividades</td>
+<td>Cuentas, hipotecas, crédito al consumo</td>
+<td>M&amp;A, salidas a bolsa, emisiones, <em>trading</em></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El margen de intermediación</strong> es la clave del negocio comercial:</p>
+<div class="arithmatex">\[\text{Margen} = \text{Tasa activa} - \text{Tasa pasiva}\]</div>
+<p>Si el banco capta depósitos al 1 % y presta al 6 %, gana 5 puntos sobre un volumen enorme. Y
+como opera con apalancamiento de 10:1 o más, ese 5 % sobre activos se convierte en un ROE de
+dos dígitos.</p>
+<p><strong>Por eso la forma de la curva de rendimientos determina la rentabilidad bancaria.</strong> Los bancos
+se financian a corto y prestan a largo; cuando la curva se <strong>invierte</strong> (Semana 6), su margen se
+comprime o desaparece. Es el mecanismo que convierte una curva invertida en una restricción real
+del crédito.</p>
+<hr />
+<h2>Glass-Steagall y por qué se separaron (y se volvieron a juntar)</h2>
+<p>Tras la crisis de 1929, Estados Unidos aprobó la <strong>Ley Glass-Steagall (1933)</strong>, que <strong>prohibía a
+un mismo banco</strong> hacer banca comercial y de inversión. El razonamiento: los depósitos de los
+ahorradores —garantizados por el Estado— no deben financiar especulación.</p>
+<p><strong>La ley se derogó en 1999</strong> (Gramm-Leach-Bliley), permitiendo los grandes conglomerados
+financieros. Nueve años después llegó la crisis de 2008, y el debate volvió con fuerza.</p>
+<p>La respuesta regulatoria posterior no restauró Glass-Steagall, pero sí puso límites:</p>
+<ul>
+<li><strong>Regla Volcker</strong> (EE. UU., 2010): prohíbe a los bancos con depósitos garantizados hacer
+  <em>trading</em> por cuenta propia (<em>proprietary trading</em>).</li>
+<li><strong>Ring-fencing</strong> (Reino Unido): obliga a aislar jurídicamente la banca minorista del resto del
+  grupo, con su propio capital y consejo.</li>
+<li><strong>Resolución ordenada:</strong> todo banco sistémico debe tener un &ldquo;testamento vital&rdquo; (<em>living will</em>)
+  que explique cómo se le puede liquidar sin arrastrar al sistema.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">El problema del riesgo moral</p>
+<p>La razón económica de fondo es un desalineamiento de incentivos: <strong>si las ganancias son
+privadas y las pérdidas públicas, el banco tiene incentivo a asumir riesgo excesivo.</strong></p>
+<p>Cuanto mayor y más interconectada sea la entidad, más creíble resulta que el Estado la
+rescatará —&ldquo;demasiado grande para caer&rdquo;—, y <strong>más barato se financia</strong> precisamente por esa
+garantía implícita. Es una subvención invisible que premia el tamaño.</p>
+<p>Las herramientas para contrarrestarlo son las que verás en la Semana 34: colchones de
+capital adicionales para entidades sistémicas, requisitos de deuda convertible (<em>bail-in</em>) y
+planes de resolución obligatorios.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 24 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Entender el concepto del WACC (Costo Promedio Ponderado de Capital) y el Apalancamiento Financiero.</li>
+<li>Calcular el Costo de la Deuda (<span class="arithmatex">\(r_d\)</span>) después de impuestos (Tax Shield).</li>
+<li>Calcular el Costo del Patrimonio (<span class="arithmatex">\(r_e\)</span>) utilizando el Modelo de Valuación de Activos de Capital (CAPM) y la Beta (<span class="arithmatex">\(\beta\)</span>).</li>
+<li>Integrar todo en la fórmula maestra del WACC y entender su impacto en la valuación de empresas.</li>
+</ul>
+<hr />
+<h2>2. El WACC: El Punto de Equilibrio Financiero</h2>
+<p>Una empresa se financia de dos maneras:</p>
+<ol>
+<li><strong>Deuda (<span class="arithmatex">\(D\)</span>):</strong> Préstamos bancarios, bonos. (Barato, pero riesgo de bancarrota).</li>
+<li><strong>Patrimonio/Equity (<span class="arithmatex">\(E\)</span>):</strong> Dinero de los accionistas. (Caro, porque los accionistas exigen más retorno por asumir el riesgo de perderlo todo).</li>
+</ol>
+<p>El <strong>WACC</strong> (Weighted Average Cost of Capital) es el promedio de estos dos costos, ponderado por el porcentaje que cada uno representa en la estructura total de capital (<span class="arithmatex">\(V = D + E\)</span>). </p>
+<ul>
+<li>Es la <strong>Tasa de Descuento</strong> que usarás en todos tus modelos de Excel para traer los flujos de caja futuros al Valor Presente.</li>
+</ul>
+<hr />
+<h2>3. El Costo de la Deuda (<span class="arithmatex">\(r_d\)</span>)</h2>
+<p>El dinero prestado por el banco no cuesta lo mismo que el dinero de los accionistas. </p>
+<ul>
+<li><strong>Tasa Antes de Impuestos (<span class="arithmatex">\(r_d\)</span>):</strong> Es la tasa de interés que el banco le cobra a la empresa. Se halla mirando el rendimiento al vencimiento (YTM) de los bonos de la empresa en el mercado.</li>
+<li><strong>El Escudo Fiscal (Tax Shield):</strong> Los gobiernos fomentan la inversión dándole a las empresas un beneficio: los intereses de la deuda son <strong>deducibles de impuestos</strong>. </li>
+<li><strong>Fórmula Costo de Deuda Después de Impuestos:</strong> 
+  $$ r_d \times (1 - T) $$
+  <em>(Donde <span class="arithmatex">\(T\)</span> es la tasa de impuesto a las ganancias corporativas. Si la deuda cuesta 10% y el impuesto es 25%, el costo real de la deuda para la empresa es <span class="arithmatex">\(10\% \times (1 - 0.25) = 7.5\%\)</span>. El gobierno &ldquo;paga&rdquo; el 2.5% restante).</em></li>
+</ul>
+<figure>
+  <img alt="La SML fija el rendimiento exigido a cada nivel de riesgo sistemático; los activos fuera de la recta están mal valorados" src="../../images/capm_sml.webp" />
+<br />
+<figcaption>La SML fija el rendimiento exigido a cada nivel de riesgo sistemático; los activos fuera de la recta están mal valorados</figcaption>
+</figure>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

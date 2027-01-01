@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 18 · Sesión 3: Aplicación Práctica</h1>
+<h2>4. Ejercicio Práctico: Las 5 Fórmulas Maestras</h2>
+<p>Estás construyendo el Año 1 de la empresa &ldquo;RetailPro&rdquo;. Tienes los datos del Año 0 y los supuestos. Aquí está la anatomía de las 5 fórmulas que debes escribir en Excel para el Año 1:</p>
+<ol>
+<li><strong>Ventas:</strong> <code>= B2 * (1 + Supuestos!$B$3)</code> <em>(Donde B2 es la venta anterior y B3 es el 5% de crecimiento).</em></li>
+<li><strong>Cuentas por Cobrar:</strong> <code>= (P&amp;L!Ventas / 365) * Supuestos!DiasCobranza</code> <em>(Si vendes 1,000 y das 30 días de crédito, los clientes te deberán 82.2).</em></li>
+<li><strong>PP&amp;E (Maquinaria):</strong> <code>= B10 + P&amp;L!CapEx - P&amp;L!Depreciacion</code> <em>(Si tenías 500, invertiste 100 este año y depreciaste 50, tu PP&amp;E neto final será 550).</em></li>
+<li><strong>Ganancias Retenidas:</strong> <code>= B15 + P&amp;L!UtilidadNeta - CashFlow!Dividendos</code> <em>(Tomas el saldo anterior, sumas la nueva riqueza generada y restas lo que le pagaste a los accionistas).</em></li>
+<li><strong>Efectivo (El plug):</strong> <code>= B20 + FlujoDeEfectivo!VariacionNetaCash</code> <em>(Saldo Inicial de Caja + Dinero Generado este año).</em></li>
+</ol>
+<h2>Plantilla de Excel</h2>
+<div class="admonition abstract">
+<p class="admonition-title">Descarga: modelo de tres estados</p>
+<p><strong><a href="../../assets/plantillas/modelo_3_estados.xlsx">📊 modelo_3_estados.xlsx</a></strong></p>
+<p>Modelo completo de P&amp;L, Balance y Flujo de Efectivo a 5 años, con <strong>selector de
+escenario</strong> (Base / Optimista / Pesimista) mediante <code>ELEGIR</code>, el <em>plug</em> de efectivo ya
+montado y una fila de comprobación que se pone <strong>verde si el balance cuadra y roja si no</strong>.</p>
+<p>Las celdas <strong>amarillas</strong> son las únicas editables: todo lo demás son fórmulas. Con los
+supuestos por defecto reproduce exactamente el ejercicio de esta semana
+(Ventas 1.100, EBIT 200, Utilidad Neta 127,5, Total Activo 1.227,5).</p>
+<p>Pruébalo: cambia el escenario a 3 (Pesimista) y observa cómo el margen EBITDA cae al 15 %
+y todo el modelo se recalcula sin que el balance deje de cuadrar.</p>
+</div>
+<hr />
+<h2>El orden en que se construye un modelo de tres estados</h2>
+<p>Hay un orden correcto, y saltárselo es la causa habitual de que un modelo no cuadre:</p>
+<ol>
+<li><strong>Históricos primero.</strong> Introduce 3 años reales antes de proyectar nada. Sirven para calibrar
+   los supuestos (márgenes, rotaciones, CapEx/ventas) y para detectar errores de captura.</li>
+<li><strong>Hoja de supuestos.</strong> Todos los <em>drivers</em> en un solo sitio: crecimiento, márgenes, días de
+   cobro/pago/inventario, CapEx, tasa impositiva, tasa de interés.</li>
+<li><strong>P&amp;L hasta el EBIT.</strong> Es la parte que no depende de nada más.</li>
+<li><strong>Programas de apoyo (<em>schedules</em>).</strong> El de PP&amp;E (saldo inicial + CapEx − depreciación) y el
+   de deuda (saldo inicial + emisiones − amortizaciones). Estos alimentan la depreciación y el
+   gasto financiero que faltaban en el P&amp;L.</li>
+<li><strong>Completa el P&amp;L</strong> con depreciación e intereses → utilidad neta.</li>
+<li><strong>Flujo de efectivo</strong>, partiendo de la utilidad neta.</li>
+<li><strong>Balance</strong>, con el efectivo del flujo como saldo de caja.</li>
+<li><strong>Fila de comprobación</strong> y solo entonces, análisis.</li>
+</ol>
+<p><strong>El problema circular.</strong> Fíjate en el bucle: los intereses dependen de la deuda, la deuda
+depende de cuánto efectivo falte, el efectivo depende de la utilidad, y la utilidad depende de
+los intereses. Excel lo señalará como <strong>referencia circular</strong>.</p>
+<p>Tres formas de resolverlo:</p>
+<ul>
+<li><strong>Activar el cálculo iterativo</strong> (Archivo → Opciones → Fórmulas → Habilitar cálculo
+  iterativo, 100 iteraciones). Funciona, pero es frágil: un error en cualquier celda propaga
+  <code>#¡REF!</code> por todo el modelo.</li>
+<li><strong>Interruptor de circularidad:</strong> una celda 1/0 que corta el bucle y permite reiniciar el
+  modelo cuando explota. Es la práctica estándar en banca.</li>
+<li><strong>Calcular los intereses sobre el saldo inicial</strong> de deuda en lugar del promedio. Elimina la
+  circularidad por completo a costa de una pequeña imprecisión. <strong>Es lo que hace la plantilla
+  de esta semana</strong>, y para la mayoría de los propósitos es más que suficiente.</li>
+</ul>
+<hr />
+<h2>Segundo ejercicio: proyectar el capital de trabajo con ratios</h2>
+<p>El ejercicio principal mantenía inventario y cuentas por pagar constantes. En un modelo real se
+proyectan con <strong>días de rotación</strong>, porque crecen con el negocio.</p>
+<p><strong>Datos del Año 0:</strong> Ventas 1,000 · Costo de ventas 700 · Cuentas por cobrar 120 · Inventario
+200 · Cuentas por pagar 100.</p>
+<p><strong>Paso 1 — Calcular los días históricos</strong></p>
+<div class="arithmatex">\[DSO = \frac{CxC}{\text{Ventas}} \times 365 = \frac{120}{1{,}000} \times 365 = \mathbf{43.8 \text{ días}}\]</div>
+<div class="arithmatex">\[DIO = \frac{\text{Inventario}}{\text{Costo de ventas}} \times 365 = \frac{200}{700} \times 365 = \mathbf{104.3 \text{ días}}\]</div>
+<div class="arithmatex">\[DPO = \frac{CxP}{\text{Costo de ventas}} \times 365 = \frac{100}{700} \times 365 = \mathbf{52.1 \text{ días}}\]</div>
+<p><strong>Paso 2 — El ciclo de conversión de efectivo</strong></p>
+<div class="arithmatex">\[CCE = DSO + DIO - DPO = 43.8 + 104.3 - 52.1 = \mathbf{96 \text{ días}}\]</div>
+<p><strong>La empresa financia 96 días de operación con su propio dinero.</strong> Desde que paga la mercancía
+hasta que cobra al cliente pasan más de tres meses. Cuanto más crezca, <strong>más caja necesitará</strong>
+solo para sostener el crecimiento.</p>
+<p><strong>Paso 3 — Proyectar el Año 1</strong> (ventas +10 % → 1,100; costo de ventas +10 % → 770), asumiendo
+los mismos días:</p>
+<div class="arithmatex">\[CxC = \frac{43.8}{365} \times 1{,}100 = 132 \qquad \text{Inventario} = \frac{104.3}{365} \times 770 = 220\]</div>
+<div class="arithmatex">\[CxP = \frac{52.1}{365} \times 770 = 110\]</div>
+<p><strong>Paso 4 — El efecto en la caja</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Partida</th>
+<th>Año 0</th>
+<th>Año 1</th>
+<th>Variación</th>
+<th>Efecto en caja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cuentas por cobrar</td>
+<td>120</td>
+<td>132</td>
+<td>+12</td>
+<td><strong>−12</strong></td>
+</tr>
+<tr>
+<td>Inventario</td>
+<td>200</td>
+<td>220</td>
+<td>+20</td>
+<td><strong>−20</strong></td>
+</tr>
+<tr>
+<td>Cuentas por pagar</td>
+<td>100</td>
+<td>110</td>
+<td>+10</td>
+<td><strong>+10</strong></td>
+</tr>
+<tr>
+<td><strong>Capital de trabajo neto</strong></td>
+<td><strong>220</strong></td>
+<td><strong>242</strong></td>
+<td><strong>+22</strong></td>
+<td><strong>−22</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Crecer un 10 % consumió <span class="arithmatex">\(\$22\)</span> de caja</strong> que no aparece en ninguna línea del Estado de
+Resultados.</p>
+<div class="admonition tip">
+<p class="admonition-title">Por qué las empresas rentables quiebran creciendo</p>
+<p>Este es el mecanismo exacto. Si la empresa crece al 50 % en lugar del 10 %, el capital de
+trabajo absorbe <span class="arithmatex">\(\$110\)</span> en lugar de <span class="arithmatex">\(\$22\)</span>. Si su utilidad neta es de <span class="arithmatex">\(\$80\)</span>, <strong>está
+quemando caja aunque sea rentable</strong>.</p>
+<p>Las tres palancas para romper el círculo:</p>
+<ol>
+<li><strong>Reducir DSO:</strong> cobrar antes (descuentos por pronto pago, <em>factoring</em>).</li>
+<li><strong>Reducir DIO:</strong> rotar más rápido (<em>just in time</em>, mejor previsión de demanda).</li>
+<li><strong>Aumentar DPO:</strong> pagar más tarde — la palanca favorita de las grandes superficies, que
+   cobran al contado y pagan a 90 días. Su CCE es <strong>negativo</strong>: los proveedores financian su
+   crecimiento.</li>
+</ol>
+<p>Un CCE negativo es una máquina de generar caja. Es la razón de fondo de la ventaja
+financiera de Amazon o Mercadona sobre sus competidores, y lo estudiarás formalmente en la
+Semana 23.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

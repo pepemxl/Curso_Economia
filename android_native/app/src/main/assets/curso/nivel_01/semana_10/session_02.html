@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 10 · Sesión 2: Profundización</h1>
+<h2>3. Análisis Financiero Introductorio: Los 4 Pilares</h2>
+<p>Para empezar a leer la &ldquo;sangre&rdquo; de la empresa, usamos los <strong>Ratios Financieros</strong>. Son divisiones entre distintas cuentas que nos dan una métrica estandarizada. (En el Nivel 3 profundizaremos enormemente en esto, pero aquí están las bases):</p>
+<ol>
+<li><strong>Ratios de Liquidez (¿Puede pagar sus cuentas mañana?):</strong></li>
+<li><em>Razón Corriente (Current Ratio):</em> Activo Corriente / Pasivo Corriente. Si el resultado es &gt; 1, la empresa tiene más activos a corto plazo que deudas a corto plazo. Está sana.</li>
+<li><strong>Ratios de Solvencia / Apalancamiento (¿Está ahogada en deudas?):</strong></li>
+<li><em>Deuda / Patrimonio (Debt to Equity):</em> Pasivo Total / Patrimonio. Si es 2.0, significa que por cada dólar de los accionistas, hay 2 dólares de deuda bancaria. Un nivel muy alto significa alto riesgo de bancarrota.</li>
+<li><strong>Ratios de Rentabilidad (¿Genera dinero?):</strong></li>
+<li><em>Margen Neto (Net Margin):</em> Utilidad Neta / Ventas. Si es 10%, significa que de cada $100 vendidos, $10 quedan de utilidad final para los accionistas.</li>
+<li><em>ROE (Return on Equity):</em> Utilidad Neta / Patrimonio. Mide la rentabilidad del dinero que los accionistas invirtieron. (A mayor ROE, mejores acciones para comprar).</li>
+<li><strong>Ratios de Eficiencia (¿Usa bien sus recursos?):</strong></li>
+<li><em>Días de Cobranza:</em> Mide cuántos días tardan los clientes en pagar. Si la empresa vende a crédito y los días de cobranza aumentan de 30 a 60 días, es una alerta roja de que el efectivo se está secando.</li>
+</ol>
+<hr />
+<h2>El marco de análisis integrado: de la macro a la acción</h2>
+<p>Este es el método que usarás en el proyecto final, y conviene tenerlo explícito desde ahora.
+Se recorre <strong>de arriba abajo</strong> (<em>top-down</em>), porque cada nivel condiciona al siguiente:</p>
+<div class="mermaid">flowchart TD
+    M["MACROECONOMÍA&lt;br/&gt;PIB, inflación, tasas, tipo de cambio"]
+    S["SECTOR&lt;br/&gt;estructura de mercado, ciclo, regulación"]
+    E["EMPRESA&lt;br/&gt;estados financieros, ratios, ventaja competitiva"]
+    V["VALUACIÓN&lt;br/&gt;proyección + DCF + múltiplos"]
+    D["DECISIÓN&lt;br/&gt;comprar / mantener / vender"]
+
+    M --&gt;|"tasas → WACC"| V
+    M --&gt; S
+    S --&gt;|"poder de fijación de precios&lt;br/&gt;→ márgenes"| E
+    E --&gt;|"FCFF proyectado"| V
+    V --&gt; D
+    M --&gt;|"ciclo → volumen de ventas"| E
+
+    style M fill:#1f77b4,color:#fff
+    style E fill:#ff7f0e,color:#fff
+    style V fill:#2ca02c,color:#fff
+    style D fill:#d62728,color:#fff</div>
+<p>Fíjate en el detalle que casi nadie modela bien: <strong>la macroeconomía entra dos veces</strong>. Una vez
+por el numerador (las tasas de interés enfrían la demanda y reducen las ventas proyectadas) y
+otra por el denominador (la tasa libre de riesgo sube el WACC y comprime la valuación). Modelar
+solo uno de los dos canales subestima sistemáticamente el impacto.</p>
+<hr />
+<h2>Cómo cada variable macro llega a una línea concreta del estado financiero</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Variable macro</th>
+<th>Línea afectada</th>
+<th>Mecanismo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Crecimiento del PIB</strong></td>
+<td>Ventas</td>
+<td>Demanda agregada; amplificado si el bien es cíclico (<span class="arithmatex">\(E_i &gt; 1\)</span>)</td>
+</tr>
+<tr>
+<td><strong>Inflación de insumos</strong></td>
+<td>Costo de ventas</td>
+<td>Comprime el margen bruto si no hay poder de fijación de precios</td>
+</tr>
+<tr>
+<td><strong>Inflación general</strong></td>
+<td>Capital de trabajo</td>
+<td>Reponer el mismo inventario físico cuesta más → consume caja</td>
+</tr>
+<tr>
+<td><strong>Tasa de interés</strong></td>
+<td>Gasto financiero</td>
+<td>Inmediato si la deuda es a tasa variable; diferido si es fija</td>
+</tr>
+<tr>
+<td><strong>Tasa de interés</strong></td>
+<td>WACC → valuación</td>
+<td>Sube el descuento; golpea más a las empresas de crecimiento</td>
+</tr>
+<tr>
+<td><strong>Tipo de cambio</strong></td>
+<td>Ingresos y deuda</td>
+<td>Exportadora se beneficia; deuda en dólares se encarece</td>
+</tr>
+<tr>
+<td><strong>Desempleo</strong></td>
+<td>Gastos de personal</td>
+<td>Mercado laboral tenso → presión salarial</td>
+</tr>
+<tr>
+<td><strong>Política fiscal</strong></td>
+<td>Ventas y tasa efectiva</td>
+<td>Obra pública, subsidios, cambios impositivos</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La pregunta que ordena todo el análisis:</strong> ¿esta empresa <strong>absorbe</strong> los shocks macro o los
+<strong>traslada</strong>? Una empresa con poder de fijación de precios traslada la inflación de costos al
+cliente y protege su margen. Una sin él, lo absorbe y ve caer su rentabilidad. Ese es
+exactamente el vínculo entre la elasticidad de la Semana 2 y el margen bruto de la Semana 8.</p>
+<hr />
+<h2>Las banderas rojas: el checklist del analista</h2>
+<p>Los indicios de que algo no encaja, en el orden en que conviene revisarlos:</p>
+<p><strong>En el balance:</strong></p>
+<ul>
+<li>Cuentas por cobrar creciendo <strong>más rápido que las ventas</strong> → problemas de cobro o
+  reconocimiento agresivo de ingresos.</li>
+<li>Inventario creciendo más rápido que el costo de ventas → producto que no rota, obsolescencia
+  en camino.</li>
+<li>Intangibles y <em>goodwill</em> creciendo sin adquisiciones que lo expliquen → capitalización
+  agresiva de gastos.</li>
+<li>Deuda de corto plazo creciendo → riesgo de refinanciación en el peor momento.</li>
+</ul>
+<p><strong>En el estado de resultados:</strong></p>
+<ul>
+<li>Márgenes que mejoran sin explicación operativa.</li>
+<li>Partidas &ldquo;extraordinarias&rdquo; que aparecen todos los años.</li>
+<li>Tasa impositiva efectiva anormalmente baja y sin justificar.</li>
+</ul>
+<p><strong>En el flujo de efectivo:</strong></p>
+<ul>
+<li>CFO sistemáticamente por debajo de la utilidad neta durante varios años.</li>
+<li>CapEx por debajo de la depreciación de forma sostenida.</li>
+<li>Dividendos financiados con deuda nueva en lugar de con flujo operativo.</li>
+</ul>
+<p><strong>En las notas:</strong></p>
+<ul>
+<li>Cambios de criterio contable (vidas útiles, método de inventario) sin razón de negocio.</li>
+<li>Concentración extrema en un cliente o proveedor.</li>
+<li>Operaciones con partes relacionadas.</li>
+<li>Cambio de auditor sin explicación.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">La regla que resume el nivel entero</p>
+<p>Ninguna de estas señales es prueba de nada por sí sola. <strong>Lo que importa es la
+acumulación y la consistencia entre estados.</strong></p>
+<p>Una empresa cuyas cuentas por cobrar se disparan <em>y</em> cuyo CFO se desploma <em>y</em> que cambió de
+auditor el mismo año no está teniendo mala suerte tres veces. Está contando una historia
+que sus propios números contradicen.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/mermaid/mermaid.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

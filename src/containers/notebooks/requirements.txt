@@ -1,0 +1,20 @@
+# Notebooks de práctica: imagen eco-notebooks y build de notebooks/ (`make notebooks`).
+# Versiones fijadas para que los ejemplos den los mismos resultados en todas partes:
+# las respuestas de notebooks/_comun/respuestas.json salen de ejecutar las soluciones.
+# Si cambias una versión, vuelve a correr `make notebooks_check`.
+
+# Entorno de trabajo
+jupyterlab==4.5.11
+jupyterlab-language-pack-es-ES==4.5.post3
+ipykernel==6.29.5
+
+# Bibliotecas que usan los ejemplos
+numpy==2.2.6
+pandas==2.2.3
+matplotlib==3.10.7
+scipy==1.15.3
+openpyxl==3.1.5
+
+# Build y verificación de los notebooks (src/notebooks/construir.py)
+nbformat==5.10.4
+nbclient==0.10.2

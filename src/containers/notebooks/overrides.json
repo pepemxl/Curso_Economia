@@ -1,0 +1,9 @@
+{
+  "@jupyterlab/translation-extension:plugin": {
+    "locale": "es_ES"
+  },
+  "@jupyterlab/apputils-extension:notification": {
+    "fetchNews": "false",
+    "checkForUpdates": false
+  }
+}

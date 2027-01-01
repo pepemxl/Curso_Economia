@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 36 · Sesión 2: Profundización</h1>
+<h2>4. Pérdidas Netas Operativas (NOLs) en M&amp;A</h2>
+<p>El fisco no te devuelve dinero si pierdes plata, pero te permite compensar las pérdidas de este año contra las ganancias de los próximos años (Net Operating Losses - NOLs). </p>
+<p><strong>El efecto en M&amp;A (Semana 27):</strong>
+Si una empresa rentable (que paga $10M de impuestos al año) compra a una empresa en bancarrota que tiene $50M en NOLs acumuladas, la empresa rentable puede usar esas pérdidas de la empresa comprada para no pagar impuestos durante 5 años. </p>
+<blockquote>
+<p><strong>⚠️ La trampa regulatoria (Sección 382):</strong> Para evitar que los fondos de inversión compren empresas moribundas solo para usar sus impuestos, el gobierno limita el uso de NOLs en adquisiciones. Como analista, debes aplicar un descuento (haircut) al valor de las NOLs, ya que no se pueden aprovechar al 100% ni de golpe.</p>
+</blockquote>
+<hr />
+<h2>5. Fiscalidad Internacional y &ldquo;Precios de Transferencia&rdquo;</h2>
+<p>Las multinacionales operan en países con distintas tasas de impuestos (EE. UU. 21%, Irlanda 12.5%, Bermudas 0%). Para minimizar el pago global, usan estrategias de planificación de precios de transferencia.</p>
+<ul>
+<li><strong>Precios de Transferencia:</strong> Es el precio al que una filial le vende bienes o servicios a otra filial del mismo grupo corporativo. 
+  <em>Ejemplo:</em> &ldquo;BigTech USA&rdquo; desarrolla la patente de un software y la vende a &ldquo;BigTech Irlanda&rdquo; por $1,000. BigTech Irlanda lo revende al mundo por $1,000,000. La utilidad de $999,000 queda en Irlanda (12.5% de impuesto), no en USA (21%). 
+  <em>(La OCED regularmente interviene con el plan BEPS para evitar este abuso, obligando a que los precios entre filiales sean los de mercado &ldquo;Arm&rsquo;s Length&rdquo;).</em></li>
+</ul>
+<hr />
+<h2>DTA, DTL y la conciliación de la tasa efectiva</h2>
+<p>Las diferencias entre contabilidad y fiscalidad generan dos partidas simétricas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>DTL</strong> (pasivo por impuesto diferido)</th>
+<th><strong>DTA</strong> (activo por impuesto diferido)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Origen</td>
+<td>Pagas <strong>menos</strong> impuesto hoy del que dice el P&amp;L</td>
+<td>Pagas <strong>más</strong> impuesto hoy del que dice el P&amp;L</td>
+</tr>
+<tr>
+<td>Causa típica</td>
+<td>Depreciación acelerada</td>
+<td>Pérdidas fiscales (NOL), provisiones no deducibles</td>
+</tr>
+<tr>
+<td>Naturaleza</td>
+<td>Obligación futura</td>
+<td>Beneficio futuro</td>
+</tr>
+<tr>
+<td>Reversión</td>
+<td>Pagarás más adelante</td>
+<td>Pagarás menos adelante</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La prueba de recuperabilidad del DTA.</strong> Un DTA solo vale algo si la empresa <strong>generará
+utilidades futuras</strong> contra las que compensarlo. Si no es probable, hay que registrar una
+<strong>corrección valorativa</strong> que lo elimina del balance.</p>
+<p>Es una señal muy potente: cuando una empresa castiga su DTA, <strong>su propia dirección está
+admitiendo que no espera ser rentable</strong> en el horizonte previsto. Suele preceder a problemas
+mayores.</p>
+<p><strong>Las diferencias permanentes.</strong> No todas las diferencias revierten:</p>
+<ul>
+<li>Gastos <strong>no deducibles</strong> (multas, ciertas atenciones) → suben la tasa efectiva para siempre.</li>
+<li>Ingresos <strong>exentos</strong> (algunos dividendos intragrupo) → la bajan para siempre.</li>
+</ul>
+<p>Solo las <strong>temporarias</strong> generan DTA/DTL. Las permanentes explican por qué la tasa efectiva
+difiere de la estatutaria de forma estructural.</p>
+<p><strong>La conciliación de tasa</strong> es la nota más informativa del informe anual:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tasa estatutaria</td>
+<td>25,0</td>
+</tr>
+<tr>
+<td>Diferencias permanentes no deducibles</td>
+<td>+1,5</td>
+</tr>
+<tr>
+<td>Ingresos exentos</td>
+<td>−2,0</td>
+</tr>
+<tr>
+<td>Diferencias de tasa en filiales extranjeras</td>
+<td><strong>−8,5</strong></td>
+</tr>
+<tr>
+<td>Créditos fiscales por I+D</td>
+<td>−3,0</td>
+</tr>
+<tr>
+<td><strong>Tasa efectiva</strong></td>
+<td><strong>13,0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">Qué buscar en esa tabla</p>
+<p>La línea de <strong>filiales extranjeras</strong> es la que revela la planeación tributaria internacional
+del ejercicio de esta semana. Si aporta −8,5 puntos, la empresa está localizando beneficio
+en jurisdicciones de baja tributación.</p>
+<p>La pregunta del analista no es si es legal, sino <strong>si es sostenible</strong>: con el impuesto
+mínimo global del 15 %, buena parte de ese ahorro desaparece. <strong>No proyectes una tasa
+efectiva del 13 % a perpetuidad</strong>; modela una convergencia y trata la diferencia como
+pasivo contingente.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

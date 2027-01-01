@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 8 · Sesión 3: Aplicación Práctica</h1>
+<h2>4. Ejercicio Práctico: Construyendo los Estados Financieros</h2>
+<p>La empresa &ldquo;AlphaTech&rdquo; tiene las siguientes cuentas al cierre del año (en miles de dólares):</p>
+<ul>
+<li>Efectivo: $50</li>
+<li>Cuentas por Pagar: $30</li>
+<li>Ingresos por Ventas: $1,000</li>
+<li>Deuda a Largo Plazo: $200</li>
+<li>Costo de Ventas: $600</li>
+<li>Gastos Administrativos: $150</li>
+<li>Gasto por Intereses: $20</li>
+<li>Impuestos (30% sobre la Utilidad antes de impuestos)</li>
+<li>Edificios y Equipos: $400</li>
+<li>Cuentas por Cobrar: $100</li>
+<li>Inventario: $80</li>
+<li>Capital Social: $100</li>
+<li>Ganancias Retenidas (Año anterior): $139</li>
+</ul>
+<p><strong>A. Construcción del Estado de Resultados:</strong></p>
+<ol>
+<li>Ventas: $1,000</li>
+<li>(-) Costo de Ventas: $600</li>
+<li><strong>Utilidad Bruta:</strong> $400 <em>(Margen Bruto = 40%)</em></li>
+<li>(-) Gastos Operativos: $150</li>
+<li><strong>Utilidad Operativa (EBIT):</strong> $250 <em>(Margen EBIT = 25%)</em></li>
+<li>(-) Gasto Financiero: $20</li>
+<li><strong>Utilidad antes de Impuestos (EBT):</strong> $230</li>
+<li>(-) Impuestos (30% de $230): $69</li>
+<li><strong>Utilidad Neta:</strong> $161 <em>(Margen Neto = 16.1%)</em></li>
+</ol>
+<p><em>(Supongamos que AlphaTech decide no pagar dividendos este año).</em></p>
+<p><strong>B. Construcción del Balance General:</strong>
+Primero actualizamos las Ganancias Retenidas: $139 (Año anterior) + $161 (Utilidad Neta de este año) - $0 (Dividendos) = <strong>$300</strong>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Cuenta</th>
+<th>Monto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ACTIVO</strong></td>
+<td>Efectivo</td>
+<td>50</td>
+</tr>
+<tr>
+<td></td>
+<td>Cuentas por Cobrar</td>
+<td>100</td>
+</tr>
+<tr>
+<td></td>
+<td>Inventario</td>
+<td>80</td>
+</tr>
+<tr>
+<td></td>
+<td>Edificios y Equipos</td>
+<td>400</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total Activo</strong></td>
+<td><strong>630</strong></td>
+</tr>
+<tr>
+<td><strong>PASIVO</strong></td>
+<td>Cuentas por Pagar</td>
+<td>30</td>
+</tr>
+<tr>
+<td></td>
+<td>Deuda a Largo Plazo</td>
+<td>200</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total Pasivo</strong></td>
+<td><strong>230</strong></td>
+</tr>
+<tr>
+<td><strong>PATRIMONIO</strong></td>
+<td>Capital Social</td>
+<td>100</td>
+</tr>
+<tr>
+<td></td>
+<td>Ganancias Retenidas ($139 + $161)</td>
+<td>300</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total Patrimonio</strong></td>
+<td><strong>400</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Comprobación de la ecuación contable:</strong></p>
+<div class="arithmatex">\[A = P + E \Longrightarrow 630 = 230 + 400 \quad ✓\]</div>
+<div class="admonition tip">
+<p class="admonition-title">Qué hacer cuando el balance NO cuadra</p>
+<p>Esta es la situación más común al construir estados financieros a mano, y hay un
+procedimiento para diagnosticarla en lugar de forzar el número:</p>
+<ol>
+<li><strong>Calcula la diferencia y divídela entre 2.</strong> Si el resultado coincide con alguna cuenta,
+   probablemente la registraste en el lado equivocado (un débito donde iba un crédito).</li>
+<li><strong>¿La diferencia es divisible entre 9?</strong> Casi siempre es una <strong>transposición de dígitos</strong>
+   (escribir 91 en lugar de 19).</li>
+<li><strong>¿La diferencia coincide exactamente con una cuenta?</strong> La omitiste por completo.</li>
+<li><strong>Revisa el puente P&amp;L → Balance.</strong> El error más frecuente es olvidar llevar la utilidad
+   neta a las Ganancias Retenidas, o restar dividendos que no correspondían.</li>
+<li><strong>Comprueba la balanza antes de los estados.</strong> Si la suma de débitos no iguala a la de
+   créditos en la balanza de comprobación, el error está en el registro, no en la
+   presentación.</li>
+</ol>
+<p><strong>Lo que nunca debes hacer es &ldquo;cuadrarlo&rdquo; metiendo una cifra de ajuste.</strong> Un balance que no
+cierra es la contabilidad avisándote de un error real; taparlo lo convierte en un error
+invisible. Es exactamente la misma disciplina que exige la fila de comprobación del modelo
+de Excel de la Semana 18.</p>
+</div>
+<hr />
+<h2>Segundo ejercicio: el mismo negocio con y sin deuda</h2>
+<p>AlphaTech tiene una hermana gemela, <strong>BetaTech</strong>: idéntica en todo lo operativo, pero
+financiada de forma distinta. Compara ambas para aislar el efecto de la estructura de capital.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>AlphaTech</th>
+<th>BetaTech</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ventas</td>
+<td>1,000</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>Costo de ventas</td>
+<td>600</td>
+<td>600</td>
+</tr>
+<tr>
+<td>Gastos administrativos</td>
+<td>150</td>
+<td>150</td>
+</tr>
+<tr>
+<td><strong>EBIT</strong></td>
+<td><strong>250</strong></td>
+<td><strong>250</strong></td>
+</tr>
+<tr>
+<td>Deuda</td>
+<td>200</td>
+<td>500</td>
+</tr>
+<tr>
+<td>Gasto financiero (10 %)</td>
+<td>20</td>
+<td>50</td>
+</tr>
+<tr>
+<td>Patrimonio</td>
+<td>400</td>
+<td>100</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Estado de Resultados comparado:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>AlphaTech</th>
+<th>BetaTech</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EBIT</td>
+<td>250</td>
+<td>250</td>
+</tr>
+<tr>
+<td>(−) Intereses</td>
+<td>(20)</td>
+<td>(50)</td>
+</tr>
+<tr>
+<td>EBT</td>
+<td>230</td>
+<td>200</td>
+</tr>
+<tr>
+<td>(−) Impuestos (30 %)</td>
+<td>(69)</td>
+<td>(60)</td>
+</tr>
+<tr>
+<td><strong>Utilidad neta</strong></td>
+<td><strong>161</strong></td>
+<td><strong>140</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ratios de rentabilidad:</strong></p>
+<div class="arithmatex">\[ROA_{Alpha} = \frac{161}{630} = 25.6\% \qquad ROA_{Beta} = \frac{161}{630} \text{ (operativo idéntico)}\]</div>
+<div class="arithmatex">\[ROE_{Alpha} = \frac{161}{400} = \mathbf{40.3\%} \qquad ROE_{Beta} = \frac{140}{100} = \mathbf{140\%}\]</div>
+<p><strong>BetaTech gana menos dinero y sin embargo su ROE es tres veces y media mayor.</strong></p>
+<p>No es magia: el apalancamiento reparte el mismo beneficio operativo entre una base de capital
+mucho más pequeña. Es exactamente el tercer componente del <strong>Dupont</strong> que descompondrás en la
+Semana 22.</p>
+<p><strong>El otro lado de la moneda — cobertura de intereses:</strong></p>
+<div class="arithmatex">\[\text{Alpha} = \frac{250}{20} = 12.5\times \qquad \text{Beta} = \frac{250}{50} = 5.0\times\]</div>
+<p>Y si el EBIT cayera un 60 % en una recesión (a 100):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>AlphaTech</th>
+<th>BetaTech</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EBIT</td>
+<td>100</td>
+<td>100</td>
+</tr>
+<tr>
+<td>(−) Intereses</td>
+<td>(20)</td>
+<td>(50)</td>
+</tr>
+<tr>
+<td>EBT</td>
+<td><strong>80</strong></td>
+<td><strong>50</strong></td>
+</tr>
+<tr>
+<td>Utilidad neta</td>
+<td>56</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Cobertura</td>
+<td>5.0×</td>
+<td><strong>2.0×</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Alpha sigue holgada; Beta queda al límite del <em>covenant</em> típico. Una caída algo mayor la pondría
+en incumplimiento técnico.</p>
+<p><strong>La lección:</strong> el apalancamiento <strong>amplifica en ambas direcciones</strong>. Un ROE alto no es
+necesariamente señal de un buen negocio; puede ser señal de un balance frágil. Por eso jamás se
+mira el ROE sin mirar a la vez la cobertura de intereses y el ratio de endeudamiento.</p>
+<p><strong>El escudo fiscal, de paso:</strong> BetaTech pagó <span class="arithmatex">\(\$9\)</span> menos de impuestos (<span class="arithmatex">\(60\)</span> frente a <span class="arithmatex">\(69\)</span>).
+Ese ahorro es real y es exactamente el <span class="arithmatex">\(D \times T\)</span> de Modigliani-Miller que verás en la
+Semana 26: <span class="arithmatex">\(\$30\)</span> de intereses adicionales <span class="arithmatex">\(\times 30\% = \$9\)</span>.</p>
+<hr />
+<h2>Errores frecuentes al construir estados financieros</h2>
+<ol>
+<li><strong>Meter los dividendos en el Estado de Resultados.</strong> No son un gasto: son una distribución
+   de utilidad ya ganada. Van directos contra las Ganancias Retenidas.</li>
+<li><strong>Confundir depreciación acumulada con gasto de depreciación.</strong> El <strong>gasto</strong> es del período y
+   va al P&L; la <strong>acumulada</strong> es el saldo histórico y vive en el balance como contra-activo.</li>
+<li><strong>Restar los intereses antes de calcular el EBIT.</strong> El orden es sagrado: EBIT primero,
+   intereses después, impuestos al final. Invertirlo destruye la comparabilidad entre empresas.</li>
+<li><strong>Olvidar la parte corriente de la deuda de largo plazo.</strong> La porción que vence en los
+   próximos 12 meses se reclasifica a pasivo corriente. Ignorarlo infla artificialmente la razón
+   corriente (Semana 21).</li>
+<li><strong>Aplicar la tasa impositiva sobre el EBIT en lugar del EBT.</strong> Los intereses son deducibles;
+   la base gravable es después de intereses.</li>
+<li><strong>Sumar el inventario como si fuera efectivo.</strong> Es activo corriente, sí, pero es justo el que
+   la prueba ácida excluye por buenas razones.</li>
+</ol>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

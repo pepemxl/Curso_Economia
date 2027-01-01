@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 21 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Comprender el propósito del análisis de ratios y la importancia del &ldquo;Benchmarking&rdquo; (comparación con el sector).</li>
+<li>Calcular e interpretar los 4 pilares del análisis financiero: Liquidez, Solvencia, Rentabilidad y Eficiencia.</li>
+<li>Entender la importancia del <strong>Ciclo de Conversión de Efectivo (CCC)</strong> y su conexión con el Flujo de Caja.</li>
+<li>Detectar &ldquo;Banderas Rojas&rdquo; (Red Flags) en estados financieros antes de invertir.</li>
+</ul>
+<hr />
+<h2>2. El Primer Mandamiento del Analista: El Benchmarking</h2>
+<p>Un ratio financiero por sí solo es como saber que tienes 40 de fiebre sin saber cuál es la temperatura normal. Un ratio de Deuda/Patrimonio de 2.0 puede ser letal para una empresa de software, pero es perfectamente normal para una empresa de telecomunicaciones. </p>
+<ul>
+<li><strong>Tendencia (Análisis Horizontal):</strong> Comparar el ratio de la empresa hoy vs. hace 3 años. ¿Está mejorando o empeorando?</li>
+<li><strong>Sector (Análisis Transversal):</strong> Comparar el ratio de la empresa con sus competidores directos en el mismo sector. Nunca compares a Apple con un banco.</li>
+</ul>
+<hr />
+<h2>Dónde falla el benchmarking en la práctica</h2>
+<p>El principio es correcto, pero aplicarlo bien exige cuidado con cuatro cosas:</p>
+<p><strong>1. Definir el sector con precisión.</strong> &ldquo;Retail&rdquo; agrupa a un supermercado de descuento y a una
+marca de lujo, con márgenes que van del 2 % al 60 %. Cuanto más estrecha sea la definición,
+más informativa es la comparación.</p>
+<p><strong>2. Ajustar por tamaño y geografía.</strong> Una empresa de <span class="arithmatex">\(\$500\)</span> M de ventas no es comparable con
+una de <span class="arithmatex">\(\$50.000\)</span> M: tienen distinto poder de negociación con proveedores, distinto acceso al
+crédito y distinta escala de costos fijos.</p>
+<p><strong>3. Homogeneizar los criterios contables.</strong> Dos empresas pueden reportar márgenes distintos
+solo porque una capitaliza el I+D y la otra lo gasta, o porque valoran el inventario con
+métodos diferentes. <strong>Antes de comparar, hay que normalizar.</strong></p>
+<p><strong>4. Cuidado con el promedio del sector.</strong> Si el sector está atravesando una burbuja, estar &ldquo;en
+la media&rdquo; no significa estar sano. El benchmarking dice si eres normal, no si eres bueno.</p>
+<hr />
+<h2>Las cuatro preguntas que ordenan el análisis</h2>
+<p>Cada familia de ratios responde a una pregunta distinta, y conviene tenerlas presentes como
+guion:</p>
+<div class="mermaid">flowchart TD
+    A["¿Puede pagar&lt;br/&gt;el mes que viene?"] --&gt; A1["LIQUIDEZ&lt;br/&gt;Razón corriente · Prueba ácida"]
+    B["¿Puede sobrevivir&lt;br/&gt;a una recesión?"] --&gt; B1["SOLVENCIA&lt;br/&gt;Deuda/Patrimonio · Cobertura de intereses"]
+    C["¿Usa bien&lt;br/&gt;sus recursos?"] --&gt; C1["EFICIENCIA&lt;br/&gt;Rotaciones · Ciclo de conversión de efectivo"]
+    D["¿Gana dinero&lt;br/&gt;de verdad?"] --&gt; D1["RENTABILIDAD&lt;br/&gt;Márgenes · ROA · ROE"]
+
+    A1 --&gt; E["DIAGNÓSTICO&lt;br/&gt;integrado"]
+    B1 --&gt; E
+    C1 --&gt; E
+    D1 --&gt; E
+    E --&gt; F["Dupont: ¿de dónde&lt;br/&gt;viene el ROE?"]
+
+    style E fill:#1f77b4,color:#fff
+    style F fill:#2ca02c,color:#fff</div>
+<p><strong>El orden importa.</strong> Una empresa puede ser muy rentable y quebrar por falta de liquidez, pero
+no al revés: nadie quiebra por ser demasiado líquido. Por eso el análisis empieza por la
+supervivencia y termina por la rentabilidad, no al contrario.</p>
+<hr />
+<h2>Ratios promedio por sector: la tabla de referencia</h2>
+<p>Para que los ratios de las próximas sesiones tengan contexto, ten a mano estos órdenes de
+magnitud:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Sector</th>
+<th>Margen neto</th>
+<th>Rotación activos</th>
+<th>D/E</th>
+<th>Razón corriente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supermercados</td>
+<td>1-3 %</td>
+<td>2,5-3,5</td>
+<td>0,8-1,5</td>
+<td>0,8-1,2</td>
+</tr>
+<tr>
+<td>Software / SaaS</td>
+<td>15-30 %</td>
+<td>0,5-0,8</td>
+<td>0,2-0,6</td>
+<td>1,5-3,0</td>
+</tr>
+<tr>
+<td>Manufactura</td>
+<td>5-10 %</td>
+<td>1,0-1,5</td>
+<td>0,8-1,5</td>
+<td>1,5-2,5</td>
+</tr>
+<tr>
+<td>Telecomunicaciones</td>
+<td>8-15 %</td>
+<td>0,4-0,6</td>
+<td><strong>1,5-2,5</strong></td>
+<td>0,7-1,2</td>
+</tr>
+<tr>
+<td>Utilities</td>
+<td>8-12 %</td>
+<td>0,3-0,4</td>
+<td><strong>1,2-2,0</strong></td>
+<td>0,8-1,2</td>
+</tr>
+<tr>
+<td>Farmacéutica</td>
+<td>15-25 %</td>
+<td>0,5-0,7</td>
+<td>0,4-0,8</td>
+<td>1,5-3,0</td>
+</tr>
+<tr>
+<td>Bancos</td>
+<td>20-25 %</td>
+<td>0,05-0,1</td>
+<td><strong>8-12</strong></td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dos patrones que conviene interiorizar desde ya:</p>
+<ul>
+<li><strong>Margen alto ↔ rotación baja</strong>, y viceversa. Son dos estrategias competitivas distintas, y el
+  Dupont de la Semana 22 las hará explícitas.</li>
+<li><strong>Los sectores con flujos muy predecibles</strong> (utilities, telecos) <strong>soportan mucha más deuda</strong>,
+  porque pueden comprometerse a pagos fijos con menor riesgo. Un D/E de 2,0 es alarmante en
+  software y rutinario en una eléctrica.</li>
+</ul>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/mermaid/mermaid.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

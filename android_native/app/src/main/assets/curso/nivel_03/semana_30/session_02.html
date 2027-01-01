@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 30 · Sesión 2: Profundización</h1>
+<h2>4. Swaps: Intercambio de Flujos de Caja</h2>
+<p>Un Swap (canje) es un acuerdo entre dos partes para intercambiar flujos de caja en el futuro. El más común es el <strong>Vanilla Interest Rate Swap</strong>.</p>
+<ul>
+<li><strong>Mecánica:</strong> Una empresa tiene una deuda a tasa variable (ej. SOFR + 3%) pero teme que las tasas suban. Su banco le ofrece un Swap: la empresa le paga al banco una tasa fija (ej. 5%), y el banco le paga a la empresa una tasa variable.</li>
+<li><em>Efecto neto:</em> La empresa transformó matemáticamente su deuda variable en una deuda fija. Se elimina el riesgo de tipo de interés.</li>
+</ul>
+<hr />
+<h2>Los tipos de swap y para qué se usa cada uno</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Swap</th>
+<th>Qué se intercambia</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>De tasa de interés</strong> (<em>IRS</em>)</td>
+<td>Flujos fijos por variables sobre un nocional</td>
+<td>Convertir deuda variable en fija (o al revés)</td>
+</tr>
+<tr>
+<td><strong>De divisas</strong> (<em>Cross-currency</em>)</td>
+<td>Principal e intereses en dos monedas</td>
+<td>Empresa que factura en euros y se endeudó en dólares</td>
+</tr>
+<tr>
+<td><strong>De materias primas</strong></td>
+<td>Precio fijo por precio de mercado</td>
+<td>Aerolínea que fija el precio del combustible</td>
+</tr>
+<tr>
+<td><strong>De incumplimiento crediticio</strong> (<em>CDS</em>)</td>
+<td>Prima periódica por protección ante impago</td>
+<td>Cubrir riesgo de crédito (Semana 31)</td>
+</tr>
+<tr>
+<td><strong>De rendimiento total</strong> (<em>TRS</em>)</td>
+<td>Rendimiento de un activo por una tasa</td>
+<td>Exposición sintética sin poseer el activo</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El nocional nunca se intercambia</strong> en un swap de tasas: solo se liquida la <strong>diferencia neta</strong>
+entre ambos flujos. Sobre un nocional de <span class="arithmatex">\(\$100\)</span> M, si la empresa paga 5 % fijo y recibe SOFR
+al 4 %, transfiere solo <span class="arithmatex">\(\$1\)</span> M al año, no <span class="arithmatex">\(\$100\)</span> M. Por eso el riesgo de contraparte de un
+swap es mucho menor que su tamaño aparente.</p>
+<hr />
+<h2>Cómo se valora un swap</h2>
+<p>Un swap de tasas es, en el fondo, <strong>dos bonos</strong>: se está largo en uno y corto en el otro.</p>
+<div class="arithmatex">\[V_{swap} = B_{recibe} - B_{paga}\]</div>
+<p><strong>En el momento de contratarlo, la tasa fija se elige precisamente para que <span class="arithmatex">\(V = 0\)</span></strong>: ninguna de
+las dos partes paga nada por entrar. Esa tasa fija de equilibrio se llama <strong>tasa swap</strong>, y la
+curva de tasas swap es una de las referencias centrales del mercado de renta fija.</p>
+<p><strong>Después, el swap adquiere valor.</strong> Si las tasas suben, quien paga fijo gana (está pagando
+menos de lo que costaría hoy contratar el mismo swap) y quien paga variable pierde. Ese valor
+de mercado (<em>mark to market</em>) es el que aparece en el balance como activo o pasivo derivado, y
+el que genera llamadas de garantía.</p>
+<p><strong>Ejemplo.</strong> Una empresa contrata un swap pagando 5 % fijo sobre <span class="arithmatex">\(\$100\)</span> M a 5 años. Al año
+siguiente las tasas suben y el swap equivalente a 4 años se cotiza al 6,5 %. La empresa está
+pagando 150 pb menos que el mercado:</p>
+<div class="arithmatex">\[V_{swap} \approx 100\text{M} \times 1.5\% \times \text{duración}(≈3.7) = \mathbf{+\$5.5\text{M}}\]</div>
+<p>El swap vale <span class="arithmatex">\(\$5,5\)</span> M a favor de la empresa. Ese es exactamente el importe que su deuda a tasa
+variable se ha encarecido: <strong>la cobertura funcionó.</strong></p>
+<div class="admonition tip">
+<p class="admonition-title">Por qué una empresa usa un swap en lugar de emitir deuda fija</p>
+<p>Si lo que quiere es tasa fija, ¿por qué no emitir directamente un bono a tasa fija?</p>
+<ul>
+<li><strong>Ventaja comparativa.</strong> A veces una empresa consigue mejores condiciones en variable (por
+  su relación con el banco) y luego convierte con un swap. La suma sale más barata que la
+  emisión fija directa.</li>
+<li><strong>Flexibilidad.</strong> Un swap se puede cancelar o revertir sin tocar la deuda subyacente ni
+  renegociar con los bonistas.</li>
+<li><strong>Rapidez y costo.</strong> Emitir un bono exige folleto, calificación y colocación. Un swap se
+  contrata en una llamada.</li>
+<li><strong>Gestión dinámica.</strong> Se puede cubrir el 60 % de la deuda hoy y ajustar el porcentaje
+  según cambie la visión sobre las tasas.</li>
+</ul>
+<p>El precio de esa flexibilidad es el <strong>riesgo de contraparte</strong> y las <strong>garantías</strong> que hay
+que aportar cuando el swap se mueve en contra — precisamente lo que asfixió a varias
+empresas energéticas en 2022, cuando sus coberturas de precio exigieron márgenes
+multimillonarios de la noche a la mañana.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Dependencias de los scripts que preparan los assets de la app Android.
+# Mismas versiones de Markdown que el sitio (src/containers/docs/requirements.txt),
+# para que las lecciones de la app se rendericen igual que en MkDocs.
+markdown==3.11.5
+pymdown-extensions==10.21.3
+pyyaml>=6.0
+Pillow==13.0.0

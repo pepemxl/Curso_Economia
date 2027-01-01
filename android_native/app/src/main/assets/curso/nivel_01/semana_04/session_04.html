@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 4 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>8. Análisis de Caso: &ldquo;El desempleo es bajo, ¿por qué hay recesión?&rdquo;</h2>
+<p><em>Estás analizando las acciones de una cadena de grandes almacenes (retail industry).</em></p>
+<p>El país Beta reporta un PIB en caída (recensión) tras una crisis, pero la &ldquo;tasa de desempleo&rdquo; reportada por el gobierno es extremadamente baja, del 3%. Alguien en tu equipo de inversión recomienda comprar acciones del retail porque &ldquo;el desempleo es bajo, la gente tiene ingresos para consumir&rdquo;.</p>
+<ul>
+<li><strong>Error de análisis:</strong> Fallar en entender la definición de &ldquo;Fuerza Laboral&rdquo;. En una recesión profunda, mucha gente deja de buscar trabajo porque cree que no lo encontrará; se conoce como &ldquo;trabajadores desalentados&rdquo;. Al dejar de buscar, <em>salen de la fuerza laboral estadística</em>. Al bajar el denominador de la fórmula (Fuerza Laboral), la tasa matemática de desempleo baja artificialmente. Las horas-mano de obra real sí han caído, el consumo está colapsando y las empresas del retail quebrarían.</li>
+<li><strong>Acción:</strong> Revisa indicadores como &ldquo;Tasa de participación laboral&rdquo; (qué porcentaje de la población adulta total está trabajando o buscando empleo) en lugar de solo la &ldquo;Tasa de desempleo&rdquo; titular.</li>
+</ul>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 4</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li>Mankiw, N. Gregory. <em>Principios de Economía</em>. Capítulos 10 (Medición del PIB), 11 (Medición del costo de vida) y 15 (Desempleo).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Supongamos que un incendio destruye media ciudad, y millones de millones de dólares son gastados en reconstruirla. ¿Ese gasto aumenta el PIB del país actual? ¿Significa que el país está más rico que antes del incendio? Razona tu respuesta.</li>
+<li>Explica por qué el &ldquo;Deflactor del PIB&rdquo; y el &ldquo;IPC&rdquo; (Índice de Precios al Consumidor) pueden dar tasas de inflación distintas en el mismo mes.</li>
+</ol>
+<p><strong>C. Ejercicio Matemático a entregar:</strong>
+El PIB Nominal de un país en el año 2023 fue de <span class="arithmatex">\(\$1,500\)</span>. En el año 2024 fue de <span class="arithmatex">\(\$1,800\)</span>. El deflactor del PIB subió de <span class="arithmatex">\(100\)</span> en 2023 a <span class="arithmatex">\(120\)</span> en 2024.
+Contesta:</p>
+<ol>
+<li>¿Cuál fue la tasa de crecimiento del PIB Nominal entre 2023 y 2024? (En porcentaje).</li>
+<li>Calcula el PIB Real para 2023 y para 2024 usando la fórmula: <span class="arithmatex">\(PIB \text{ Real} = (PIB \text{ Nominal} / \text{Deflactor}) \times 100\)</span>.</li>
+<li>¿Cuál fue la tasa de crecimiento REAL de la economía? ¿Es acorde a la inflación?</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Crecimiento del PIB Nominal</strong></p>
+<div class="arithmatex">\[\%\Delta PIB_{nom} = \frac{1{,}800 - 1{,}500}{1{,}500} = 0.20 = \mathbf{20\%}\]</div>
+<p><strong>2. PIB Real de cada año</strong></p>
+<div class="arithmatex">\[PIB_{real}^{2023} = \frac{1{,}500}{100} \times 100 = 1{,}500\]</div>
+<div class="arithmatex">\[PIB_{real}^{2024} = \frac{1{,}800}{120} \times 100 = 1{,}500\]</div>
+<p><strong>3. Crecimiento REAL de la economía</strong></p>
+<div class="arithmatex">\[\%\Delta PIB_{real} = \frac{1{,}500 - 1{,}500}{1{,}500} = \mathbf{0\%}\]</div>
+<p><strong>La economía no creció absolutamente nada.</strong> El deflactor subió de 100 a 120,
+es decir una <strong>inflación del 20 %</strong>, exactamente igual al crecimiento nominal.
+Cada peso adicional de PIB nominal fue puro aumento de precios, no de producción.</p>
+<p>La regla que conviene memorizar:</p>
+<div class="arithmatex">\[\text{Crecimiento nominal} \approx \text{Crecimiento real} + \text{Inflación}\]</div>
+<div class="arithmatex">\[20\% \approx 0\% + 20\% \quad ✓\]</div>
+<p><strong>Lectura financiera:</strong> si eres analista y ves que las ventas de una empresa
+crecen 20 % en un país con 20 % de inflación, esa empresa <strong>no vendió ni una
+unidad más</strong>: solo subió sus precios al ritmo del mercado. Por eso los reportes
+serios separan crecimiento por <em>volumen</em> de crecimiento por <em>precio/mix</em>.</p>
+</details>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

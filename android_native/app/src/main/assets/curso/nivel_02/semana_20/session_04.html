@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 20 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>6. Análisis de Caso: La Mina de Cobre &ldquo;CopperPeak&rdquo;</h2>
+<p><em>Eres el analista senior de un fondo de Private Equity evaluando la compra de una mina de cobre. La inversión inicial es monstruosa: $500 Millones.</em></p>
+<p>El equipo geólogo ha dicho: &ldquo;Creemos que la mina producirá 10,000 toneladas de cobre al año, pero depende de la calidad de la roca (puede ser 8,000 o 12,000)&rdquo;.
+El equipo macroeconómico ha dicho: &ldquo;El precio del cobre hoy es $4.00 el kg, pero es altamente volátil, puede subir a $5 o caer a $3&rdquo;.</p>
+<p>Un analista junior hace un análisis de sensibilidad bidimensional y dice: &ldquo;En el peor caso (8,000 toneladas y <span class="arithmatex">\(3 precio), el VNA es -\)</span>50M. En el mejor caso, es +$200M&rdquo;. El comité directivo no sabe siinvertir porque el rango es demasiado amplío.</p>
+<p><strong>Tu Solución con Monte Carlo:</strong></p>
+<ol>
+<li>Modelas el Precio del cobre con una Media de $4.00 y una Desviación del $0.50 (Distribución Normal).</li>
+<li>Modelas la Producción con una Media de 10,000 y una Desviación de 1,000.</li>
+<li>Corres una simulación de 10,000 iteraciones (10,000 posibles combinaciones de precio y producción cruzadas aleatoriamente).</li>
+<li>El resultado arroja: <em>&ldquo;El VNA promedio es de +$75M. Sin embargo, la probabilidad de que el VNA sea menor a cero (pérdida de la inversión) es del 8.5% (850 de cada 10,000 simulaciones).&rdquo;</em></li>
+</ol>
+<p><strong>Veredicto Financiero:</strong> El comité directivo aprueba la compra de la mina, pero exige inmediatamente contratar un <em>Hedge</em> (cobertura) con futuros de cobre para bloquear el precio de venta a $4.00, eliminando la volatilidad del precio y reduciendo drásticamente la probabilidad de pérdida (el 8.5%) a casi cero. La simulación matemática salvó de un apuro aleatorio al fondo y aseguró el retorno.</p>
+<hr />
+<h2>7. Tareas y Evaluación de la Semana 20 (Cierre de Nivel 2)</h2>
+<p><strong>A. Lectura y Práctica Obligatoria:</strong></p>
+<ul>
+<li><em>Lectura</em>: <em>Principles of Finance with Excel</em> (Simon Benninga) - Capítulo sobre Simulations and Monte Carlo.</li>
+<li><em>Práctica</em>: Busca en YouTube &ldquo;Excel Monte Carlo Simulation NPV&rdquo; y replica la tabla de datos en tu propio Excel.</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>¿Por qué el análisis de sensibilidad tradicional (Data Tables bidimensionales) es insuficiente para proyectos commodities (petróleo, cobre, soya) donde hay múltiples variables inciertas interactuando al mismo tiempo?</li>
+<li>Explica la función de la celda &ldquo;basura&rdquo; (Z1) cuando usas una Tabla de Datos en Excel para forzar una simulación Monte Carlo. ¿Por qué Excel recalcula los números aleatorios si la celda Z1 está vacía?</li>
+</ol>
+<p><strong>C. Ejercicio Práctico Final a entregar:</strong>
+Vas a modelar un proyecto inmobiliario en Excel.</p>
+<ul>
+<li><strong>Inversión Inicial:</strong> -$2,000,000 (hoy, Año 0).</li>
+<li><strong>Precio de Venta proyectado (Año 1):</strong> Incierto. Media = $2,500,000. Desviación Estándar = $300,000. Asume Distribución Normal.</li>
+<li><strong>Costos de Construcción (Año 1):</strong> Incierto. Media = $300,000. Desviación = $50,000. (Distribución Normal).</li>
+<li><strong>Tasa de Descuento:</strong> 8% fija.</li>
+<li><strong>Flujo del Año 1:</strong> Precio de VentaAleatorio - Costos Aleatorios.</li>
+<li><strong>VNA:</strong> = -2,000,000 + (Flujo Año 1 / (1+8%)^1)</li>
+</ul>
+<p>Contesta / Construye:</p>
+<ol>
+<li>Escribe las dos fórmulas de Excel exactas (<code>=INV.NORM(ALEATORIO()...)</code>) que usarías para generar el Precio de Venta Aleatorio y el Costo Aleatorio.</li>
+<li>Construye una simulación en Excel de 1,000 iteraciones usando Tablas de Datos y la celda &ldquo;basura&rdquo;.</li>
+<li>Usa la función <code>=PROMEDIO</code> para hallar el VNA medio de las 1,000 iteraciones.</li>
+<li>Usa la función <code>=CONTAR.SI</code> para calcular qué porcentaje de las 1,000 iteraciones tuvo un VNA &gt; 0 (Probabilidad de éxito). Reporta este porcentaje.</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Fórmulas de generación aleatoria</strong></p>
+<pre class="highlight"><code class="language-excel">Precio de Venta aleatorio (B1):  =INV.NORM(ALEATORIO(); 2500000; 300000)
+Costo de Construcción (B2):      =INV.NORM(ALEATORIO(); 300000; 50000)</code></pre>
+<p>La mecánica: <code>ALEATORIO()</code> produce un número uniforme en <span class="arithmatex">\([0,1)\)</span> que se
+interpreta como una <strong>probabilidad acumulada</strong>; <code>INV.NORM</code> la convierte en el
+valor de la normal que deja esa probabilidad a la izquierda. Es el método de la
+<em>transformada inversa</em>.</p>
+<p>Celdas de apoyo:</p>
+<pre class="highlight"><code class="language-excel">B3 (Flujo Año 1):  =B1-B2
+B4 (VNA):          =-2000000 + B3/(1+8%)^1</code></pre>
+<p><strong>2. Simulación de 1,000 iteraciones con Tabla de Datos</strong></p>
+<ol>
+<li>En <code>D1:D1000</code>, numera las iteraciones 1 … 1000.</li>
+<li>En <code>E1</code> —la celda de la esquina— pon <strong><code>=B4</code></strong> (referencia al VNA que quieres muestrear).</li>
+<li>Selecciona el rango completo <code>D1:E1000</code>.</li>
+<li><strong>Datos → Análisis de hipótesis → Tabla de datos</strong>.</li>
+<li>Deja <em>Celda de entrada (fila)</em> <strong>vacía</strong> y en <em>Celda de entrada (columna)</em>
+   apunta a <strong>cualquier celda vacía del modelo</strong> (la famosa &ldquo;celda basura&rdquo;,
+   por ejemplo <code>H1</code>).</li>
+</ol>
+<p>El truco: la tabla recalcula el modelo 1,000 veces sustituyendo un valor en una
+celda que <strong>no afecta nada</strong>. Como <code>ALEATORIO()</code> es volátil, cada recálculo
+genera un escenario nuevo. Así se obtiene Monte Carlo sin macros ni complementos.</p>
+<p><strong>3. VNA medio</strong></p>
+<pre class="highlight"><code class="language-excel">=PROMEDIO(E1:E1000)</code></pre>
+<p>La simulación debe converger al valor esperado teórico:</p>
+<div class="arithmatex">\[E[\text{Flujo}] = 2{,}500{,}000 - 300{,}000 = 2{,}200{,}000\]</div>
+<div class="arithmatex">\[E[VNA] = -2{,}000{,}000 + \frac{2{,}200{,}000}{1.08} = \mathbf{+\$37{,}037.04}\]</div>
+<p>Con 1,000 iteraciones esperarías algo entre <span class="arithmatex">\(\$25{,}000\)</span> y <span class="arithmatex">\(\$50{,}000\)</span>. Si tu
+promedio se aleja mucho de <span class="arithmatex">\(\$37{,}037\)</span>, hay un error en el modelo, no mala suerte.</p>
+<p><strong>4. Probabilidad de éxito</strong></p>
+<pre class="highlight"><code class="language-excel">=CONTAR.SI(E1:E1000; "&gt;0")/1000</code></pre>
+<p><em>Verificación analítica.</em> El VNA es positivo cuando el flujo supera
+<span class="arithmatex">\(2{,}000{,}000 \times 1.08 = \$2{,}160{,}000\)</span>. Como la resta de dos normales
+independientes es normal, con varianzas que <strong>se suman</strong>:</p>
+<div class="arithmatex">\[\sigma_{flujo} = \sqrt{300{,}000^2 + 50{,}000^2} = \$304{,}138\]</div>
+<div class="arithmatex">\[Z = \frac{2{,}160{,}000 - 2{,}200{,}000}{304{,}138} = -0.1315\]</div>
+<div class="arithmatex">\[P(VNA &gt; 0) = P(Z &gt; -0.1315) = \mathbf{55.2\%}\]</div>
+<div class="admonition danger">
+<p class="admonition-title">La lección que justifica todo el Monte Carlo</p>
+<p>El análisis determinista tradicional habría usado solo los valores medios,
+obtenido <strong>VAN = +$37,037 &gt; 0</strong> y concluido <em>&ldquo;proyecto aceptado&rdquo;</em>.</p>
+<p>La simulación revela lo que ese número esconde: <strong>el proyecto pierde dinero
+en casi 45 de cada 100 escenarios.</strong> Es prácticamente una moneda al aire.</p>
+<p>El VAN esperado positivo es real, pero minúsculo frente a la dispersión: se
+arriesgan <span class="arithmatex">\(\$2\)</span> millones para ganar <span class="arithmatex">\(\$37\)</span> mil en promedio, con una
+desviación de más de <span class="arithmatex">\(\$280\)</span> mil en el VAN. Un comité de inversión serio
+<strong>rechaza este proyecto</strong> o exige renegociar el precio del terreno — no
+porque el VAN sea negativo, sino porque <strong>no compensa la incertidumbre</strong>.</p>
+<p>Esa distinción entre <em>valor esperado</em> y <em>riesgo</em> es exactamente lo que
+formalizarás en el Nivel 4 con VaR y Expected Shortfall.</p>
+</div>
+</details>
+<hr />
+<h3>🎉 ¡FELICIDADES! HAS COMPLETADO EL NIVEL 2 🎉</h3>
+<p>Has demostrado un dominio sobresaliente de las herramientas cuantitativas. Ya sabes cómo valora el dinero en el tiempo, cómo medir el riesgo estadístico y cómo programar el futuro de una empresa en Excel bajo escenarios de incertidumbre. Eres matemáticamente capaz de tasar cualquier activo.</p>
+<p><strong>Próximo paso: NIVEL 3 (Análisis Financiero, Finanzas Corporativas y Mercados Financieros).</strong>
+A partir de la Semana 21, entraremos en el mundo de la valuación real. Usaremos todo lo que has aprendido para leer los estados financieros de empresas reales, calcular el costo de capital (WACC), valorar empresas por Descuento de Flujos de Caja (DCF) y entender cómo operan los mercados bursátiles y los derivados. ¡Nos vemos en la cima!</p>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

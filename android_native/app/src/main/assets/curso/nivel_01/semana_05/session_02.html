@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 5 · Sesión 2: Profundización</h1>
+<h2>4. El Equilibrio Macroeconómico</h2>
+<p>El equilibrio es la intersección entre la curva de Demanda Agregada (DA) y la Oferta Agregada a Corto Plazo (OACP).</p>
+<ul>
+<li><strong>Brecha Recesiva:</strong> Si el PIB de equilibrio es menor al PIB Potencial (OALP). Hay desempleo cíclico; la economía está funcionando por debajo de su capacidad.</li>
+<li><strong>Brecha Inflacionaria:</strong> Si el PIB de equilibrio es mayor al PIB Potencial. La economía está sobrecalentada. Las empresas están trabajando horas extra, y el resultado normal es que los precios suban (Inflación).</li>
+</ul>
+<hr />
+<h2>5. El Multiplicador Keynesiano (y el Efecto Acelerador)</h2>
+<p>John Maynard Keynes descubrió que cuando hay una brecha recesaria, el gobierno puede inyectar dinero para reactivarla. Pero el gasto del gobierno no genera solo un dólar de crecimiento; <strong>se multiplica</strong>.</p>
+<p><strong>El Efecto Dominó:</strong></p>
+<ol>
+<li>El gobierno construye un puente y paga $1,000 a los obreros.</li>
+<li>Los obreros gastan parte de ese $1,000 en el supermercado (consumo).</li>
+<li>El cajero del supermercado recibe ese salario, y a su vez va al cine (consumo).</li>
+<li>El dueño del cine compra insumos, y gasta su ganancia en una cena.</li>
+</ol>
+<p>En cada paso, <strong>una fracción del ingreso se gasta y el resto se ahorra o se paga en impuestos</strong>. La fracción del ingreso adicional que se gasta en consumo se llama <strong>Propensión Marginal a Consumir (PMgC)</strong>.</p>
+<p><strong>Fórmula del Multiplicador (<span class="arithmatex">\(k\)</span>):</strong>
+$$ k = \frac{1}{1 - PMgC} $$</p>
+<blockquote>
+<p><strong>💥 Impacto Financiero:</strong> Si la PMgC es 0.8 (por cada dólar extra que gana la gente, gasta 80 centavos y ahorra 20), el multiplicador es: <span class="arithmatex">\(1 / (1 - 0.8) = 5\)</span>.
+Esto significa que si el gobierno aumenta su gasto en $1,000 millones, ¡el crecimiento real del PIB será de $5,000 millones a corto plazo!
+En el mundane financiero: Los analistas usan el multiplicador para calibrar el impacto del gasto fiscal en las ventas de las empresas. Inversionistas en sectores cíclicos (construcción, retail) compran acciones de empresas proveedoras esperando que el multiplicador llegue a sus cuentas de resultados.</p>
+</blockquote>
+<p><strong>Efecto expulsión (Crowding out) - La limitación del Multiplicador:</strong>
+En la realidad mundial, no existe un multiplicador infinito. Si el gobierno gasta mucho, necesita endeudarse. Para endeudarse emite bonos. Si emite muchos bonos, las tasas de interés suben (alta demanda de préstamos). Tasas más altas desincentivan la inversión privada (I). Por tanto, el aumento en &ldquo;G&rdquo; se compensa con una caída en &ldquo;I&rdquo;, reduciendo el tamaño del multiplicador keynesiano.</p>
+<hr />
+<h2>Por qué la Oferta Agregada cambia de forma con el horizonte</h2>
+<p>La distinción entre corto y largo plazo es lo que separa el análisis keynesiano del clásico, y
+explica casi todos los debates de política económica que leerás en la prensa.</p>
+<p><strong>Oferta Agregada de Corto Plazo (OACP): pendiente positiva.</strong> Si suben los precios de venta
+pero los salarios y los contratos de insumos están <strong>pactados de antemano</strong>, el margen de la
+empresa se ensancha y le conviene producir más. Las tres explicaciones habituales:</p>
+<ol>
+<li><strong>Salarios rígidos:</strong> los convenios colectivos fijan el salario nominal por 1 o 2 años.</li>
+<li><strong>Precios rígidos (<em>menu costs</em>):</strong> cambiar catálogos, etiquetas y contratos tiene un costo,
+   así que las empresas ajustan con retraso.</li>
+<li><strong>Percepciones erróneas:</strong> el productor confunde una subida general de precios con una
+   subida del precio <em>de su</em> producto, y expande la producción por error.</li>
+</ol>
+<p><strong>Oferta Agregada de Largo Plazo (OALP): vertical.</strong> Con el tiempo, los salarios se renegocian,
+los contratos se actualizan y las percepciones se corrigen. La producción vuelve a depender
+únicamente de los factores reales —capital, trabajo, tecnología, instituciones— y no del nivel
+de precios. La OALP se sitúa en el <strong>PIB potencial</strong>.</p>
+<p><strong>La consecuencia es la que importa:</strong> una política de demanda (fiscal o monetaria) puede
+aumentar el PIB <strong>a corto plazo</strong>, pero a largo plazo solo mueve el nivel de precios. Para
+elevar el PIB potencial hay que desplazar la OALP a la derecha, y eso exige políticas de
+oferta: inversión en capital, educación, tecnología, instituciones que funcionen.</p>
+<hr />
+<h2>Las expectativas: por qué la Curva de Phillips se rompe</h2>
+<p>En los años 60 parecía existir un menú estable: más inflación a cambio de menos desempleo. Los
+gobiernos creyeron que podían elegir un punto de ese menú.</p>
+<p>Friedman y Phelps advirtieron el fallo lógico, y los años 70 les dieron la razón. Si el gobierno
+genera inflación sistemáticamente para bajar el desempleo, <strong>los trabajadores aprenden</strong> y
+exigen subidas salariales que la anticipan. El truco deja de funcionar:</p>
+<div class="arithmatex">\[u = u_n - \alpha(\pi - \pi^e)\]</div>
+<p>El desempleo solo baja de su tasa natural <span class="arithmatex">\(u_n\)</span> cuando la inflación <strong>sorprende</strong>
+(<span class="arithmatex">\(\pi &gt; \pi^e\)</span>). Y no se puede sorprender a la gente indefinidamente.</p>
+<p>El resultado fue la <strong>estanflación</strong>: alta inflación <em>y</em> alto desempleo a la vez, algo que la
+Curva de Phillips original declaraba imposible. La Curva de Phillips de largo plazo es
+<strong>vertical</strong> en <span class="arithmatex">\(u_n\)</span>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Por qué esto explica el comportamiento de los bancos centrales hoy</p>
+<p>De aquí salen dos pilares de la política monetaria moderna:</p>
+<ul>
+<li><strong>La credibilidad es un activo.</strong> Si el banco central es creíble, <span class="arithmatex">\(\pi^e\)</span> permanece
+  anclada y desinflar cuesta poco desempleo. Si no lo es, cada punto de inflación que
+  quiera bajar le costará mucho más producto — es el llamado <em>ratio de sacrificio</em>.</li>
+<li><strong>La independencia del banco central.</strong> Un gobierno tiene incentivo a generar inflación
+  sorpresa antes de una elección. Si los agentes lo saben, la inflación esperada sube sin
+  que nadie gane nada. Sacar la decisión del ciclo político resuelve el problema.</li>
+</ul>
+<p>Cuando en 2022 los bancos centrales insistían en que las expectativas seguían &ldquo;ancladas&rdquo;,
+estaban hablando precisamente de <span class="arithmatex">\(\pi^e\)</span> en esta ecuación.</p>
+</div>
+<hr />
+<h2>El multiplicador realista</h2>
+<p>La fórmula <span class="arithmatex">\(k = 1/(1 - PMgC)\)</span> es el caso más simple posible: economía cerrada, sin impuestos.
+Cada supuesto que se relaja <strong>reduce</strong> el multiplicador, porque introduce una nueva fuga del
+flujo circular:</p>
+<div class="arithmatex">\[k = \frac{1}{1 - PMgC(1 - t) + m}\]</div>
+<p>donde <span class="arithmatex">\(t\)</span> es la tasa impositiva marginal y <span class="arithmatex">\(m\)</span> la propensión marginal a importar.</p>
+<p>Con <span class="arithmatex">\(PMgC = 0.8\)</span>, <span class="arithmatex">\(t = 0.25\)</span> y <span class="arithmatex">\(m = 0.15\)</span>:</p>
+<div class="arithmatex">\[k = \frac{1}{1 - 0.8(0.75) + 0.15} = \frac{1}{1 - 0.6 + 0.15} = \frac{1}{0.55} = 1.82\]</div>
+<p><strong>El multiplicador cae de 5 a 1,82.</strong> El estímulo sigue funcionando, pero mucho menos de lo que
+promete el modelo de manual. Las tres fugas son claras: lo que se ahorra, lo que se va en
+impuestos y lo que se gasta en productos importados no vuelve al circuito doméstico.</p>
+<p>A esto se añaden dos límites más:</p>
+<ul>
+<li><strong>Efecto expulsión (<em>crowding out</em>)</strong>, que ya vimos: el endeudamiento público sube las tasas
+  y desplaza inversión privada. Es más severo cuanto más cerca esté la economía del pleno
+  empleo, y casi inexistente en una recesión profunda con tasas en cero.</li>
+<li><strong>Equivalencia ricardiana:</strong> si los hogares anticipan que el gasto de hoy son impuestos de
+  mañana, ahorran el estímulo en lugar de gastarlo. En su forma pura es poco realista, pero el
+  efecto parcial existe.</li>
+</ul>
+<p><strong>Estimaciones empíricas:</strong> los multiplicadores fiscales reales suelen estimarse entre <strong>0,5 y
+1,5</strong>, con valores más altos en recesión, en economías cerradas y cuando el estímulo es
+inversión pública en lugar de transferencias.</p>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

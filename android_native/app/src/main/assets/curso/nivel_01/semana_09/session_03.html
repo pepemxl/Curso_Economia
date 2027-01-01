@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 9 · Sesión 3: Aplicación Práctica</h1>
+<h2>5. Ejercicio Práctico: Método Indirecto para calcular el Efectivo</h2>
+<p>La empresa &ldquo;BlueSky Corp&rdquo; reporta al final del año:</p>
+<ul>
+<li>Utilidad Neta: <span class="arithmatex">\(\$200\)</span></li>
+<li>Depreciación: <span class="arithmatex">\(\$50\)</span> (Gasto contable, no salida de efectivo)</li>
+<li>Aumento en Cuentas por Cobrar: <span class="arithmatex">\(\$30\)</span> (Clientes nos deben más, no nos pagaron)</li>
+<li>Aumento en Inventario: <span class="arithmatex">\(\$20\)</span> ( Compramos más productos y están en la bodega)</li>
+<li>Aumento en Cuentas por Pagar: <span class="arithmatex">\(\$40\)</span> (Le debemos más a los proveedores, retenimos efectivo)</li>
+<li>Compra de nueva maquinaria (CapEx): <span class="arithmatex">\(\$80\)</span></li>
+<li>Pago de préstamo del banco: <span class="arithmatex">\(\$50\)</span></li>
+</ul>
+<p><strong>Cálculo del Flujo de Efectivo:</strong></p>
+<p><strong>1. Flujo de Operación (CFO):</strong></p>
+<ul>
+<li>Utilidad Neta: <span class="arithmatex">\(+200\)</span></li>
+<li>Sumar Depreciación (no es gasto de efectivo): <span class="arithmatex">\(+50\)</span></li>
+<li>Restar Aumento en Cuentas por Cobrar (el efectivo no entró): <span class="arithmatex">\(-30\)</span></li>
+<li>Restar Aumento en Inventario (salió efectivo para comprar bienes): <span class="arithmatex">\(-20\)</span></li>
+<li>Sumar Aumento en Cuentas por Pagar (retenimos efectivo que debíamos): <span class="arithmatex">\(+40\)</span></li>
+<li><strong>Total CFO = <span class="arithmatex">\(240\)</span></strong> <em>(Nota: Aunque la Utilidad fue 200, el flujo operativo fue 240 gracias a la depreciación y a retener pagos a proveedores).</em></li>
+</ul>
+<p><strong>2. Flujo de Inversión (CFI):</strong></p>
+<ul>
+<li>Compra de Maquinaria: <span class="arithmatex">\(-80\)</span></li>
+<li><strong>Total CFI = <span class="arithmatex">\(-80\)</span></strong></li>
+</ul>
+<p><strong>3. Flujo de Financiamiento (CFF):</strong></p>
+<ul>
+<li>Pago de Préstamo: <span class="arithmatex">\(-50\)</span></li>
+<li><strong>Total CFF = <span class="arithmatex">\(-50\)</span></strong></li>
+</ul>
+<p><strong>Variación Neta de Efectivo:</strong> <span class="arithmatex">\(CFO (240) + CFI (-80) + CFF (-50) = \mathbf{+\$110}\)</span>
+<em>(La empresa generó $110 netos en efectivo en el banco este año).</em></p>
+<p><strong>Cálculo del Flujo de Caja Libre (FCF):</strong> 
+<span class="arithmatex">\(FCF = CFO (240) - CapEx (80) = \mathbf{\$160}\)</span>. 
+<em>La empresa tiene $160 de caja libre para pagar deudas extras, hacer adquisiciones o dar dividendos.</em></p>
+<hr />
+<h2>Segundo ejercicio: dos empresas con la misma utilidad y destinos opuestos</h2>
+<p>Aquí está el ejercicio que enseña de verdad para qué sirve este estado. Dos empresas del mismo
+sector reportan <strong>exactamente la misma utilidad neta de <span class="arithmatex">\(\$200\)</span></strong>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th><strong>SólidaCorp</strong></th>
+<th><strong>FrágilCorp</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Utilidad neta</td>
+<td>200</td>
+<td>200</td>
+</tr>
+<tr>
+<td>(+) Depreciación</td>
+<td>50</td>
+<td>50</td>
+</tr>
+<tr>
+<td>(−) Aumento en cuentas por cobrar</td>
+<td>(20)</td>
+<td><strong>(180)</strong></td>
+</tr>
+<tr>
+<td>(−) Aumento en inventario</td>
+<td>(10)</td>
+<td><strong>(120)</strong></td>
+</tr>
+<tr>
+<td>(+) Aumento en cuentas por pagar</td>
+<td>30</td>
+<td>20</td>
+</tr>
+<tr>
+<td><strong>CFO</strong></td>
+<td><strong>250</strong></td>
+<td><strong>(30)</strong></td>
+</tr>
+<tr>
+<td>(−) CapEx</td>
+<td>(80)</td>
+<td>(80)</td>
+</tr>
+<tr>
+<td><strong>FCF</strong></td>
+<td><strong>170</strong></td>
+<td><strong>(110)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Misma utilidad. Una genera <span class="arithmatex">\(\$170\)</span> de caja libre; la otra quema <span class="arithmatex">\(\$110\)</span>.</strong></p>
+<p>Un inversionista que solo mirase el Estado de Resultados las consideraría idénticas.</p>
+<p><strong>El diagnóstico de FrágilCorp:</strong> sus cuentas por cobrar crecieron <span class="arithmatex">\(\$180\)</span> sobre una utilidad de
+<span class="arithmatex">\(\$200\)</span>. Está <strong>vendiendo pero no cobrando</strong>. Y su inventario subió <span class="arithmatex">\(\$120\)</span>: produce más de lo
+que vende. Las dos cosas a la vez apuntan a un mismo lugar: <strong>está forzando ventas a crédito a
+clientes de mala calidad para sostener el crecimiento reportado.</strong></p>
+<p><strong>Cómo termina esta historia:</strong> llega un momento en que la cartera vieja hay que provisionarla
+como incobrable, y el inventario obsoleto hay que castigarlo. Ambas cosas golpean el P&amp;L de
+golpe, y ese trimestre la utilidad se desploma. El flujo de efectivo lo había anticipado con
+varios trimestres de antelación.</p>
+<hr />
+<h2>Tercer ejercicio: los ratios de calidad del beneficio</h2>
+<p>Sobre los mismos datos, calcula los tres indicadores que un analista revisa en este orden:</p>
+<p><strong>1. Ratio de calidad del beneficio (<em>earnings quality</em>)</strong></p>
+<div class="arithmatex">\[\text{Calidad} = \frac{CFO}{\text{Utilidad neta}}\]</div>
+<div class="arithmatex">\[\text{Sólida} = \frac{250}{200} = \mathbf{1.25} \qquad \text{Frágil} = \frac{-30}{200} = \mathbf{-0.15}\]</div>
+<p><strong>Interpretación:</strong> por encima de 1 la empresa convierte cada peso de utilidad contable en más
+de un peso de caja. Por debajo de 0,8 de forma sostenida, hay que investigar. Negativo es una
+bandera roja inmediata.</p>
+<p><strong>2. Conversión de efectivo (<em>cash conversion</em>)</strong></p>
+<div class="arithmatex">\[\frac{FCF}{\text{Utilidad neta}}: \quad \text{Sólida} = 0.85 \qquad \text{Frágil} = -0.55\]</div>
+<p><strong>3. CapEx sobre depreciación</strong></p>
+<div class="arithmatex">\[\frac{80}{50} = 1.6\times \text{ en ambas}\]</div>
+<p>Este ratio dice si la empresa está <strong>manteniendo o expandiendo</strong> su capacidad:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Ratio</th>
+<th>Lectura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(&lt; 1\)</span></td>
+<td>Invierte menos de lo que se desgasta: <strong>se está descapitalizando</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\approx 1\)</span></td>
+<td>Solo mantenimiento; sin crecimiento orgánico</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(&gt; 1\)</span></td>
+<td>Expansión de capacidad</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cuidado con el caso <span class="arithmatex">\(&lt;1\)</span> sostenido: mejora el FCF a corto plazo y por tanto el DCF, pero la
+empresa se está comiendo su propia capacidad productiva. Es una forma sutil de maquillar la
+generación de caja.</p>
+<div class="admonition danger">
+<p class="admonition-title">El orden en que un analista lee los estados financieros</p>
+<p>Contra toda intuición, <strong>no</strong> se empieza por el Estado de Resultados:</p>
+<ol>
+<li><strong>Flujo de efectivo primero.</strong> Es el más difícil de manipular: el efectivo o está en el
+   banco o no está.</li>
+<li><strong>Balance segundo.</strong> ¿Qué cuentas crecen más rápido que las ventas? Ahí se esconden los
+   problemas.</li>
+<li><strong>Estado de Resultados al final.</strong> Ya sabiendo qué buscar, se contrasta si la utilidad
+   reportada es consistente con lo anterior.</li>
+<li><strong>Notas a los estados financieros.</strong> Donde de verdad está la información: criterios
+   contables, contingencias, vencimientos de deuda, partes relacionadas.</li>
+</ol>
+<p>La utilidad es una <strong>opinión</strong>; el efectivo es un <strong>hecho</strong>. Empieza siempre por los hechos.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

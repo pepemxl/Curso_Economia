@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 24 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: Calculando el WACC de &ldquo;OmegaCorp&rdquo;</h2>
+<p>Eres el Director Financiero de OmegaCorp. Quieres evaluar la compra de una nueva fábrica que dará un retorno del 10%. ¿Creas o destruyes valor? Necesitas el WACC.</p>
+<p><strong>Datos del Mercado y la Empresa:</strong></p>
+<ul>
+<li>Tasa Libre de Riesgo (<span class="arithmatex">\(R_f\)</span>): 4%</li>
+<li>Prima por Riesgo de Mercado (<span class="arithmatex">\(MRP\)</span>): 6%</li>
+<li>Beta (<span class="arithmatex">\(\beta\)</span>) de OmegaCorp: 1.2</li>
+<li>Costo de la deuda antes de impuestos (<span class="arithmatex">\(r_d\)</span>): 8%</li>
+<li>Tasa de Impuesto Corporativa (<span class="arithmatex">\(T\)</span>): 25%</li>
+<li>Estructura de Capital: La empresa vale $1,000 millones. $600 millones son Patrimonio (<span class="arithmatex">\(E\)</span>) y $400 millones son Deuda (<span class="arithmatex">\(D\)</span>). (Por lo tanto, <span class="arithmatex">\(E/V = 60\%\)</span> y <span class="arithmatex">\(D/V = 40\%\)</span>).</li>
+</ul>
+<p><strong>Paso 1: Calcular el Costo del Patrimonio (<span class="arithmatex">\(r_e\)</span>) con CAPM</strong></p>
+<ul>
+<li><span class="arithmatex">\(r_e = 4\% + 1.2 \times 6\% = 4\% + 7.2\% = \mathbf{11.2\%}\)</span></li>
+</ul>
+<p><strong>Paso 2: Calcular el Costo de la Deuda después de Impuestos</strong></p>
+<ul>
+<li><span class="arithmatex">\(r_d(1-T) = 8\% \times (1 - 0.25) = 8\% \times 0.75 = \mathbf{6.0\%}\)</span></li>
+</ul>
+<p><strong>Paso 3: Calcular el WACC</strong></p>
+<ul>
+<li>WACC = <span class="arithmatex">\((60\% \times 11.2\%) + (40\% \times 6.0\%)\)</span></li>
+<li>WACC = <span class="arithmatex">\(6.72\% + 2.40\% = \mathbf{9.12\%}\)</span></li>
+</ul>
+<p><strong>Veredicto de Inversión:</strong>
+El WACC es 9.12%. La nueva fábrica genera un 10%. Como el Retorno (10%) &gt; Costo de Capital (9.12%), la fábrica <strong>crea valor económico</strong>. ¡Proyectos aprobados!</p>
+<h2>Plantilla de Excel</h2>
+<div class="admonition abstract">
+<p class="admonition-title">Descarga: WACC y valuación DCF</p>
+<p><strong><a href="../../assets/plantillas/dcf_wacc.xlsx">📊 dcf_wacc.xlsx</a></strong></p>
+<p>La hoja <strong>WACC</strong> calcula el costo de capital paso a paso (CAPM, escudo fiscal de la deuda,
+pesos a valor de mercado). Con los datos de GoldRush de esta semana devuelve exactamente
+<strong>8,00 %</strong>.</p>
+<p>Cambia el peso de la deuda y observa el efecto sobre el WACC — y recuerda el matiz de la
+sesión anterior: en la realidad el <em>beta</em> del patrimonio también subiría, así que el WACC
+no baja indefinidamente por endeudarse más.</p>
+</div>
+<hr />
+<h2>Segundo ejercicio: el error de usar un único WACC para toda la empresa</h2>
+<p>OmegaCorp tiene un WACC del 9,12 %. Pero OmegaCorp opera <strong>dos divisiones muy distintas</strong>:</p>
+<ul>
+<li><strong>División Industrial:</strong> negocio maduro, flujos estables. Beta del sector: <strong>0,8</strong></li>
+<li><strong>División Tecnológica:</strong> alto crecimiento, alta incertidumbre. Beta del sector: <strong>1,8</strong></li>
+</ul>
+<p>Si el CFO evalúa <strong>todos</strong> los proyectos con el WACC corporativo del 9,12 %, ocurre lo
+siguiente:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Industrial</th>
+<th>Tecnológica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beta apropiada</td>
+<td>0.8</td>
+<td>1.8</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(r_e = 4\% + \beta(6\%)\)</span></td>
+<td><strong>8,8 %</strong></td>
+<td><strong>14,8 %</strong></td>
+</tr>
+<tr>
+<td>WACC divisional (<span class="arithmatex">\(60/40\)</span>, <span class="arithmatex">\(r_d(1-t)=6\%\)</span>)</td>
+<td><strong>7,68 %</strong></td>
+<td><strong>11,28 %</strong></td>
+</tr>
+<tr>
+<td>WACC corporativo aplicado</td>
+<td>9,12 %</td>
+<td>9,12 %</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Las consecuencias son sistemáticas y perversas:</strong></p>
+<ul>
+<li>Un proyecto <strong>industrial</strong> que rinde el 8,5 % se <strong>rechaza</strong> (parece por debajo del 9,12 %),
+  cuando en realidad crea valor: supera su WACC divisional del 7,68 %.</li>
+<li>Un proyecto <strong>tecnológico</strong> que rinde el 10 % se <strong>acepta</strong> (parece superar el 9,12 %), cuando
+  en realidad <strong>destruye valor</strong>: no llega al 11,28 % que exige su riesgo.</li>
+</ul>
+<p><strong>Resultado a largo plazo:</strong> la empresa rechaza sistemáticamente sus buenos proyectos de bajo
+riesgo y acepta sistemáticamente sus malos proyectos de alto riesgo. <strong>Se vuelve cada vez más
+riesgosa y menos rentable</strong>, sin que nadie tome una sola decisión deliberadamente mala.</p>
+<p><strong>La solución: el método del beta comparable (<em>pure play</em>)</strong></p>
+<ol>
+<li>Identifica empresas cotizadas dedicadas <strong>solo</strong> a esa actividad.</li>
+<li>Toma su beta apalancada (<span class="arithmatex">\(\beta_L\)</span>) y <strong>desapalánquala</strong> para aislar el riesgo del negocio:</li>
+</ol>
+<div class="arithmatex">\[\beta_U = \frac{\beta_L}{1 + (1-t)\frac{D}{E}}\]</div>
+<ol>
+<li><strong>Reapalanca</strong> con la estructura de capital de <em>tu</em> división:</li>
+</ol>
+<div class="arithmatex">\[\beta_L^{propia} = \beta_U \left[1 + (1-t)\frac{D}{E}\right]\]</div>
+<ol>
+<li>Aplica CAPM con esa beta y calcula el WACC divisional.</li>
+</ol>
+<p><strong>Ejemplo numérico.</strong> Un comparable tecnológico tiene <span class="arithmatex">\(\beta_L = 2.0\)</span> con <span class="arithmatex">\(D/E = 0.25\)</span> y
+<span class="arithmatex">\(t = 25\%\)</span>:</p>
+<div class="arithmatex">\[\beta_U = \frac{2.0}{1 + 0.75(0.25)} = \frac{2.0}{1.1875} = 1.68\]</div>
+<p>Si tu división tecnológica va a operar con <span class="arithmatex">\(D/E = 0.67\)</span> (los <span class="arithmatex">\(40/60\)</span> de OmegaCorp):</p>
+<div class="arithmatex">\[\beta_L = 1.68\left[1 + 0.75(0.67)\right] = 1.68 \times 1.5 = \mathbf{2.52}\]</div>
+<div class="arithmatex">\[r_e = 4\% + 2.52(6\%) = \mathbf{19.1\%}\]</div>
+<p>Muy lejos del 11,2 % corporativo. <strong>El riesgo del negocio y el riesgo financiero son cosas
+distintas, y hay que separarlos antes de sumarlos.</strong></p>
+<hr />
+<h2>De dónde salen realmente los tres inputs del CAPM</h2>
+<p>En la práctica, la mayor parte del debate sobre una valuación es un debate sobre estos tres
+números:</p>
+<p><strong><span class="arithmatex">\(R_f\)</span> — Tasa libre de riesgo</strong></p>
+<ul>
+<li>Se usa el <strong>bono soberano a 10 años</strong> de la moneda en que estén los flujos, para casar la
+  duración del bono con la del proyecto.</li>
+<li>En mercados emergentes se añade una <strong>prima de riesgo país</strong> (el diferencial del bono soberano
+  frente al del Tesoro estadounidense).</li>
+<li>Error común: usar la letra a 3 meses. Es demasiado corta y demasiado volátil.</li>
+</ul>
+<p><strong><span class="arithmatex">\(MRP\)</span> — Prima por riesgo de mercado</strong></p>
+<p>Es el input <strong>más discutido</strong> de todas las finanzas. Tres enfoques:</p>
+<ul>
+<li><strong>Histórico:</strong> diferencia media entre el retorno de la bolsa y el bono, sobre 50-100 años.
+  Da un 4-6 % según el período y si se usa media aritmética o geométrica.</li>
+<li><strong>Implícito:</strong> la prima que iguala el precio actual del índice con el valor presente de sus
+  dividendos esperados. Es prospectivo y suele dar 4-5 %.</li>
+<li><strong>Encuestas:</strong> a académicos y profesionales. Rondan el 5-6 %.</li>
+</ul>
+<p><strong>El rango razonable es 4,5 %–6 %.</strong> Un punto porcentual de diferencia en el MRP puede cambiar
+una valuación un 15-20 %, así que documenta siempre tu elección.</p>
+<p><strong><span class="arithmatex">\(\beta\)</span> — Beta</strong></p>
+<ul>
+<li>Se estima por regresión de los retornos de la acción contra los del índice, típicamente con
+  5 años de datos mensuales o 2 años semanales.</li>
+<li><strong>Beta ajustada (Blume):</strong> <span class="arithmatex">\(\beta_{aj} = 0.67\beta + 0.33\)</span>. Corrige la tendencia empírica de
+  las betas a revertir hacia 1 con el tiempo. Es lo que reportan Bloomberg y la mayoría de
+  proveedores.</li>
+<li>Para empresas <strong>no cotizadas</strong>, el método <em>pure play</em> de arriba es la única vía.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Los límites del CAPM que un analista honesto declara</p>
+<p>El CAPM asume que el único riesgo remunerado es el <strong>sistemático</strong>, que todos los
+inversionistas están diversificados y que los retornos son normales. Ninguna de las tres se
+cumple del todo.</p>
+<p>Empíricamente el CAPM explica <strong>poco</strong> de las diferencias de retorno entre acciones. Los
+modelos multifactoriales (Fama-French de 3 y 5 factores) añaden tamaño, valor,
+rentabilidad e inversión, y explican bastante más.</p>
+<p>Aun así el CAPM sigue siendo el estándar en valuación corporativa, por una razón práctica:
+es <strong>transparente, replicable y defendible ante un comité</strong>. Lo importante no es creer que
+da el número exacto, sino usarlo de forma consistente y presentar siempre un <strong>rango</strong>.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

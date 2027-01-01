@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estructura del Reporte</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 40 · Sesión 2: Estructura del Reporte</h1>
+<h2>3. Estructura Obligatoria del Reporte (El índice)</h2>
+<p>El reporte debe entregarse en <strong>formato PDF (máximo 15 páginas)</strong> acompañado de un <strong>Modelo de Excel</strong>. Debe contener las siguientes 7 secciones:</p>
+<h3>Sección 1: Resumen Ejecutivo (1 página)</h3>
+<ul>
+<li><strong>Recomendación Final:</strong> Comprar / Mantener / Vender.</li>
+<li><strong>Target Price (Precio Objetivo):</strong> Precio intrínseco calculado por ti vs. Precio actual de mercado (% de Upside/Downside).</li>
+<li><strong>Resumen de la tesis:</strong> 3 párrafos resumiendo por qué esta acción subirá o caerá. (Ej. &ldquo;Recomendamos Comprar Apple. El mercado subestima la loyalty de sus usuarios y el margen de sus servicios&hellip;&rdquo;).</li>
+</ul>
+<h3>Sección 2: Análisis Macro y Microeconómico del Sector (2 páginas)</h3>
+<p><em>(Integra Semanas 1-6 y 27)</em></p>
+<ul>
+<li><strong>Macro:</strong> ¿Cómo afectan las tasas de interés actuales (WACC) o la inflación a esta empresa? ¿En qué fase del ciclo económico (DA-OA) se encuentra el sector?</li>
+<li><strong>Micro (Estructura de Mercado):</strong> ¿Es un monopolio, oligopolio o competencia perfecta? (Ej. Aerolíneas = Oligopolio). ¿Tiene un &ldquo;foso&rdquo; o ventaja competitiva (Poder de fijación de precios, Elasticidad de la demanda)?</li>
+<li><strong>Crecimiento y Tendencias:</strong> ¿Qué movimientos estratégicos clave (M&amp;A, nuevos productos) están impulsando el sector?</li>
+</ul>
+<h3>Sección 3: Análisis Contable e Histórico (2 páginas)</h3>
+<p><em>(Integra Semanas 7-10 y 21-23)</em></p>
+<ul>
+<li><strong>Análisis de los últimos 3 años:</strong> Tendencia de Ingresos, Márgenes (Bruto, EBIT, Neto) y FCF (¿crece o se contrae?).</li>
+<li><strong>Análisis Dupont:</strong> Desglosar el ROE histórico en Margen, Rotación y Apalancamiento. ¿El ROE sube por eficiencia o por endeudarse más?</li>
+<li><strong>Ratios de Salud:</strong> Calcular Liquidez (Razón Corriente), Solvencia (Deuda/Patrimonio) y el <strong>Z-Score de Altman</strong> (¿Hay riesgo de quiebra oculto?).</li>
+<li><strong>Red Flags Contables:</strong> ¿Está creciendo el Inventario más rápido que las Ventas? ¿Se están inflando los Activos intangibles?</li>
+</ul>
+<h3>Sección 4: Proyección de Estados Financieros (Modelo Excel)</h3>
+<p><em>(Integra Semanas 17-20)</em></p>
+<ul>
+<li><strong>Pestaña de Supuestos:</strong> Tasa de crecimiento de ventas, márgenes operativos, CapEx, Depreciación, Cambios en Capital de Trabajo y Tasa Impositiva. (Crea escenarios: Base, Optimista, Pesimista usando la función ELEGIR).</li>
+<li><strong>Modelo de 3 Estados:</strong> Proyección a 5 años del P&amp;L, Balance General y Estado de Flujos de Efectivo conectados. (¡Recuerda el &ldquo;Plug&rdquo; de Efectivo!).</li>
+<li><strong>DCF Resumen:</strong> El cálculo de los FCFF proyectados para los 5 años explícitos en tu hoja de valuación.</li>
+</ul>
+<h3>Sección 5: Valuación de la Empresa (3 páginas)</h3>
+<p><em>(Integra Semanas 24, 37 y 38)</em>
+<strong>A. Valuación Intrínseca (DCF):</strong></p>
+<ul>
+<li>Cálculo del <strong>WACC</strong> (Explicar tu <span class="arithmatex">\(R_f\)</span>, Beta, Prima por Riesgo de Mercado y Costo de Deuda). </li>
+<li>Cálculo del <strong>Valor Terminal</strong> (Modelo de Gordon con <span class="arithmatex">\(g\)</span> = 2% o 3%, o Múltiplo de Salida EV/EBITDA). Justifica tu elección.</li>
+<li>Puente del EV al Equity Value (Restando Deuda Neta y sumando Efectivo).</li>
+<li>Cálculo del Valor por Acción (Target Price por DCF).</li>
+<li><em>Opcional Premium:</em> Análisis de sensibilidad bidimensional (Matriz WACC vs. Crecimiento perpetuo).</li>
+</ul>
+<p><strong>B. Valuación Relativa (Comps):</strong></p>
+<ul>
+<li>Selecciona 3 a 5 empresas comparables directas del mismo sector.</li>
+<li>Calcula los <strong>múltiplos</strong> actuales del sector: EV/EBITDA (recomendado), P/E, y P/S (si la empresa no gana dinero).</li>
+<li>Multiplica el múltiplo promedio del sector por tu proyección del año 1 o año 2 de tu empresa para hallar un Target Price relativo.</li>
+<li><strong>Blended Valuation:</strong> Mezcla el precio del DCF (ej. 60% peso) y el precio de Comps (40% peso) para llegar a tu Precio Objetivo Final definitivo.</li>
+</ul>
+<h3>Sección 6: Análisis de Riesgos (1 página)</h3>
+<p><em>(Integra Semanas 31-32)</em></p>
+<ul>
+<li><strong>Riesgo de Mercado:</strong> ¿Qué le pasa a la acción si el Banco Central sube tasas de interés un 2% mañana? (Sensibilidad a la Beta y al WACC).</li>
+<li><strong>Riesgo Operativo/Geopolítico:</strong> ¿Depende de un solo proveedor (riesgo de cadena de suministro)? ¿Hay riesgo de regulación gubernamental (antimonopolio)?</li>
+<li><strong>Riesgos de Cola (Black Swans):</strong> Eventos de baja probabilidad pero alto impacto (ej. ciberataques, fraudes contables).</li>
+<li><em>Recomendación de Cobertura (Hedging):</em> ¿Debería la empresa usar derivados (futuros o swaps) para cubrir su riesgo de tipo de cambio o materias primas?</li>
+</ul>
+<h3>Sección 7: Conclusión y Recomendación Final (1 página)</h3>
+<ul>
+<li>Sintetiza la tesis de inversión en un solo párrafo convincente.</li>
+<li>Define los <strong>Catalizadores</strong>: ¿Qué eventos harán que la acción suba en los próximos 12 meses? (Ej. Lanzamiento de un nuevo producto, reporte de earnings en Marzo, split de acciones).</li>
+<li>Define el <strong>Stop-Loss o Punto de Salida</strong>: ¿En qué momento o bajo qué condición reconocerías que tu tesis de inversión es incorrecta y debes vender?</li>
+</ul>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 35 · Sesión 3: Aplicación Práctica</h1>
+<h2>5. Ejercicio Práctico: El Escudo Fiscal y el IVA en acción</h2>
+<p><strong>Parte A: El Escudo Fiscal de la Depreciación</strong>
+La empresa &ldquo;Mueblería Moderna&rdquo; tiene:</p>
+<ul>
+<li>Ventas: $10,000</li>
+<li>Costos Operativos: $4,000</li>
+<li>Depreciación de camiones: $2,000</li>
+<li>Tasa de Impuesto: 25%</li>
+</ul>
+<p><em>Cálculo del Escudo:</em></p>
+<ol>
+<li>EBIT = 10,000 - 4,000 - 2,000 = <strong>$4,000</strong></li>
+<li>Impuestos pagados (25%) = <strong>$1,000</strong>. (Utilidad Neta = $3,000).</li>
+</ol>
+<p><em>Si la empresa NO tuviera depreciación:</em></p>
+<ol>
+<li>EBIT = $6,000.</li>
+<li>Impuestos pagados (25%) = $1,500. (Utilidad Neta = $4,500).
+<em>Conclusión:</em> Gracias a la depreciación de $2,000, la empresa pagó $500 menos en impuestos. Ese $500 es el &ldquo;Escudo Fiscal&rdquo;, que es efectivo real retenido en la caja.</li>
+</ol>
+<p><strong>Parte B: La Trampa del IVA en el Flujo de Caja</strong>
+Mueblería Moderna compra inventario en marzo por $10,000 + 16% IVA = Paga <strong>$11,600</strong> en efectivo hoy. En abril vende todo por $15,000 + 16% IVA = Cobra <strong>$17,400</strong>.</p>
+<ul>
+<li><em>Declaración Fiscal de Abril:</em> IVA Cobrado ($2,400) - IVA Pagado en marzo ($1,600) = Pagar al gobierno <strong>$800</strong>.</li>
+<li><em>Movimiento de Caja Total:</em> Salida en marzo -$11,600. Entrada en abril +$17,400. Salida en abril al fisco -$800. </li>
+<li><em>Flujo de Caja Neto:</em> +$5,000 (que coincide con la utilidad bruta contable). El IVA fluyó a través del balance, pero recordatorio: <strong>se necesita caja para pagarlo antes de cobrarlo</strong>.</li>
+</ul>
+<hr />
+<h2>Segundo ejercicio: el IVA y por qué no afecta al FCFF (pero sí a la caja)</h2>
+<p>El IVA es el impuesto que más confunde en un modelo financiero, porque <strong>la empresa no lo paga:
+lo recauda</strong>. Es un intermediario del fisco.</p>
+<p>GreenSolar vende <span class="arithmatex">\(\$1{,}000{,}000\)</span> con IVA del 21 % y compra insumos por <span class="arithmatex">\(\$600{,}000\)</span> más IVA.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Base</th>
+<th>IVA (21 %)</th>
+<th>Total facturado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ventas</td>
+<td>1,000,000</td>
+<td><strong>+210,000</strong> (repercutido)</td>
+<td>1,210,000</td>
+</tr>
+<tr>
+<td>Compras</td>
+<td>600,000</td>
+<td><strong>−126,000</strong> (soportado)</td>
+<td>726,000</td>
+</tr>
+<tr>
+<td><strong>A ingresar al fisco</strong></td>
+<td></td>
+<td><strong>84,000</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>En el Estado de Resultados el IVA no aparece por ningún lado.</strong> Los ingresos son
+<span class="arithmatex">\(\$1{,}000{,}000\)</span> y las compras <span class="arithmatex">\(\$600{,}000\)</span>, ambos <strong>sin IVA</strong>. Por tanto <strong>el IVA no afecta
+al EBIT, ni al NOPAT, ni al FCFF</strong>.</p>
+<p><strong>Pero sí afecta a la caja, y a veces mucho.</strong> El desfase temporal es real: cobras el IVA de
+tus clientes en el momento de la venta, pero lo liquidas al fisco trimestralmente. Entre ambos
+momentos, ese dinero está en tu cuenta.</p>
+<ul>
+<li><strong>Si cobras al contado y liquidas a 90 días:</strong> el IVA es una <strong>fuente de financiación gratuita</strong>.</li>
+<li><strong>Si vendes a crédito a 120 días</strong> pero debes liquidar el IVA a los 90: <strong>pagas al fisco un
+  IVA que aún no has cobrado</strong>. Es una salida de caja pura, y una causa habitual de asfixia en
+  empresas que crecen vendiendo a plazo.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Dónde sí entra el IVA en un modelo</p>
+<ol>
+<li><strong>En el capital de trabajo.</strong> Las cuentas por cobrar y por pagar van <strong>con IVA incluido</strong>,
+   mientras que ventas y compras van sin él. Si proyectas el capital de trabajo con
+   porcentajes sobre ventas sin IVA, lo subestimas en un 21 %.</li>
+<li><strong>En la inversión inicial.</strong> El IVA del CapEx se recupera, pero <strong>hay que
+   desembolsarlo primero</strong>. En un proyecto grande puede ser un problema de liquidez de
+   varios meses.</li>
+<li><strong>Cuando la empresa no puede deducirlo.</strong> Bancos, seguros y sanidad realizan operaciones
+   exentas: <strong>no pueden recuperar el IVA soportado</strong>, así que para ellos sí es un costo real
+   que entra en el P&amp;L.</li>
+</ol>
+</div>
+<hr />
+<h2>Tercer ejercicio: el escudo fiscal de la deuda frente al de la depreciación</h2>
+<p>GreenSolar tiene dos fuentes de ahorro fiscal. Compáralas, porque se tratan de forma muy
+distinta en una valuación.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Escudo de la depreciación</strong></th>
+<th><strong>Escudo de la deuda</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Origen</td>
+<td><span class="arithmatex">\(\text{Dep} \times t = 500{,}000 \times 0.20\)</span></td>
+<td><span class="arithmatex">\(\text{Int} \times t = 200{,}000 \times 0.20\)</span></td>
+</tr>
+<tr>
+<td>Monto anual</td>
+<td><strong>$100,000</strong></td>
+<td><strong>$40,000</strong></td>
+</tr>
+<tr>
+<td>¿Está en el FCFF?</td>
+<td><strong>Sí</strong>, implícito en el NOPAT</td>
+<td><strong>No</strong>, está en el WACC</td>
+</tr>
+<tr>
+<td>¿Requiere endeudarse?</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>¿Es sostenible?</td>
+<td>Solo mientras haya activos que depreciar</td>
+<td>Mientras haya deuda y utilidades</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Por qué el trato es distinto</strong> —y es la pregunta de examen más frecuente del nivel—:</p>
+<p>El escudo de la <strong>depreciación</strong> es un fenómeno <strong>operativo</strong>: existe tenga o no tenga deuda la
+empresa. Por eso entra en el cálculo del NOPAT y viaja dentro del FCFF.</p>
+<p>El escudo de la <strong>deuda</strong> es un fenómeno <strong>financiero</strong>. Si lo metieras también en el FCFF <em>y</em>
+además usaras el WACC (que ya lo incorpora vía <span class="arithmatex">\(r_d(1-t)\)</span>), lo estarías contando <strong>dos veces</strong>.</p>
+<div class="arithmatex">\[\text{Ahorro fiscal total anual} = 100{,}000 + 40{,}000 = \$140{,}000\]</div>
+<p>De los cuales <span class="arithmatex">\(\$100{,}000\)</span> están ya dentro del FCFF de <span class="arithmatex">\(\$1{,}000{,}000\)</span> que calculaste, y
+<span class="arithmatex">\(\$40{,}000\)</span> están en el denominador, dentro del WACC.</p>
+<div class="admonition tip">
+<p class="admonition-title">La comprobación que evita el doble conteo</p>
+<p>Antes de dar por bueno cualquier DCF, verifica estas tres cosas:</p>
+<ol>
+<li>¿El flujo parte del <strong>EBIT</strong> (no del EBT)? → correcto para FCFF.</li>
+<li>¿La tasa de descuento es el <strong>WACC</strong> (que ya incluye <span class="arithmatex">\(r_d(1-t)\)</span>)? → correcto.</li>
+<li>¿Los intereses aparecen restados en algún lugar del flujo? → <strong>error</strong>: quítalos.</li>
+</ol>
+<p>Si respondes sí, sí, no, el modelo está bien construido.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

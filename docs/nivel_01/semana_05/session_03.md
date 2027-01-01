@@ -8,7 +8,7 @@ La economía de "Solaria" está en equilibrio. De repente, una guerra internacio
 * **Resultado final:** Disminución del PIB (contracción económica) y aumento del nivel general de precios (inflación). A este fenómeno se le llama **Estanflación** (Estancamiento + Inflación).
 
 **Escenario B: Aplicación del Multiplicador**
-La economía de Solaria entra en recesión. El gobierno decide aplicar un estímulo de $500 millones construyendo hospitales. En Solaria, la propensión marginal a consumir ($PMgC$) es del $0.75$ (75%).
+La economía de Solaria entra en recesión. El gobierno decide aplicar un estímulo de \$500 millones construyendo hospitales. En Solaria, la propensión marginal a consumir ($PMgC$) es del $0.75$ (75%).
 1. **Cálculo del multiplicador ($k$):**
    $$ k = \frac{1}{1 - 0.75} = \frac{1}{0.25} = 4 $$
 2. **Impacto en el PIB:**

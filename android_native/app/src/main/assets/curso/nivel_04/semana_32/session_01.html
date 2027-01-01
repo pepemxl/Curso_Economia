@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 32 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Calcular la volatilidad anualizada y diaria de un portafolio en Excel.</li>
+<li>Calcular el Value at Risk (VaR) paramétrico y entender sus limitaciones estructurales.</li>
+<li>Comprender y calcular el Expected Shortfall (CVaR) para eventos de &ldquo;Cola Gruesa&rdquo;.</li>
+<li>Aplicar el concepto de Beta y Duración para cubrir (Hedging) carteras de acciones y bonos con derivados.</li>
+</ul>
+<hr />
+<h2>2. La Volatilidad como Medida Base</h2>
+<p>La volatilidad es la Desviación Estándar (<span class="arithmatex">\(\sigma\)</span>) de los rendimientos diarios de un activo (visto en la Semana 14). Es el motor de casi todos los modelos de riesgo de mercado.</p>
+<ul>
+<li><strong>Retorno Diario:</strong> <span class="arithmatex">\(R_t = \ln(P_t / P_{t-1})\)</span> <em>(Usamos logaritmos para sumarlos matemáticamente después).</em></li>
+<li><strong>Volatilidad Diaria:</strong> <code>=DESVEST(rango_retornos)</code></li>
+<li><strong>Volatilidad Anual:</strong> Para comparar riesgos, anualizamos. Como hay ~252 días hábiles bursátiles, multiplicamos la volatilidad diaria por la raíz cuadrada de 252. 
+  $$ \sigma_{anual} = \sigma_{diaria} \times \sqrt{252} $$</li>
+</ul>
+<hr />
+<h2>3. El Value at Risk (VaR): La métrica fundamental</h2>
+<p>El VaR responde a la pregunta: <em>&ldquo;¿Cuánto dinero perderé como máximo en circunstancias normales de mercado, con un nivel de confianza del 99%, en un horizonte de 1 día?&rdquo;</em></p>
+<p><strong>A. VaR Paramétrico (Asumiendo Distribución Normal):</strong>
+Usa la estadística de la Semana 15.</p>
+<ul>
+<li><strong>Fórmula (Para un nivel de confianza del 99%):</strong>
+  $$ VaR = \text{Valor del Portafolio} \times Z \times \sigma_{diaria} $$
+  <em>(Donde <span class="arithmatex">\(Z\)</span> para 99% de confianza es 2.326).</em></li>
+</ul>
+<p><strong>B. VaR Histórico (Sin asumir Distribución Normal):</strong>
+No usa fórmulas matemáticas ni la Campana de Gauss. Toma los retornos diarios de los últimos 10 años (ej. 2,520 datos), los ordena de peor a mejor (de menor a mayor), y toma el percentil exacto. El VaR histórico al 99% es el peor día entre el 99% de los mejores días (el día número 25 de la lista de los peores).</p>
+<blockquote>
+<p><strong>⚠️ El Fatal Defecto del VaR:</strong> El VaR te dice cuál es tu máxima pérdida en el 99% de los casos. Pero no te dice <strong>qué pasa en ese 1% restante</strong>. Si el VaR es de $1 Millón, en el 1% de los casos pierdes $1 Millón&hellip; ¿o pierdes $50 Millones? El VaR no lo sabe. En 2008, los bancos perdieron 10 veces su VaR porque asumió una distribución normal en un mercado que tenía &ldquo;Colas Gordas&rdquo; (Fat Tails).</p>
+</blockquote>
+<figure>
+  <img alt="El VaR marca dónde empieza el peor 1 %; el Expected Shortfall mide la pérdida media dentro de esa cola" src="../../images/var_cvar.webp" />
+<br />
+<figcaption>El VaR marca dónde empieza el peor 1 %; el Expected Shortfall mide la pérdida media dentro de esa cola</figcaption>
+</figure>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

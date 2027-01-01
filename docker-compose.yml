@@ -1,0 +1,37 @@
+# Servicios del curso. Equivalen a `make up_docs` y `make up_notebooks`:
+#
+#   docker compose up docs         sitio en http://localhost:8085
+#   docker compose up notebooks    JupyterLab en http://localhost:8888
+#   docker compose up              ambos
+#
+# En Linux crea antes la carpeta de práctica (`mkdir -p practica`) y exporta tu
+# UID (`export UID`) para que los archivos que guardes sean tuyos.
+services:
+  docs:
+    build:
+      context: .
+      dockerfile: src/containers/docs/Dockerfile
+    image: eco-docs
+    container_name: eco-docs
+    ports:
+      - "8085:8085"
+    volumes:
+      - ./mkdocs.yml:/app/mkdocs.yml:ro
+      - ./docs:/app/docs:ro
+
+  notebooks:
+    build:
+      context: .
+      dockerfile: src/containers/notebooks/Dockerfile
+      args:
+        UID: ${UID:-1000}
+    image: eco-notebooks
+    container_name: eco-notebooks
+    environment:
+      PUERTO: "8888"
+    ports:
+      # Sólo en localhost: JupyterLab corre sin token.
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - ./notebooks:/opt/curso/notebooks:ro
+      - ./practica:/home/curso/practica

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Ejes de una gráfica, dentro del área segura 72x72 del adaptive. -->
+    <path
+        android:pathData="M34,32 L34,74 L76,74"
+        android:strokeColor="#2B3A4A" android:strokeWidth="4"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+    <!-- Demanda (azul) y oferta (roja) que se cruzan en el equilibrio. -->
+    <path
+        android:pathData="M40,38 L70,68"
+        android:strokeColor="#1F77B4" android:strokeWidth="5" android:strokeLineCap="round" />
+    <path
+        android:pathData="M40,68 L70,38"
+        android:strokeColor="#D62728" android:strokeWidth="5" android:strokeLineCap="round" />
+    <path
+        android:pathData="M55,53m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0"
+        android:fillColor="#2CA02C" />
+</vector>

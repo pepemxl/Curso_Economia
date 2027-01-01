@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 6 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Comprender el rol del Banco Central, su mandato (control de inflación y empleo) y sus herramientas de política monetaria.</li>
+<li>Entender el mecanismo de transmisión monetaria (cómo una decisión del Banco Central llega a la economía real).</li>
+<li>Definir la política fiscal, sus herramientas (gasto e impuestos) y el concepto de estabilizadores automáticos.</li>
+<li>Analizar la interacción entre ambas políticas y su impacto directo en los mercados financieros (curva de rendimientos).</li>
+</ul>
+<hr />
+<h2>2. Política Monetaria: El Banco Central</h2>
+<p>El Banco Central (ej. Reserva Federal en EE. UU., Banco Central Europeo, Banco de México) es la autoridad monetaria de un país. Su mandato dual suele ser:</p>
+<ol>
+<li><strong>Estabilidad de precios:</strong> Mantener la inflación controlada (generalmente alrededor de un 2% o 3% anual).</li>
+<li><strong>Empleo y crecimiento:</strong> Mantener la economía cerca de su PIB potencial.</li>
+</ol>
+<p><strong>A. Herramientas del Banco Central:</strong></p>
+<ol>
+<li><strong>Tasa de Interés de Política (o Tasa de Referencia):</strong> Es la tasa a la que los bancos comerciales se prestan dinero entre sí o al Banco Central. Es su principal herramienta. </li>
+<li><em>Política Expansiva:</em> Bajan la tasa. El dinero es barato, se fomenta el crédito, el consumo y la inversión. (Desplaza la Demanda Agregada a la derecha).</li>
+<li><em>Política Restringida:</em> Suben la tasa. El dinero es caro, se desincentiva el crédito y se enfría la economía para parar la inflación.</li>
+<li><strong>Operaciones de Mercado Abierto (OMA):</strong> El Banco compra o vende bonos del gobierno en el mercado.</li>
+<li><em>Compra bonos:</em> Inyecta dinero en la economía (emisión monetaria), baja las tasas de interés a largo plazo.</li>
+<li><em>Vende bonos:</em> Retira dinero de la economía, sube las tasas.</li>
+<li><strong>Coeficiente de Reservas (Encaje Bancario):</strong> El porcentaje de los depósitos que los bancos deben guardar en sus bóvedas y no pueden prestar. Si lo bajan, los bancos pueden prestar más dinero (expansión). Si lo suben, restringen el crédito.</li>
+</ol>
+<p><strong>B. El Mecanismo de Transmisión:</strong>
+¿Cómo afecta al mercado una subida de tasas?</p>
+<ol>
+<li>El Banco Central sube la tasa de referencia.</li>
+<li>Los bancos comerciales suben las tasas de sus préstamos (hipotecas, autos, tarjetas de crédito) y de sus depósitos.</li>
+<li>Las empresas y familias dejan de pedir préstamos (el costo es alto) y ahorran más (el rendimiento es alto).</li>
+</ol>
+<div class="mermaid">flowchart TD
+    A["Banco Central&lt;br/&gt;sube la tasa de referencia"] --&gt; B["Bancos comerciales encarecen&lt;br/&gt;hipotecas, autos y tarjetas"]
+    B --&gt; C["Familias: menos consumo&lt;br/&gt;más ahorro"]
+    B --&gt; D["Empresas: proyectos con VAN&lt;br/&gt;que ya no compensa el costo"]
+    C --&gt; E["Cae la Demanda Agregada"]
+    D --&gt; E
+    D --&gt; F["Menos inversión y CapEx"]
+    F --&gt; E
+    E --&gt; G["Se enfría la economía&lt;br/&gt;y baja la inflación"]
+    E --&gt; H["Sube el desempleo&lt;br/&gt;(costo de la medida)"]
+    A --&gt; I["Sube el rendimiento de los bonos&lt;br/&gt;→ cae su precio"]
+    I --&gt; J["Sube el WACC de las empresas&lt;br/&gt;→ caen las valuaciones"]
+
+    style A fill:#1f77b4,color:#fff
+    style G fill:#2ca02c,color:#fff
+    style H fill:#d62728,color:#fff
+    style J fill:#d62728,color:#fff</div>
+<p><em>El mecanismo de transmisión monetaria no es instantáneo: entre la decisión del Banco Central
+y su efecto pleno sobre la inflación suelen pasar de 12 a 18 meses. Por eso los bancos centrales
+deben actuar sobre la inflación <strong>esperada</strong>, no sobre la observada.</em></p>
+<ol>
+<li>El Consumo (C) y la Inversión (I) caen.</li>
+<li>La Demanda Agregada cae, el PIB se desacelera y la inflación baja.</li>
+</ol>
+<hr />
+<h2>3. Política Fiscal: El Gobierno</h2>
+<p>Mientras el Banco Central controla la &ldquo;oferta de dinero&rdquo;, el Gobierno controla el &ldquo;presupuesto nacional&rdquo;. La política fiscal implica las decisiones del gobierno sobre cuánto recaudar y cuánto gastar. </p>
+<ul>
+<li><strong>Política Fiscal Expansiva:</strong> Aumentar el Gasto Público (<span class="arithmatex">\(G\)</span>) o reducir los Impuestos (<span class="arithmatex">\(T\)</span>). Se usa en recesiones para estimular la Demanda Agregada (usando el multiplicador keynesiano visto en la Semana 5).</li>
+<li><strong>Política Fiscal Restrictiva:</strong> Reducir el Gasto Público (<span class="arithmatex">\(G\)</span>) o aumentar los Impuestos (<span class="arithmatex">\(T\)</span>). Se usa en épocas de sobrecalentamiento (brecha inflacionaria) para enfriar la economía y reducir la deuda pública.</li>
+</ul>
+<p><strong>A. Déficit y Deuda Pública:</strong></p>
+<ul>
+<li><strong>Déficit Fiscal:</strong> Ocurre cuando el Gobierno gasta más de lo que recauda en un año (<span class="arithmatex">\(G &gt; T\)</span>). Para financiar ese faltante, el gobierno tiene que emitir bonos soberanos (pedir prestado).</li>
+<li><strong>Deuda Pública:</strong> Es la acumulación de déficits a lo largo de los años.</li>
+<li><strong>El Efecto Expulsión (Crowding Out):</strong> Si el gobierno se endeuda mucho, absorbe el ahorro nacional. Al haber mucha demanda de crédito por parte del gobierno, las tasas de interés suben. Esto &ldquo;expulsa&rdquo; a la inversión privada, porque las empresas ya no pueden pagar esas tasas tan altas.</li>
+</ul>
+<p><strong>B. Estabilizadores Automáticos:</strong>
+A diferencia de la política monetaria que requiere reuniones y votos, la política fiscal tiene mecanismos automáticos que estabilizan la economía sin necesidad de que el congreso apruebe nuevas leyes.</p>
+<ul>
+<li><em>En una recesión:</em> La gente pierde empleos, los ingresos caen. Automáticamente, el gobierno recauda <em>menos</em> impuestos ( menor <span class="arithmatex">\(T\)</span>) y paga <em>más</em> subsidios de desempleo (mayor <span class="arithmatex">\(G\)</span> transitorio). Esto inyecta dinero en la economía de forma automática, frenando la caída.</li>
+<li><em>En un boom:</em> La gente gana más, automáticamente pagan más impuestos por subir de tramo fiscal, frenando el consumo excesivo.</li>
+</ul>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/mermaid/mermaid.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

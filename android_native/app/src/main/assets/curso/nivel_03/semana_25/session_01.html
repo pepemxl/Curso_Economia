@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 25 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Comprender el proceso de Presupuesto de Capital y la decisión de aceptar o rechazar proyectos.</li>
+<li>Dominar el cálculo e interpretación del Valor Actual Neto (VAN / NPV) como regla suprema.</li>
+<li>Entender la Tasa Interna de Retorno (TIR / IRR) y sus peligros matemáticos (Tirajes múltiples).</li>
+<li>Calcular el Payback Descontado como herramienta de control de liquidez y riesgo.</li>
+<li>Resolver el conflicto clásico cuando el VAN y la TIR dan señales contradictorias.</li>
+</ul>
+<hr />
+<h2>2. El Valor Actual Neto (VAN / NPV): El Rey Absoluto</h2>
+<p>El VAN es la suma de todos los flujos de caja futuros de un proyecto, trayéndolos a valor presente usando el WACC, y restando la inversión inicial. Te dice cuánta riqueza <em>absoluta</em> (en dólares de hoy) está creando el proyecto.</p>
+<ul>
+<li>
+<p><strong>Fórmula:</strong> 
+  $$ VAN = -Inversión + \sum \frac{FC_t}{(1 + WACC)^t} $$</p>
+</li>
+<li>
+<p><strong>Regla de Decisión:</strong></p>
+</li>
+<li><strong>VAN &gt; 0:</strong> ¡Aceptar! El proyecto genera más valor que el costo de financiarlo. Crea riqueza.</li>
+<li><strong>VAN &lt; 0:</strong> Rechazar. El proyecto destruye valor.</li>
+<li><strong>VAN = 0:</strong> Punto de equilibrio. No crea ni destruye, solo cubre el costo de capital.</li>
+</ul>
+<blockquote>
+<p><strong>💥 Impacto Financiero:</strong> Si un proyecto tiene un VAN de $10 millones, significa que si lo ejecutas, el valor de las acciones de tu empresa subirá exactamente $10 millones hoy mismo (porque el mercado descuenta ese valor presente futuro). El VAN es la única métrica que mide riqueza absoluta.</p>
+</blockquote>
+<hr />
+<h2>3. La Tasa Interna de Retorno (TIR / IRR): El Retador</h2>
+<p>La TIR es la tasa de descuento que hace que el VAN sea exactamente igual a cero. Es el <strong>returno porcentual</strong> que genera el proyecto. Es muy popular porque los directivos prefieren escuchar &ldquo;este proyecto da un 20% de retorno&rdquo; antes que &ldquo;este proyecto da un VAN de $5.43M&rdquo;.</p>
+<ul>
+<li><strong>Regla de Decisión:</strong> </li>
+<li>Si <strong>TIR &gt; WACC</strong>: Aceptar (El proyecto rinde más de lo que cuesta la deuda/patrimonio).</li>
+<li>
+<p>Si <strong>TIR &lt; WACC</strong>: Rechazar.</p>
+</li>
+<li>
+<p><strong>⚠️ Los Peligros de la TIR (Por qué los analistas prefieren el VAN):</strong></p>
+</li>
+<li><strong>Tasa de Reinversión Implícita:</strong> La TIR asume matemáticamente que los flujos de caja que recibes a mitad del proyecto se reinvierten a la misma tasa de la TIR (ej. 40%). ¡Imposible! El VAN asume que se reinvierte al WACC (mucho más realista).</li>
+<li><strong>TIRajes Múltiples:</strong> Si un proyecto tiene flujos de caja negativos a mitad de su vida (ej. una minera que tiene que cerrar y pagar restauración ambiental en el año 5), la ecuación matemática arroja múltiple TIRs (ej. 10% y 50%). La TIR queda inservible.</li>
+</ul>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

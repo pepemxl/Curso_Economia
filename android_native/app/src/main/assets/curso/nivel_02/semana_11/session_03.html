@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 11 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: La tasa efectiva implícita</h2>
+<ul>
+<li><strong>Problema:</strong> Un fondo de inversión exige que dejes $5,000 hoy. Te prometen que en 3 años te devolverán $6,500. No hay pagos intermedios (capitalización anual). ¿Cuál es la rentabilidad anual efectiva de esta inversión?</li>
+<li><strong>Solución:</strong> Usamos la fórmula de Interés Compuesto para despejar la tasa (<span class="arithmatex">\(r\)</span>).
+  $$ VF = VP \times (1 + r)^t $$</li>
+</ul>
+<p>$$ 6,500 = 5,000 \times (1 + r)^3 $$</p>
+<p>$$ \frac{6,500}{5,000} = (1 + r)^3 $$</p>
+<p>$$ 1.30 = (1 + r)^3 $$
+  Aplicamos raíz cúbica (potencia de 1/3) a ambos lados:
+  $$ (1.30)^{1/3} - 1 = r $$</p>
+<p>$$ 1.0913 - 1 = 0.0913 $$
+* <strong>Respuesta:</strong> La inversión rinde una <strong>Tasa Efectiva Anual del 9.13% compuesto</strong>.</p>
+<hr />
+<h2>Segundo ejercicio: la regla del 72 y el poder del tiempo</h2>
+<p>Antes de calcular nada, conviene tener una intuición. La <strong>regla del 72</strong> aproxima cuántos años
+tarda un capital en duplicarse:</p>
+<div class="arithmatex">\[\text{Años para duplicar} \approx \frac{72}{\text{tasa en \%}}\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tasa anual</th>
+<th>Regla del 72</th>
+<th>Cálculo exacto <span class="arithmatex">\(\ln 2/\ln(1+r)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 %</td>
+<td>24.0 años</td>
+<td>23.4</td>
+</tr>
+<tr>
+<td>6 %</td>
+<td>12.0 años</td>
+<td>11.9</td>
+</tr>
+<tr>
+<td>9 %</td>
+<td>8.0 años</td>
+<td>8.0</td>
+</tr>
+<tr>
+<td>12 %</td>
+<td>6.0 años</td>
+<td>6.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Es una aproximación excelente entre el 4 % y el 15 %, y permite hacer sanidad mental sin
+calculadora: <em>&ldquo;al 9 % el dinero se duplica cada 8 años; en 24 años se multiplica por 8&rdquo;</em>.</p>
+<p><strong>Ejercicio.</strong> Dos hermanos ahorran para su jubilación a los 65 años, ambos al <strong>8 % anual</strong>:</p>
+<ul>
+<li><strong>Ana</strong> invierte <span class="arithmatex">\(\$2,000\)</span> al año desde los <strong>25 hasta los 35</strong> (10 años, <span class="arithmatex">\(\$20,000\)</span> en
+  total) y <strong>luego no aporta nada más</strong>.</li>
+<li><strong>Bruno</strong> empieza a los <strong>35</strong> y aporta <span class="arithmatex">\(\$2,000\)</span> al año hasta los <strong>65</strong> (30 años,
+  <span class="arithmatex">\(\$60,000\)</span> en total).</li>
+</ul>
+<p>¿Quién termina con más?</p>
+<p><strong>Ana.</strong> Sus aportes crecen así: el valor de su anualidad a los 35 años es</p>
+<div class="arithmatex">\[VF_{35} = 2{,}000 \times \frac{(1.08)^{10} - 1}{0.08} = 2{,}000 \times 14.4866 = \$28{,}973\]</div>
+<p>y luego crece sola 30 años más:</p>
+<div class="arithmatex">\[VF_{65} = 28{,}973 \times (1.08)^{30} = 28{,}973 \times 10.0627 = \mathbf{\$291{,}547}\]</div>
+<p><strong>Bruno</strong> acumula durante 30 años:</p>
+<div class="arithmatex">\[VF_{65} = 2{,}000 \times \frac{(1.08)^{30} - 1}{0.08} = 2{,}000 \times 113.28 = \mathbf{\$226{,}566}\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Ana</th>
+<th>Bruno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aportado</td>
+<td>$20,000</td>
+<td>$60,000</td>
+</tr>
+<tr>
+<td><strong>Valor a los 65</strong></td>
+<td><strong>$291,547</strong></td>
+<td><strong>$226,566</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ana aportó un tercio y terminó con un 28,7 % más.</strong> No es una curiosidad aritmética: es la
+razón por la que el tiempo es el factor más importante de cualquier plan de inversión, y por
+qué el interés compuesto se llama &ldquo;la octava maravilla&rdquo;.</p>
+<hr />
+<h2>Tercer ejercicio: la trampa de la tasa promedio</h2>
+<p>Un fondo publicita: <em>&ldquo;rentabilidad promedio del 25 % anual en los últimos dos años&rdquo;</em>. Los
+retornos fueron <strong>+100 %</strong> el primer año y <strong>−50 %</strong> el segundo.</p>
+<div class="arithmatex">\[\text{Media aritmética} = \frac{100\% + (-50\%)}{2} = +25\%\]</div>
+<p><strong>Pero si invertiste $$1,000:</strong></p>
+<div class="arithmatex">\[1{,}000 \times 2.00 \times 0.50 = \$1{,}000\]</div>
+<p><strong>No ganaste nada.</strong> Tu rentabilidad real fue del <strong>0 %</strong>.</p>
+<p>La medida correcta es la <strong>media geométrica</strong> (o tasa anual compuesta, CAGR):</p>
+<div class="arithmatex">\[CAGR = \left(\prod (1+r_i)\right)^{1/n} - 1 = (2.00 \times 0.50)^{1/2} - 1 = 1 - 1 = \mathbf{0\%}\]</div>
+<div class="admonition danger">
+<p class="admonition-title">Aritmética frente a geométrica: cuándo usar cada una</p>
+<ul>
+<li>La <strong>media geométrica</strong> responde: <em>&ldquo;¿qué rentabilidad constante me habría dado el mismo
+  resultado final?&rdquo;</em>. Es la única válida para reportar rendimientos históricos.</li>
+<li>La <strong>media aritmética</strong> responde: <em>&ldquo;¿cuál es mi mejor estimación del retorno del próximo
+  período?&rdquo;</em>. Se usa como insumo esperado en modelos.</li>
+</ul>
+<p><strong>La geométrica es siempre menor o igual que la aritmética</strong>, y la brecha crece con la
+volatilidad:</p>
+<div class="arithmatex">\[\text{Geométrica} \approx \text{Aritmética} - \frac{\sigma^2}{2}\]</div>
+<p>Con volatilidad del 20 %, la diferencia es de 2 puntos porcentuales al año. Por eso la
+industria de fondos tiene tanta tendencia a reportar la aritmética, y por qué la regulación
+obliga cada vez más a publicar la geométrica.</p>
+<p>El otro lado del mismo fenómeno: <strong>perder un 50 % exige ganar un 100 % para volver al punto
+de partida.</strong> Las pérdidas y las ganancias no son simétricas, y esa asimetría es el
+argumento central de la gestión de riesgos (Semana 32).</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

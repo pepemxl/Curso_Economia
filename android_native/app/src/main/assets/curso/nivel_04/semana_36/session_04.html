@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 36 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: El &ldquo;Irish Double&rdquo; de Apple y la SEO de Europa</h2>
+<p><em>Eres analista de tech en 2014. La Comisión Europea multa a Apple con $14.5 Billones por evasión fiscal, algo que Apple niega rotundamente argumentando que cumplió todas las leyes.</em></p>
+<p><strong>La Estrategia Legal (El &ldquo;Double Irish with a Dutch Sandwich&rdquo;):</strong>
+Apple Inc. (EE. UU.) era dueña de la propiedad intelectual (patentes del iPhone). Vendió estos derechos a una filial irlandesa &ldquo;Apple Operations Europe&rdquo; (irlandés pero residente fiscal en Bermudas). 
+Cuando alguien en Alemania compraba un iPhone, le pagaba a una filial holandesa (Apple Netherlands), la cual le pagaba a la filial irlandesa. </p>
+<ol>
+<li>El dinero fluía: Alemania -&gt; Holanda -&gt; Irlanda -&gt; Bermudas (0% impuestos).</li>
+<li>Holanda no cobraba impuestos por ser un tránsito intra-empresa (retención cero en royalties).</li>
+<li>Irlanda decía: &ldquo;La sede de tu gerencia está en Bermudas, así que no pagas en Irlanda&rdquo;. Y Bermudas no tiene impuesto a las sociedades.</li>
+</ol>
+<p><strong>El Resultado:</strong> Apple pagaba una tasa corporativa efectiva global de menos del <strong>2%</strong> sobre sus ganancias internacionales.
+<strong>El Impacto Financiero y Valuación:</strong> Como el &ldquo;Impuesto a las Sociedades&rdquo; gasto era minimo, el NOPAT (<span class="arithmatex">\(EBIT \times (1-T)\)</span>) era masivo. El Flujo de Caja Libre proyectado en los modelos de Excel descuentados a valor presente era billones de dólares más alto que el de sus competidores que pagaban el 25% de impuestos. Gran parte del crecimiento de las acciones tecnológicas en la última década fue impulsado por esta ingeniería fiscal. </p>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 36</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li><em>Fundamentos de Finanzas Corporativas</em> (Ross, Westerfield, Jordan). Capítulos sobre &ldquo;Impuestos Diferidos&rdquo; y &ldquo;Estructura Corporativa Internacional&rdquo;.</li>
+<li><em>Lectura macro:</em> Repasar el concepto de NOPAT visto en la Semana 22 y cómo impacta en el FCFF.</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Describe la diferencia fundamental entre un DTA (Activo por Impuesto Diferido) y un DTL (Pasivo por Impuesto Diferido). ¿Por qué un analista financiero considera un DTL una deuda que eventualmente destruirá flujo de caja?</li>
+<li>¿Qué es una NOL (Pérdida Neta Operativa) y por qué es un activo valioso en una transacción de M&amp;A? ¿Por qué los gobiernos limitan su uso (como la Sección 382 en EEUU) cuando una empresa rentable compra a una empresa en quiebra?</li>
+</ol>
+<p><strong>C. Ejercicio Práctico a entregar:</strong>
+La empresa &ldquo;TechGood&rdquo; opera filiales en dos países. </p>
+<ul>
+<li><strong>Filial USA:</strong> Genera una Utilidad Contable de $100 millones. La tasa de impuesto corporativo en EE. UU. es 21%. Impuesto a pagar = $21 millones.</li>
+<li>
+<p><strong>Filial Bermudas:</strong> Genera Utilidad Contable de $80 millones. La tasa es 0%. Impuesto a pagar = $0.</p>
+</li>
+<li>
+<p><strong>Estrategia de Precios de Transferencia (Legal y válida):</strong> TechGood USA decide pagar $80 millones en &ldquo;regalías de licencia de software&rdquo; a TechGood Bermudas, reduciendo su Utilidad en EE. UU. de $100M a $20M.</p>
+</li>
+</ul>
+<p>Contesta:</p>
+<ol>
+<li>¿Cuál es el nuevo impuesto a pagar en EE. UU. después de pagar las regalías a Bermudas?</li>
+<li>¿Cuál es la utilidad retenida en Bermudas? ¿Cuánto impuesto pagan en Bermudas?</li>
+<li>Calcula el ahorro fiscal total logrado por la multinacional gracias a esta planeación tributaria de precios de transferencia. Compara el gasto fiscal total consolidado antes y después de la estrategia.</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Nuevo impuesto a pagar en EE. UU.</strong></p>
+<div class="arithmatex">\[\text{Utilidad USA} = \$100M - \$80M \;(\text{regalías}) = \$20M\]</div>
+<div class="arithmatex">\[\text{Impuesto USA} = \$20M \times 21\% = \mathbf{\$4.2 \text{ millones}}\]</div>
+<p><strong>2. Utilidad e impuesto en Bermudas</strong></p>
+<div class="arithmatex">\[\text{Utilidad Bermudas} = \$80M \;(\text{propia}) + \$80M \;(\text{regalías}) = \mathbf{\$160 \text{ millones}}\]</div>
+<div class="arithmatex">\[\text{Impuesto Bermudas} = \$160M \times 0\% = \mathbf{\$0}\]</div>
+<p><strong>3. Ahorro fiscal total</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Antes</th>
+<th>Después</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Utilidad USA</td>
+<td>100</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Impuesto USA (21 %)</td>
+<td><strong>21.0</strong></td>
+<td><strong>4.2</strong></td>
+</tr>
+<tr>
+<td>Utilidad Bermudas</td>
+<td>80</td>
+<td>160</td>
+</tr>
+<tr>
+<td>Impuesto Bermudas (0 %)</td>
+<td><strong>0.0</strong></td>
+<td><strong>0.0</strong></td>
+</tr>
+<tr>
+<td><strong>Utilidad consolidada</strong></td>
+<td><strong>180</strong></td>
+<td><strong>180</strong></td>
+</tr>
+<tr>
+<td><strong>Gasto fiscal consolidado</strong></td>
+<td><strong>21.0</strong></td>
+<td><strong>4.2</strong></td>
+</tr>
+<tr>
+<td><strong>Tasa efectiva consolidada</strong></td>
+<td><strong>11.67 %</strong></td>
+<td><strong>2.33 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="arithmatex">\[\text{Ahorro} = \$21M - \$4.2M = \mathbf{\$16.8 \text{ millones}}\]</div>
+<p>Una reducción del <strong>80 % del gasto fiscal</strong>, y la tasa efectiva pasa de 11.67 % a
+2.33 %.</p>
+<p><strong>El punto clave: la utilidad consolidada no cambió.</strong> Siguen siendo <span class="arithmatex">\(\$180\)</span>
+millones antes y después. La regalía es una transacción <strong>intragrupo</strong>: se elimina
+en la consolidación. No se generó ni un dólar de valor económico nuevo — solo se
+<strong>reubicó la base gravable</strong> desde una jurisdicción con impuestos hacia una sin
+ellos.</p>
+<p><strong>Impacto en la valuación (el motivo real de la estrategia)</strong></p>
+<p>Los <span class="arithmatex">\(\$16.8\)</span> millones ahorrados van directos al NOPAT y, por tanto, al FCFF:</p>
+<div class="arithmatex">\[NOPAT = EBIT \times (1 - t_{efectiva})\]</div>
+<p>Con <span class="arithmatex">\(t = 11.67\%\)</span> frente a <span class="arithmatex">\(t = 2.33\%\)</span>, el flujo de caja libre sube ~9 puntos
+porcentuales <strong>cada año</strong>. Descontado a perpetuidad en un DCF (Semana 37), ese
+diferencial recurrente puede representar <strong>cientos de millones de valor
+empresarial</strong>. Es exactamente el mecanismo que infló las valuaciones tecnológicas
+descrito en el caso de Apple.</p>
+<div class="admonition warning">
+<p class="admonition-title">Legal ≠ sostenible: el riesgo que un analista debe modelar</p>
+<p>Esta planeación es <strong>elusión</strong> (legal), no <strong>evasión</strong> (ilegal). Pero para
+quien valora la empresa, la distinción relevante es otra: <strong>¿es sostenible?</strong></p>
+<p>Factores que han desmantelado estas estructuras desde 2015:</p>
+<ul>
+<li><strong>BEPS (OCDE):</strong> el proyecto contra la erosión de bases gravables obliga a
+  que la utilidad se declare donde ocurre la <strong>actividad económica real</strong>, no
+  donde está registrada la propiedad intelectual.</li>
+<li><strong>Impuesto mínimo global del 15 %</strong> (Pilar Dos, OCDE/G20): si la filial
+  tributa por debajo del 15 %, <strong>el país de la matriz cobra la diferencia</strong>.
+  Esto anula por completo el beneficio de una jurisdicción al 0 %.</li>
+<li><strong>Irlanda cerró el &ldquo;Double Irish&rdquo;</strong> en 2015, con período de gracia hasta 2020.</li>
+<li><strong>Precios de transferencia:</strong> una regalía de <span class="arithmatex">\(\$80\)</span> millones debe cumplir el
+  principio de <em>arm&rsquo;s length</em> —el precio que cobrarían partes independientes—.
+  Si el fisco la considera inflada, viene el ajuste más multas e intereses.</li>
+</ul>
+<p><strong>Implicación práctica para el modelo:</strong> al valorar una multinacional con
+tasa efectiva anormalmente baja, <strong>no proyectes esa tasa a perpetuidad.</strong>
+Modela una convergencia gradual hacia la tasa estatutaria o al menos al 15 %
+global, y trata la diferencia como un <strong>pasivo contingente</strong>. Ese fue
+precisamente el error de quienes valoraron a las tecnológicas asumiendo un
+2 % eterno.</p>
+</div>
+</details>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

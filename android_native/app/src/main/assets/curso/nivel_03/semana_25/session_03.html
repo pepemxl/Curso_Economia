@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 25 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: La Expansión de la Planta</h2>
+<p>La empresa &ldquo;AgriCorp&rdquo; quiere comprar una nueva cosechadora. La máquina cuesta <strong>$10,000</strong> (Inversión Año 0). Generará flujos de caja de <strong>$4,000</strong> al año durante 3 años. El WACC de AgriCorp es del <strong>10%</strong>.</p>
+<p><strong>Cálculo Matemático:</strong></p>
+<ol>
+<li><strong>VAN:</strong></li>
+<li>Año 1: $4,000 / (1.10)^1 = $3,636</li>
+<li>Año 2: $4,000 / (1.10)^2 = $3,305</li>
+<li>Año 3: $4,000 / (1.10)^3 = $3,005</li>
+<li>Total VP de Flujos = $9,946</li>
+<li>VAN = -$10,000 + $9,946 = <strong>-$54</strong>.</li>
+<li>
+<p><em>Veredicto VAN:</em> Rechazar. El proyecto está destruyendo $54 de valor presente porque no logra cubrir el WACC.</p>
+</li>
+<li>
+<p><strong>TIR:</strong></p>
+</li>
+<li>Probamos con multiple tasas. (En Excel: <code>=TIR(-10000, 4000, 4000, 4000)</code>).</li>
+<li>La tasa que hace el VAN cero es <strong>9.70%</strong>.</li>
+<li>
+<p><em>Veredicto TIR:</em> Rechazar. La TIR (9.70%) es menor que el WACC (10%). Coincide con el VAN.</p>
+</li>
+<li>
+<p><strong>Payback Descontado:</strong></p>
+</li>
+<li>Fin del Año 1 recuperamos $3,636 (Falta $6,364).</li>
+<li>Fin del Año 2 recuperamos $3,305 (Acumulado $6,941. Falta $3,059).</li>
+<li>En el Año 3 necesitamos $3,059. Ese año generamos $3,005 descontados.</li>
+<li>No alcanzamos a recuperar la inversión en los 3 años. El proyecto se paga en approx 3.02 años.</li>
+<li><em>Veredicto Payback:</em> Rechazado. <em>(Nota: Si el VAN fuera positivo y se recuperara en el año 2.5, el proyecto se aceptaría si la política de la empresa acepta proyectos de hasta 3 años de recuperación).</em></li>
+</ol>
+<hr />
+<h2>Segundo ejercicio: cuando la TIR y el VAN se contradicen</h2>
+<p>Los dos criterios coinciden en proyectos convencionales. Cuando hay que <strong>elegir entre
+proyectos mutuamente excluyentes</strong>, pueden dar respuestas opuestas — y solo uno de los dos tiene
+razón.</p>
+<p>AgriCorp debe elegir <strong>uno</strong> de estos dos proyectos (WACC = 10 %):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Proyecto A</strong> (cosechadora pequeña)</th>
+<th><strong>Proyecto B</strong> (planta completa)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inversión (Año 0)</td>
+<td>−10,000</td>
+<td>−50,000</td>
+</tr>
+<tr>
+<td>Flujo Año 1</td>
+<td>6,000</td>
+<td>25,000</td>
+</tr>
+<tr>
+<td>Flujo Año 2</td>
+<td>6,000</td>
+<td>25,000</td>
+</tr>
+<tr>
+<td>Flujo Año 3</td>
+<td>6,000</td>
+<td>25,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cálculos:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Proyecto A</th>
+<th>Proyecto B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VP de flujos</td>
+<td>14,921</td>
+<td>62,171</td>
+</tr>
+<tr>
+<td><strong>VAN</strong></td>
+<td><strong>+4,921</strong></td>
+<td><strong>+12,171</strong></td>
+</tr>
+<tr>
+<td><strong>TIR</strong></td>
+<td><strong>36,3 %</strong></td>
+<td><strong>23,4 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Contradicción:</strong> la TIR prefiere A (36,3 % frente a 23,4 %), el VAN prefiere B (+12,171 frente
+a +4,921).</p>
+<p><strong>¿Cuál manda? El VAN, siempre.</strong></p>
+<p>La razón es de fondo: <strong>la TIR es una tasa; el VAN es dinero.</strong> Un 36 % sobre <span class="arithmatex">\(\$10,000\)</span> genera
+menos riqueza que un 23 % sobre <span class="arithmatex">\(\$50,000\)</span>. El objetivo de una empresa no es maximizar
+porcentajes, sino <strong>maximizar valor absoluto para el accionista</strong>.</p>
+<p><strong>Comprobación por el proyecto incremental.</strong> Analiza la diferencia B − A:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>B − A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inversión adicional</td>
+<td>−40,000</td>
+</tr>
+<tr>
+<td>Flujo adicional (×3 años)</td>
+<td>+19,000</td>
+</tr>
+<tr>
+<td><strong>VAN incremental</strong></td>
+<td><strong>+7,250</strong></td>
+</tr>
+<tr>
+<td><strong>TIR incremental</strong></td>
+<td><strong>20,1 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Los <span class="arithmatex">\(\$40,000\)</span> adicionales que exige B rinden un <strong>20,1 %</strong>, muy por encima del WACC del 10 %.
+<strong>Merece la pena invertirlos.</strong> El análisis incremental y el VAN coinciden, como debe ser.</p>
+<hr />
+<h2>Los cuatro fallos de la TIR</h2>
+<ol>
+<li><strong>Escala.</strong> El caso anterior: ignora el tamaño del proyecto.</li>
+<li><strong>TIR múltiples.</strong> Con flujos no convencionales (más de un cambio de signo), hay tantas TIR
+   como cambios de signo. Un proyecto minero <span class="arithmatex">\((-100, +300, -250)\)</span> tiene <strong>dos</strong> TIR; ninguna
+   significa nada. Usa <code>TIRM</code> o quédate con el VAN.</li>
+<li><strong>Supuesto de reinversión.</strong> La TIR asume implícitamente que los flujos intermedios se
+   reinvierten <strong>a la propia TIR</strong>. Si un proyecto tiene una TIR del 40 %, eso supone que
+   podrás reinvertir cada flujo al 40 % — casi nunca cierto. El VAN asume reinversión al WACC,
+   mucho más realista.</li>
+<li><strong>Perfiles temporales distintos.</strong> Dos proyectos con flujos concentrados al principio o al
+   final pueden intercambiar su orden de preferencia según la tasa de descuento. El punto donde
+   se cruzan sus perfiles de VAN se llama <strong>tasa de Fisher</strong>.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">Cuándo cada criterio es el adecuado</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Úsalo para</th>
+<th>No lo uses para</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VAN</strong></td>
+<td><strong>Decidir</strong>. Siempre.</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>TIR</strong></td>
+<td>Comunicar rentabilidad; comparar con el WACC</td>
+<td>Elegir entre excluyentes; flujos no convencionales</td>
+</tr>
+<tr>
+<td><strong>Payback descontado</strong></td>
+<td>Medir exposición temporal y riesgo de liquidez</td>
+<td>Decidir</td>
+</tr>
+<tr>
+<td><strong>Índice de rentabilidad</strong> (<span class="arithmatex">\(VP/I_0\)</span>)</td>
+<td>Priorizar con <strong>presupuesto limitado</strong></td>
+<td>Proyectos independientes con capital disponible</td>
+</tr>
+</tbody>
+</table></div>
+<p>El <strong>índice de rentabilidad</strong> merece atención: cuando el capital está racionado y no puedes
+hacer todos los proyectos con VAN positivo, ordénalos por <span class="arithmatex">\(VP/I_0\)</span> (A: 1,49; B: 1,24) y ve
+tomando hasta agotar el presupuesto. Es el criterio que maximiza el VAN total por peso
+disponible.</p>
+</div>
+<hr />
+<h2>Tercer ejercicio: los flujos que sí cuentan</h2>
+<p>La mitad de los errores de presupuesto de capital no están en la matemática, sino en <strong>qué
+flujos se meten en la tabla</strong>. AgriCorp evalúa una nueva línea de producto. ¿Cuáles de estos
+conceptos entran en el análisis?</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>¿Entra?</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Costo de la maquinaria</td>
+<td>✅ Sí</td>
+<td>Desembolso incremental</td>
+</tr>
+<tr>
+<td>Estudio de mercado ya pagado ($15,000)</td>
+<td>❌ <strong>No</strong></td>
+<td><strong>Costo hundido</strong>: se pagó pase lo que pase</td>
+</tr>
+<tr>
+<td>Aumento del capital de trabajo</td>
+<td>✅ Sí</td>
+<td>Inmoviliza caja real</td>
+</tr>
+<tr>
+<td>Recuperación del capital de trabajo al final</td>
+<td>✅ Sí</td>
+<td>Se libera al cerrar el proyecto</td>
+</tr>
+<tr>
+<td>Depreciación</td>
+<td>⚠️ <strong>Indirectamente</strong></td>
+<td>No es flujo, pero <strong>genera escudo fiscal</strong></td>
+</tr>
+<tr>
+<td>Escudo fiscal de la depreciación</td>
+<td>✅ Sí</td>
+<td><span class="arithmatex">\(\text{Dep} \times t\)</span> es caja real ahorrada</td>
+</tr>
+<tr>
+<td>Gastos generales ya existentes</td>
+<td>❌ No</td>
+<td>No cambian con el proyecto</td>
+</tr>
+<tr>
+<td>Caída de ventas de otro producto propio</td>
+<td>✅ <strong>Sí, restando</strong></td>
+<td><strong>Canibalización</strong>: es un costo de oportunidad</td>
+</tr>
+<tr>
+<td>Alquiler de una nave que ya posees</td>
+<td>✅ Sí, como costo</td>
+<td>Podrías alquilarla a un tercero: costo de oportunidad</td>
+</tr>
+<tr>
+<td>Intereses del préstamo que lo financia</td>
+<td>❌ <strong>No</strong></td>
+<td>Ya están en el WACC. Incluirlos es contarlos dos veces</td>
+</tr>
+<tr>
+<td>Valor de rescate del equipo al final</td>
+<td>✅ Sí, neto de impuestos</td>
+<td>Entrada de caja</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition danger">
+<p class="admonition-title">Los tres errores que más destruyen valor</p>
+<ol>
+<li><strong>Incluir los intereses en el flujo Y descontar al WACC.</strong> Doble contabilidad del costo
+   financiero. El flujo del proyecto se calcula <strong>como si no hubiera deuda</strong>; el
+   financiamiento vive en la tasa.</li>
+<li><strong>Olvidar la canibalización.</strong> Un producto nuevo que roba ventas al existente no aporta
+   lo que factura, sino la <strong>diferencia</strong>. Es el sesgo favorito de los equipos de producto.</li>
+<li><strong>Arrastrar costos hundidos.</strong> <em>&ldquo;Ya gastamos $15,000 en el estudio&rdquo;</em> no es un argumento
+   para nada. Ese dinero no vuelve ni continuando ni abandonando.</li>
+</ol>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

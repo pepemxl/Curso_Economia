@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 33 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>5. Análisis de Caso: El &ldquo;Credit Crunch&rdquo; de 2008 y el colapso del Multiplicador</h2>
+<p><em>Eres un economista jefe en el año 2009. El Banco Central de EE. UU. (la FED) inyecta billones de dólares en el sistema bancario (Quantitative Easing) para evitar una recesión, pero la economía no reacciona. ¿Por qué?</em></p>
+<p><strong>El Multiplicador en Teoría vs. Realidad:</strong>
+La fórmula <span class="arithmatex">\(m = \frac{1}{r}\)</span> asume que los bancos siempre están dispuestos a prestar y los clientes siempre quieren pedir préstamos. 
+En 2008, tras la caída de Lehman Brothers y la crisis de las hipotecas subprime, el pánico se apoderó de Wall Street. Los bancos comerciales dejaron de confiar en que otros bancos pudieran devolverles el dinero, por lo que dejaron de prestar en el mercado interbancario.</p>
+<p>Las entidades bancarias se guardaron los billones inyectados por la FED como <strong>&ldquo;Reservas Excedentes&rdquo;</strong> (dinero congelado en sus bóvedas por encima del mínimo legal). </p>
+<p><strong>La Consecuencia:</strong>
+Matemáticamente, el multiplicador bancario real colapsó de 10x a casi 2x. La FED imprimió masa monetaria base masiva, pero el multiplicador se contrajo igual de masivo. El resultado neto fue que la oferta monetaria total de la economía no creció, provocando una deflación temporal y un <em>Credit Crunch</em> (estrangulamiento de crédito). Las empresas de Main Street no podían conseguir préstamos comerciales para pagar planillas, profundizando la recesión.</p>
+<p><strong>Lección de Macro-Finanzas:</strong> La política monetaria del Banco Central es el &ldquo;acelerador&rdquo;, pero el sistema bancario comercial es el &ldquo;motor&rdquo;. Si el motor está dañado (pánico bancario), no importa cuánto pises el acelerador, el coche no avanzará.</p>
+<hr />
+<h2>6. Tareas y Evaluación de la Semana 33</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li>Mishkin, Frederic. <em>The Economics of Money, Banking, and Financial Markets</em>. Capítulos sobre la industria bancaria y el proceso de creación de dinero.</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Describe el concepto de &ldquo;Transformación de Madurez&rdquo; en la banca comercial. ¿Por qué esta función, que es vital para el crecimiento económico, es a su vez la causa principal de las corridas bancarias (Bank Runs)?</li>
+<li>Si el Banco Central de un país elimina el coeficiente de reserva obligatorio (lleva <span class="arithmatex">\(r\)</span> a 0%), ¿qué le ocurriría matemáticamente al multiplicador bancario teórico? ¿Qué riesgo extremo estaría asumiendo el sistema financiero?</li>
+</ol>
+<p><strong>C. Ejercicio Matemático a entregar:</strong>
+La economía de &ldquo;Atlantic Republic&rdquo; tiene un coeficiente de reserva bancaria del <strong>20%</strong>. El Banco Central decide inyectar liquidez comprando bonos al mercado por un valor de <strong>$500 Millones</strong>.</p>
+<p>Contesta y demuestra tus cálculos:</p>
+<ol>
+<li>¿Cuál es el multiplicador bancario (<span class="arithmatex">\(m\)</span>) en esta economía?</li>
+<li>Calcula la cantidad total máxima de dinero (Masa Monetaria / M) que puede crear el sistema bancario Atlantic a partir de esta inyección inicial de $500 Millones.</li>
+<li>Si debido a una crisis de confianza, los bancos deciden guardar un 5% adicional como &ldquo;Reservas Excedentes&rdquo; por miedo a que no les pagen (el verdadero <span class="arithmatex">\(r\)</span> sube al 25%), ¿cuál es el nuevo multiplicador y cuánto dinero total se crea ahora? Explica cómo este simple cambio psicológico destruye liquidez en la economía.</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Multiplicador bancario</strong></p>
+<div class="arithmatex">\[m = \frac{1}{r} = \frac{1}{0.20} = \mathbf{5}\]</div>
+<p>Cada peso de base monetaria puede sostener hasta 5 pesos de masa monetaria.</p>
+<p><strong>2. Creación total de dinero</strong></p>
+<div class="arithmatex">\[M = \text{Inyección} \times m = \$500 \text{ M} \times 5 = \mathbf{\$2{,}500 \text{ millones}}\]</div>
+<p>De ese total, <span class="arithmatex">\(\$500\)</span> millones son el dinero original del Banco Central y
+<strong><span class="arithmatex">\(\$2{,}000\)</span> millones son dinero creado por el sistema bancario</strong> al prestar
+repetidamente los depósitos.</p>
+<p>El mecanismo, ronda por ronda:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Ronda</th>
+<th>Depósito</th>
+<th>Reserva (20 %)</th>
+<th>Préstamo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>500.00</td>
+<td>100.00</td>
+<td>400.00</td>
+</tr>
+<tr>
+<td>2</td>
+<td>400.00</td>
+<td>80.00</td>
+<td>320.00</td>
+</tr>
+<tr>
+<td>3</td>
+<td>320.00</td>
+<td>64.00</td>
+<td>256.00</td>
+</tr>
+<tr>
+<td>4</td>
+<td>256.00</td>
+<td>51.20</td>
+<td>204.80</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>2,500.00</strong></td>
+<td><strong>500.00</strong></td>
+<td><strong>2,000.00</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Es una serie geométrica de razón <span class="arithmatex">\(0.8\)</span>:
+<span class="arithmatex">\(500 \times (1 + 0.8 + 0.8^2 + \dots) = 500 \times \frac{1}{1-0.8} = 2{,}500\)</span> ✓</p>
+<p>Nótese que el total de reservas retenidas (<span class="arithmatex">\(\$500\)</span> M) equivale exactamente a la
+inyección inicial. <strong>El sistema no crea reservas: crea depósitos.</strong></p>
+<p><strong>3. El pánico eleva el coeficiente efectivo al 25 %</strong></p>
+<div class="arithmatex">\[m_{nuevo} = \frac{1}{0.25} = \mathbf{4}\]</div>
+<div class="arithmatex">\[M_{nuevo} = \$500 \text{ M} \times 4 = \mathbf{\$2{,}000 \text{ millones}}\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Normal</th>
+<th>Con pánico</th>
+<th>Diferencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coeficiente efectivo</td>
+<td>20 %</td>
+<td>25 %</td>
+<td>+5 pp</td>
+</tr>
+<tr>
+<td>Multiplicador</td>
+<td>5.0</td>
+<td>4.0</td>
+<td><strong>−20 %</strong></td>
+</tr>
+<tr>
+<td>Dinero creado</td>
+<td>$2,500 M</td>
+<td>$2,000 M</td>
+<td><strong>−$500 M</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cómo un cambio psicológico destruye liquidez</strong></p>
+<p>Los bancos no hicieron nada ilegal ni imprudente. Simplemente <strong>decidieron
+prestar menos y guardar más</strong>, cada uno protegiéndose individualmente. Nadie
+ordenó nada; el Banco Central no retiró un solo peso.</p>
+<p>Y sin embargo <strong>desaparecieron <span class="arithmatex">\(\$500\)</span> millones de la economía</strong> — exactamente
+el monto que el Banco Central acababa de inyectar. <strong>El estímulo se anuló por
+completo.</strong></p>
+<p>La mecánica es no lineal y por eso resulta traicionera. Como
+<span class="arithmatex">\(m = 1/r\)</span>, cuanto más sube <span class="arithmatex">\(r\)</span>, más se aplana la curva:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(r\)</span> efectivo</th>
+<th>Multiplicador</th>
+<th>Dinero creado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 %</td>
+<td>5.00</td>
+<td>$2,500 M</td>
+</tr>
+<tr>
+<td>25 %</td>
+<td>4.00</td>
+<td>$2,000 M</td>
+</tr>
+<tr>
+<td>33 %</td>
+<td>3.03</td>
+<td>$1,515 M</td>
+</tr>
+<tr>
+<td>50 %</td>
+<td>2.00</td>
+<td>$1,000 M</td>
+</tr>
+<tr>
+<td>100 %</td>
+<td>1.00</td>
+<td>$500 M (ninguna creación)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition danger">
+<p class="admonition-title">La trampa de liquidez y el círculo vicioso</p>
+<p>Aquí está el drama de la política monetaria en una crisis: <strong>el Banco Central
+controla la base monetaria, pero no el multiplicador.</strong> Puede inyectar toda la
+liquidez que quiera; si los bancos no prestan, el dinero se queda estacionado
+en reservas excedentes y nunca llega a la economía real.</p>
+<p>El círculo se retroalimenta: los bancos prestan menos → las empresas no se
+financian → quiebran → los bancos temen más impagos → prestan aún menos.</p>
+<p>Es exactamente lo que ocurrió tras 2008 y tras la crisis japonesa de los 90:
+expansiones monetarias enormes con inflación e inversión que no reaccionaban.
+Cuando el canal del crédito se atasca así, la respuesta convencional pierde
+potencia y los bancos centrales recurren a instrumentos no convencionales
+—QE, tasas negativas, préstamos condicionados a que el banco efectivamente
+preste— o el peso recae en la <strong>política fiscal</strong> (Semanas 5 y 6), que inyecta
+demanda sin depender del sistema bancario.</p>
+</div>
+</details>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

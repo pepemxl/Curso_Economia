@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 7 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Entender y manejar la <strong>Ecuación Contable Básica</strong> (El Activo, Pasivo y Patrimonio).</li>
+<li>Comprender el sistema de <strong>Partida Doble</strong> (Débitos y Créditos) para registrar transacciones.</li>
+<li>Conocer las 5 cuentas contables principales (Activo, Pasivo, Patrimonio, Ingresos, Gastos).</li>
+<li>Entender los pasos del Ciclo Contable, desde que ocurre una transacción hasta el Balance General.</li>
+</ul>
+<div class="mermaid">flowchart LR
+    A["1 · Transacción&lt;br/&gt;económica"] --&gt; B["2 · Libro Diario&lt;br/&gt;(asiento por partida doble)"]
+    B --&gt; C["3 · Libro Mayor&lt;br/&gt;(saldo por cuenta)"]
+    C --&gt; D["4 · Balance de&lt;br/&gt;Comprobación"]
+    D --&gt; E["5 · Asientos de ajuste&lt;br/&gt;(devengo, depreciación)"]
+    E --&gt; F["6 · Balance ajustado"]
+    F --&gt; G["7 · Estados Financieros"]
+    G --&gt; H["8 · Asientos de cierre"]
+    H --&gt; A
+
+    G --&gt; G1["Estado de Resultados"]
+    G --&gt; G2["Balance General"]
+    G --&gt; G3["Flujo de Efectivo"]
+
+    style A fill:#1f77b4,color:#fff
+    style G fill:#2ca02c,color:#fff
+    style H fill:#ff7f0e,color:#fff</div>
+<hr />
+<h2>2. La Ecuación Contable Básica</h2>
+<p>Toda empresa, sin importar su tamaño, se rige por una fórmula matemática inviolable:</p>
+<div class="arithmatex">\[ \text{ACTIVO} = \text{PASIVO} + \text{PATRIMONIO} \]</div>
+<p>o en su forma en inglés: <span class="arithmatex">\(A = L + E\)</span> (Assets = Liabilities + Equity).</p>
+<ul>
+<li><strong>Activo (A):</strong> Es todo lo que la empresa <strong>posee</strong> y que tiene valor económico presente o futuro.</li>
+<li><em>Ejemplos:</em> Efectivo, dinero en bancos, inventario en la bodega, maquinaria, vehículos, edificios, y cuentas por cobrar (dinero que clientes le deben a la empresa).</li>
+<li><strong>Pasivo (L):</strong> Es todo lo que la empresa <strong>debe</strong> a terceros.</li>
+<li><em>Ejemplos:</em> Préstamos bancarios, cuentas por pagar (dinero que la empresa le debe a sus proveedores), impuestos por pagar, salarios pendientes de pago.</li>
+<li><strong>Patrimonio (E):</strong> Es lo que pertenece a los dueños (accionistas). Es el valor &ldquo;neto&rdquo; real del negocio. </li>
+<li><em>Ejemplo:</em> Si vendieras todos los activos hoy y pagaras todas las deudas, el sobrante es el patrimonio. Incluye el Capital aportado por los socios y las Ganancias Retenidas (utilidades de años anteriores no repartidas como dividendos).</li>
+</ul>
+<blockquote>
+<p><strong>💥 Conexión Financiera:</strong> Si un analista financiero ve que el Activo crece financiándose únicamente con Pasivo (deuda), detecta una empresa muy apalancada y riesgosa. Si crece financiándose con Patrimonio, ve una empresa que se autofinancia o atrae inversores.</p>
+</blockquote>
+<hr />
+<h2>3. La Partida Doble: Débitos y Créditos</h2>
+<p>Para que la ecuación contable siempre se mantenga en equilibrio, cada vez que ocurre una transacción se deben registrar <strong>al menos dos movimientos</strong> (uno que suma y otro que resta, o dos que suman, etc.). </p>
+<blockquote>
+<p><strong>Regla de Oro Absoluta:</strong> En contabilidad, los términos <strong>Débito (Debe)</strong> y <strong>Crédito (Haber)</strong> NO significan &ldquo;restar&rdquo; ni &ldquo;sumar&rdquo; de forma universal. Su efecto depende del tipo de cuenta.</p>
+</blockquote>
+<p><strong>Comportamiento de las cuentas (Memoriza esto):</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Tipo de Cuenta</th>
+<th style="text-align: center;">Aumenta con un&hellip;</th>
+<th style="text-align: center;">Disminuye con un&hellip;</th>
+<th style="text-align: center;">Saldo Normal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Activo</strong> (Lo que tienes)</td>
+<td style="text-align: center;"><strong>Débito</strong> (Debitas)</td>
+<td style="text-align: center;"><strong>Crédito</strong> (Acreditas)</td>
+<td style="text-align: center;"><strong>Deudor</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Gasto</strong> (Lo que consumes)</td>
+<td style="text-align: center;"><strong>Débito</strong> (Debitas)</td>
+<td style="text-align: center;"><strong>Crédito</strong> (Acreditas)</td>
+<td style="text-align: center;"><strong>Deudor</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pasivo</strong> (Lo que debes)</td>
+<td style="text-align: center;"><strong>Crédito</strong> (Acreditas)</td>
+<td style="text-align: center;"><strong>Débito</strong> (Debitas)</td>
+<td style="text-align: center;"><strong>Acreedor</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Patrimonio</strong> (De los dueños)</td>
+<td style="text-align: center;"><strong>Crédito</strong> (Acreditas)</td>
+<td style="text-align: center;"><strong>Débito</strong> (Debitas)</td>
+<td style="text-align: center;"><strong>Acreedor</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Ingreso</strong> (Lo que ganas)</td>
+<td style="text-align: center;"><strong>Crédito</strong> (Acreditas)</td>
+<td style="text-align: center;"><strong>Débito</strong> (Debitas)</td>
+<td style="text-align: center;"><strong>Acreedor</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Truco mental:</em> Los Activos y los Gastos son &ldquo;amigos&rdquo;; viven del mismo lado (aumentan con Débitos). Los Pasivos, Patrimonio e Ingresos son &ldquo;amigos&rdquo; del otro lado (aumentan con Créditos).</p>
+<ul>
+<li><strong>En todo asiento contable:</strong> <span class="arithmatex">\(\text{Suma de Débitos} = \text{Suma de Créditos}\)</span>.</li>
+</ul>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/mermaid/mermaid.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

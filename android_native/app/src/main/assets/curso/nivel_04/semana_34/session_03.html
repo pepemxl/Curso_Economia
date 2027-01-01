@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 34 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: ¿Pasa el banco &ldquo;TrustBank&rdquo; la prueba de Basilea III?</h2>
+<p>El regulador revisa la bóveda de TrustBank y encuentra lo siguiente:</p>
+<ul>
+<li><strong>Activos Líquidos de Alta Calidad (HQLA):</strong> </li>
+<li>Efectivo en bóveda: $500 Millones</li>
+<li>Bonos del Tesoro a 1 año: $300 Millones</li>
+<li><em>Total HQLA = $800 Millones</em></li>
+<li><strong>Salidas Netas estimadas de Efectivo en 30 días (si hay pánico):</strong> $700 Millones.</li>
+</ul>
+<p><strong>Cálculo del LCR:</strong>
+$$ LCR = \frac{800 \text{ Millones}}{700 \text{ Millones}} = 1.1428 \text{ (114.28\%)} $$</p>
+<p><strong>Veredicto del Regulador:</strong> ¡Aprobado! El LCR es superior al 100%. TrustBank tiene $800M en efectivo listo para soportar una corrida bancaria de $700M en el próximo mes. No necesitará rescates del Banco Central.</p>
+<p><strong>El giro del Stress Testing:</strong>
+El regulador aplica un shock: <em>&ldquo;Imaginemos que hay una crisis y el rating del país cae, los Bonos del Tesoro que tienes pierden el 20% de su valor y se evaporan de la categoría HQLA&rdquo;</em>.</p>
+<ul>
+<li>Nuevo HQLA = Efectivo ($500M) + Bonos desvalorizados al 80% ($240M) = $740M.</li>
+<li>Nuevo LCR = $740M / $700M = 105.7%. 
+<em>Aprobado, pero apenas. El banco recibe una advertencia de liquidez.</em></li>
+</ul>
+<hr />
+<h2>Segundo ejercicio: los ratios de capital, que son otra cosa</h2>
+<p>El LCR mide <strong>liquidez</strong>. Los ratios de capital miden <strong>solvencia</strong>. Un banco puede aprobar uno
+y suspender el otro, y confundirlos es un error de principiante.</p>
+<p>TrustBank presenta este balance:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Activo</th>
+<th>Monto</th>
+<th>Ponderación por riesgo</th>
+<th><strong>APR</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Efectivo y reservas en banco central</td>
+<td>500</td>
+<td>0 %</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Bonos soberanos AAA</td>
+<td>300</td>
+<td>0 %</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Hipotecas residenciales</td>
+<td>2,000</td>
+<td>35 %</td>
+<td>700</td>
+</tr>
+<tr>
+<td>Préstamos a empresas (rating BBB)</td>
+<td>1,500</td>
+<td>100 %</td>
+<td>1,500</td>
+</tr>
+<tr>
+<td>Préstamos al consumo sin garantía</td>
+<td>700</td>
+<td>75 %</td>
+<td>525</td>
+</tr>
+<tr>
+<td><strong>Total activos</strong></td>
+<td><strong>5,000</strong></td>
+<td></td>
+<td><strong>APR = 2,725</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Su capital: <strong>CET1 (capital ordinario) = <span class="arithmatex">\(\$300\)</span> M</strong> y <strong>AT1 = <span class="arithmatex">\(\$50\)</span> M</strong>.</p>
+<p><strong>Paso 1 — Ratio CET1</strong></p>
+<div class="arithmatex">\[CET1 = \frac{300}{2{,}725} = \mathbf{11.0\%}\]</div>
+<p><strong>Paso 2 — Comparación con los mínimos de Basilea III</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Requisito</th>
+<th>Mínimo</th>
+<th>TrustBank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CET1 mínimo</td>
+<td>4,5 %</td>
+<td>✅ 11,0 %</td>
+</tr>
+<tr>
+<td>+ Colchón de conservación</td>
+<td>2,5 %</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>CET1 con colchón</strong></td>
+<td><strong>7,0 %</strong></td>
+<td>✅</td>
+</tr>
+<tr>
+<td>+ Colchón anticíclico (0-2,5 %)</td>
+<td>variable</td>
+<td></td>
+</tr>
+<tr>
+<td>Capital total (CET1+AT1+T2)</td>
+<td>8,0 %</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Aprobado con holgura.</strong></p>
+<p><strong>Paso 3 — El ratio de apalancamiento, la red de seguridad</strong></p>
+<p>Aquí está el detalle importante. El ratio de capital <strong>depende de las ponderaciones de riesgo</strong>,
+y esas ponderaciones las calculan en buena medida los propios bancos con sus modelos internos.
+Un banco puede parecer muy capitalizado simplemente concentrándose en activos de baja
+ponderación.</p>
+<p>Por eso Basilea III añadió un ratio <strong>no ponderado</strong>:</p>
+<div class="arithmatex">\[\text{Ratio de apalancamiento} = \frac{\text{Capital Tier 1}}{\text{Exposición total}} = \frac{350}{5{,}000} = \mathbf{7.0\%}\]</div>
+<p>El mínimo es del <strong>3 %</strong>. TrustBank también lo cumple.</p>
+<div class="admonition danger">
+<p class="admonition-title">Por qué hizo falta un ratio no ponderado</p>
+<p>Antes de 2008, con Basilea II, los grandes bancos europeos exhibían ratios de capital
+ponderado del 10-12 % <strong>con apalancamientos reales de 30 a 50 veces</strong>. ¿Cómo?</p>
+<p>Concentrándose en activos con ponderación cero o baja: deuda soberana (0 %) y tramos
+&ldquo;AAA&rdquo; de titulizaciones hipotecarias. En el papel, esos activos no consumían capital. En la
+realidad, fueron exactamente los que explotaron.</p>
+<p><strong>Deutsche Bank en 2008</strong> tenía un ratio de capital regulatorio aparentemente sólido y un
+apalancamiento efectivo superior a 50×: bastaba una caída del 2 % en el valor de sus activos
+para borrar todo su patrimonio.</p>
+<p>El ratio de apalancamiento no ponderado es deliberadamente tosco —trata igual a un bono del
+Tesoro que a un préstamo basura— y esa es precisamente su virtud: <strong>no se puede optimizar
+con modelos internos.</strong></p>
+</div>
+<hr />
+<h2>Las tres capas de defensa de un banco</h2>
+<p>Es útil verlas ordenadas, porque cada una absorbe un tipo distinto de pérdida:</p>
+<div class="mermaid">flowchart TD
+    P["Pérdidas del banco"] --&gt; A["1 · PROVISIONES&lt;br/&gt;cubren la pérdida ESPERADA&lt;br/&gt;(se financian con el spread)"]
+    A --&gt;|"si se agotan"| B["2 · CAPITAL&lt;br/&gt;absorbe la pérdida INESPERADA&lt;br/&gt;(CET1, AT1, Tier 2)"]
+    B --&gt;|"si se agota"| C["3 · RESOLUCIÓN&lt;br/&gt;bail-in: acreedores y depositantes&lt;br/&gt;no garantizados asumen pérdidas"]
+    C --&gt; D["Fondo de garantía de depósitos&lt;br/&gt;protege al pequeño ahorrador"]
+
+    style A fill:#2ca02c,color:#fff
+    style B fill:#ff7f0e,color:#fff
+    style C fill:#d62728,color:#fff</div>
+<p><strong>El cambio de doctrina tras 2008</strong> está en la tercera capa. Antes, cuando el capital se
+agotaba, el Estado rescataba con dinero público (<em>bail-out</em>). Ahora el mecanismo por defecto es
+el <strong><em>bail-in</em></strong>: los tenedores de bonos y los depositantes no garantizados asumen pérdidas
+<strong>antes</strong> de que intervenga ningún contribuyente.</p>
+<p>Esto tiene una consecuencia directa para un analista de renta fija: <strong>la deuda subordinada
+bancaria y los bonos AT1 (CoCos) pueden convertirse en acciones o amortizarse a cero</strong> si el
+CET1 cae por debajo de un umbral. Ocurrió con Credit Suisse en 2023, donde <span class="arithmatex">\(\$17\)</span> mil millones
+de AT1 se anularon por completo mientras los accionistas todavía recibían algo — invirtiendo el
+orden de prelación tradicional y provocando litigios que siguen abiertos.</p>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/mermaid/mermaid.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

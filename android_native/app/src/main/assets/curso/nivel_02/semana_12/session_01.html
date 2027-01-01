@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 12 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Dominar el concepto de capitalización (<span class="arithmatex">\(m\)</span>) y su impacto en el rendimiento real.</li>
+<li>Calcular tasas equivalentes para comparar correctamente instrumentos financieros con diferentes frecuencias de pago.</li>
+<li>Comprender y aplicar la Ecuación de Fisher (Tasa Real vs. Tasa Nominal).</li>
+<li>Aprender a &ldquo;deflactar&rdquo; flujos de efectivo para analizar el crecimiento real de una empresa o inversión.</li>
+</ul>
+<hr />
+<h2>2. Tasa Nominal vs. Tasa Efectiva (Profundización)</h2>
+<p>En la Semana 11 tocamos este tema brevemente; ahora lo dominaremos.</p>
+<ul>
+<li><strong>Tasa Nominal (<span class="arithmatex">\(r_n\)</span> o APR):</strong> Es la tasa &ldquo;de fachada&rdquo;. No incluye el efecto del interés compuesto dentro del año. Si un banco te dice &ldquo;12% anual capitalizable mensualmente&rdquo;, la tasa nominal es 12%. </li>
+<li><strong>Tasa Efectiva (<span class="arithmatex">\(r_e\)</span> o EAR):</strong> Es la tasa que <em>realmente</em> ganas o pagas al final del año porque considera que los intereses de cada mes generan nuevos intereses en los meses siguientes.</li>
+<li><strong>Fórmula de la Tasa Efectiva (EAR):</strong>
+  $$ r_e = \left( 1 + \frac{r_n}{m} \right)^m - 1 $$
+  Donde <span class="arithmatex">\(m\)</span> es el número de periodos de capitalización en el año (Anual=1, Semestral=2, Trimestral=4, Mensual=12, Diario=360 o 365).</li>
+</ul>
+<blockquote>
+<p><strong>💥 Regla Práctica del Analista:</strong> <em>Nunca</em> compares dos instrumentos financieros usando la Tasa Nominal. Un préstamo al 12% nominal mensual es más caro que un préstamo al 12.5% nominal anual. ¿Por qué? El primero tiene una Tasa Efectiva del 12.68%, mientras que el segundo tiene una Tasa Efectiva del 12.5%.</p>
+</blockquote>
+<hr />
+<h2>3. Equivalencia de Tasas</h2>
+<p>A veces no queremos calcular la tasa efectiva anual, sino comparar dos tasas nominales con diferentes periodos de capitalización. Para ello, usamos la <strong>Equivalencia de Tasas</strong>, que busca que el rendimiento de dos alternativas sea exactamente el mismo.</p>
+<ul>
+<li>
+<p><strong>Lógica matemática:</strong> Para que dos tasas sean equivalentes, el Factor de Capitalización (lo que está dentro del paréntesis elevado a la potencia) debe ser idéntico.
+  $$ \left( 1 + \frac{r_1}{m_1} \right)^{m_1 \times t} = \left( 1 + \frac{r_2}{m_2} \right)^{m_2 \times t} $$</p>
+</li>
+<li>
+<p><strong>Truco directo (Ecuación de Equivalencia):</strong>
+  $$ 1 + i_1 = (1 + i_2)^{\frac{m_1}{m_2}} $$
+  Donde <span class="arithmatex">\(i\)</span> es la tasa del periodo (Tasa Nominal / <span class="arithmatex">\(m\)</span>). <em>(Lo veremos en el ejercicio práctico para que quede súper claro).</em></p>
+</li>
+</ul>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

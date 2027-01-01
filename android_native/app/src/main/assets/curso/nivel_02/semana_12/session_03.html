@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 12 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: Equivalencia y Fisher</h2>
+<p><strong>Parte A: Equivalencia de Tasas</strong>
+Eres el CFO de una empresa y debes elegir entre dos préstamos:</p>
+<ul>
+<li><strong>Banco A:</strong> Ofrece una tasa nominal del <strong>12% capitalizable mensualmente</strong> (<span class="arithmatex">\(m=12\)</span>).</li>
+<li><strong>Banco B:</strong> Ofrece una tasa nominal del <strong>12.36% capitalizable trimestralmente</strong> (<span class="arithmatex">\(m=4\)</span>).</li>
+</ul>
+<p><em>¿Son equivalentes estos préstamos? Vamos a calcularlo.</em></p>
+<ol>
+<li>Paso 1: Encontrar la tasa efectiva del periodo para ambos.</li>
+<li>Banco A: <span class="arithmatex">\(i_A = 12\% / 12 = 1\%\)</span> mensual.</li>
+<li>Banco B: <span class="arithmatex">\(i_B = 12.36\% / 4 = 3.09\%\)</span> trimestral.</li>
+<li>Paso 2: Llevar ambos a una medida común (ej. Tasa Efectiva Anual o EAR).</li>
+<li><span class="arithmatex">\(EAR_A = (1 + 0.01)^{12} - 1 = 1.1268 - 1 = 12.68\%\)</span></li>
+<li><span class="arithmatex">\(EAR_B = (1 + 0.0309)^4 - 1 = 1.1268 - 1 = 12.68\%\)</span></li>
+<li><strong>Conclusión:</strong> ¡Son matemáticamente equivalentes! El Banco B pone un número nominal ligeramente más alto para que parezca peor, pero al capitalizar trimestralmente, la Tasa Efectiva es idéntica. Ambos préstamos costarán lo mismo.</li>
+</ol>
+<p><strong>Parte B: Ecuación Exacta de Fisher</strong>
+Un fondo de inversión rindió el año pasado una rentabilidad nominal del <strong>24%</strong>. La inflación reportada fue del <strong>12%</strong>.
+El gerente del fondo dice: &ldquo;¡Generamos un 12% de rentabilidad real para nuestros clientes!&rdquo;</p>
+<ul>
+<li><strong>Cálculo Exacto:</strong>
+  <span class="arithmatex">\(r = \frac{1 + 0.24}{1 + 0.12} - 1 = \frac{1.24}{1.12} - 1 = 1.1071 - 1 = 0.1071\)</span></li>
+<li><strong>Conclusión:</strong> El gerente está mintiendo o es un mal matemático. Con la fórmula aproximada da 12%, pero con la fórmula exacta de Fisher, el rendimiento real para el inversor fue del <strong>10.71%</strong>. El 1.29% restante se perdió por el efecto compuesto de la inflación.</li>
+</ul>
+<hr />
+<h2>Tercer ejercicio: la consistencia entre flujos y tasa</h2>
+<p>Este es el error más caro de la modelación financiera, y también el más silencioso: nadie te
+avisa, simplemente el VAN sale mal.</p>
+<p>Un proyecto genera, <strong>a precios de hoy</strong>, un flujo real constante de <span class="arithmatex">\(\$100\)</span> anuales durante
+3 años. La inflación esperada es del <strong>5 %</strong> y la tasa nominal exigida del <strong>12,05 %</strong>.</p>
+<p><strong>Método 1 — Todo en términos reales</strong></p>
+<p>Tasa real por Fisher exacta:</p>
+<div class="arithmatex">\[r = \frac{1.1205}{1.05} - 1 = 0.0671 = 6.71\%\]</div>
+<div class="arithmatex">\[VP = \frac{100}{1.0671} + \frac{100}{1.0671^2} + \frac{100}{1.0671^3}\]</div>
+<div class="arithmatex">\[VP = 93.71 + 87.81 + 82.29 = \mathbf{\$263.81}\]</div>
+<p><strong>Método 2 — Todo en términos nominales</strong></p>
+<p>Los flujos crecen con la inflación:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Año</th>
+<th>Flujo real</th>
+<th>Flujo nominal <span class="arithmatex">\(100(1.05)^t\)</span></th>
+<th>Descuento al 12,05 %</th>
+<th>VP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>100</td>
+<td>105.00</td>
+<td>0.8925</td>
+<td>93.71</td>
+</tr>
+<tr>
+<td>2</td>
+<td>100</td>
+<td>110.25</td>
+<td>0.7966</td>
+<td>87.81</td>
+</tr>
+<tr>
+<td>3</td>
+<td>100</td>
+<td>115.76</td>
+<td>0.7109</td>
+<td>82.29</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>263.81</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idéntico resultado.</strong> Ambos métodos son correctos siempre que sean <strong>internamente
+consistentes</strong>.</p>
+<p><strong>El error: mezclar.</strong> Si descontaras los flujos <strong>reales</strong> (<span class="arithmatex">\(100\)</span> cada año) a la tasa
+<strong>nominal</strong> (<span class="arithmatex">\(12{,}05\%\)</span>):</p>
+<div class="arithmatex">\[VP_{erróneo} = \frac{100}{1.1205} + \frac{100}{1.1205^2} + \frac{100}{1.1205^3} = \$239.98\]</div>
+<p><strong>Subestimas el valor en un 9,0 %.</strong> Y a 10 o 20 años el error se vuelve enorme: estarías
+rechazando proyectos rentables de forma sistemática.</p>
+<div class="admonition warning">
+<p class="admonition-title">Dónde se cuela este error en la práctica</p>
+<p>En un DCF real (Semana 37) el riesgo está en el <strong>valor terminal</strong>. La fórmula de Gordon
+usa un crecimiento perpetuo <span class="arithmatex">\(g\)</span>; si proyectas flujos nominales, <span class="arithmatex">\(g\)</span> debe incluir la
+inflación esperada (por ejemplo, 2 % real + 2 % inflación = 4 % nominal). Si usas un <span class="arithmatex">\(g\)</span>
+real con flujos nominales, subvaluas la empresa de forma dramática.</p>
+<p>La regla es de una sola línea: <strong>si el flujo lleva inflación, la tasa también; si no la
+lleva, la tasa tampoco.</strong></p>
+</div>
+<hr />
+<h2>Cuarto ejercicio: la inflación y los impuestos</h2>
+<p>Aquí está el golpe que casi nadie modela. Inviertes <span class="arithmatex">\(\$10,000\)</span> en un bono que paga <strong>10 %
+nominal</strong>. La inflación es del <strong>7 %</strong> y el impuesto sobre rendimientos financieros es del
+<strong>30 %</strong>.</p>
+<p><strong>Paso 1 — Rendimiento nominal antes de impuestos</strong></p>
+<div class="arithmatex">\[10{,}000 \times 10\% = \$1{,}000\]</div>
+<p><strong>Paso 2 — El fisco cobra sobre el rendimiento NOMINAL, no el real</strong></p>
+<div class="arithmatex">\[\text{Impuesto} = 1{,}000 \times 30\% = \$300\]</div>
+<div class="arithmatex">\[\text{Rendimiento neto} = \$700 \quad \Rightarrow \quad i_{neto} = 7.0\%\]</div>
+<p><strong>Paso 3 — Rendimiento real después de impuestos (Fisher exacta)</strong></p>
+<div class="arithmatex">\[r = \frac{1.07}{1.07} - 1 = \mathbf{0.00\%}\]</div>
+<p><strong>Tu poder adquisitivo no creció ni un centavo</strong>, pese a haber cobrado <span class="arithmatex">\(\$700\)</span> y a que la tasa
+del cartel decía 10 %.</p>
+<p><strong>Paso 4 — ¿Y si la inflación sube al 9 %?</strong></p>
+<div class="arithmatex">\[r = \frac{1.07}{1.09} - 1 = -1.83\%\]</div>
+<p><strong>Pierdes poder adquisitivo mientras pagas impuestos por una ganancia que no existe.</strong></p>
+<div class="admonition danger">
+<p class="admonition-title">El impuesto invisible sobre el capital</p>
+<p>La combinación de inflación e impuestos nominales genera lo que los economistas llaman
+<strong>arrastre fiscal por inflación</strong> (<em>inflation tax drag</em>): el Estado grava una ganancia
+puramente nominal como si fuera real.</p>
+<p>La tasa nominal que necesitas para conservar el poder adquisitivo es:</p>
+<div class="arithmatex">\[i_{requerida} = \frac{\pi}{1 - t}\]</div>
+<p>Con 7 % de inflación y 30 % de impuesto: <span class="arithmatex">\(0.07/0.70 = \mathbf{10\%}\)</span> — exactamente lo que
+pagaba el bono, de ahí el resultado de cero.</p>
+<p><strong>Implicaciones prácticas:</strong></p>
+<ul>
+<li>En entornos inflacionarios, los instrumentos <strong>indexados a la inflación</strong> (TIPS,
+  Udibonos, bonos UF) protegen mucho mejor, aunque su tratamiento fiscal también varía.</li>
+<li>Las <strong>cuentas con diferimiento fiscal</strong> (planes de pensiones) valen mucho más de lo que
+  parece, porque el impuesto diferido capitaliza a tu favor.</li>
+<li>Al comparar inversiones, la métrica correcta no es el rendimiento nominal ni el real:
+  es el <strong>rendimiento real después de impuestos</strong>. Es la única que dice qué puedes comprar.</li>
+</ul>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 22 · Sesión 3: Aplicación Práctica</h1>
+<h2>5. Ejercicio Práctico: El Desglose Dupont y el FCF</h2>
+<p><strong>Parte A: Análisis Dupont de &ldquo;AutoLux&rdquo; vs &ldquo;FastCar&rdquo;</strong>
+Ambas empresas tienen un ROE del 15%. Analicemos sus motores:</p>
+<ul>
+<li><strong>AutoLux (Venta de autos de lujo):</strong> 
+  Margen Neto = 10% × Rotación Activos = 0.75 × Multiplicador Capital = 2.0 <span class="arithmatex">\(\rightarrow\)</span> <span class="arithmatex">\(10\% \times 0.75 \times 2.0 = 15\%\)</span> ROE.</li>
+<li><strong>FastCar (Concesionario de autos usados):</strong>
+  Margen Neto = 2% × Rotación Activos = 5.0 × Multiplicador Capital = 1.5 <span class="arithmatex">\(\rightarrow\)</span> <span class="arithmatex">\(2\% \times 5.0 \times 1.5 = 15\%\)</span> ROE.</li>
+</ul>
+<p><em>Análisis:</em> AutoLux gana dinero por sus altos márgenes y apalancamiento moderado. FastCar sobrevive vendiendo rápido y con poca deuda. Si el mercado entra en recesión, FastCar puede bajar precios para rotar inventario; AutoLux tiene un margen más cómodo, pero su deuda (2x) la hace vulnerable a subidas de tasas de interés.</p>
+<p><strong>Parte B: Calcular FCFF desde el EBITDA</strong>
+Tienes los datos de la empresa &ldquo;TechBuild&rdquo;:</p>
+<ul>
+<li>EBITDA: $200</li>
+<li>Depreciación: $50 (Por lo tanto, EBIT = $150)</li>
+<li>Tasa de Impuestos: 20%</li>
+<li>CapEx (Inversión en nuevo equipo): $60</li>
+<li>
+<p>Aumento en Capital de Trabajo (Inventario y cobros): $20</p>
+</li>
+<li>
+<p><strong>NOPAT:</strong> <span class="arithmatex">\(EBIT \times (1 - 0.20) = 150 \times 0.8 = \mathbf{\$120}\)</span>. <em>(Esto es el EBIT después de impuestos).</em></p>
+</li>
+<li><strong>+ Depreciación:</strong> <span class="arithmatex">\(+ 50\)</span> <em>(Gasto contable que no salió del banco, se suma).</em></li>
+<li><strong>- CapEx:</strong> <span class="arithmatex">\(- 60\)</span> <em>(Dinero real que salió del banco para comprar maquinaria).</em></li>
+<li><strong>- <span class="arithmatex">\(\Delta\)</span> Capital de Trabajo:</strong> <span class="arithmatex">\(- 20\)</span> <em>(Dinero atrapado en inventario/cuentas por cobrar).</em></li>
+<li><strong>FCFF Total:</strong> <span class="arithmatex">\(120 + 50 - 60 - 20 = \mathbf{\$90}\)</span></li>
+</ul>
+<p><em>Conclusión:</em> Aunque el EBITDA era de $200 (impresionante), el Flujo de Caja Libre real que la empresa generó para repartir a bancos y accionistas es de $90. ¡El EBITDA engañaba al doble!</p>
+<hr />
+<h2>Tercer ejercicio: del FCFF al FCFE y por qué no se mezclan</h2>
+<p>Continuando con TechBuild (<span class="arithmatex">\(FCFF = \$90\)</span>), añadimos su estructura financiera:</p>
+<ul>
+<li>Gasto financiero: <strong><span class="arithmatex">\(\$25\)</span></strong></li>
+<li>Tasa de impuestos: <strong>20 %</strong></li>
+<li>Nueva deuda emitida en el año: <strong><span class="arithmatex">\(\$40\)</span></strong></li>
+<li>Amortización de deuda: <strong><span class="arithmatex">\(\$15\)</span></strong></li>
+</ul>
+<p><strong>Cálculo del FCFE:</strong></p>
+<div class="arithmatex">\[FCFE = FCFF - \text{Intereses}(1-t) + \text{Deuda nueva} - \text{Amortización}\]</div>
+<div class="arithmatex">\[FCFE = 90 - 25(0.80) + 40 - 15 = 90 - 20 + 40 - 15 = \mathbf{\$95}\]</div>
+<p><strong>El FCFE (<span class="arithmatex">\(\$95\)</span>) es mayor que el FCFF (<span class="arithmatex">\(\$90\)</span>).</strong> ¿Cómo puede ser, si el accionista cobra
+después que el acreedor?</p>
+<p>Porque TechBuild <strong>se endeudó neto en <span class="arithmatex">\(\$25\)</span></strong> (<span class="arithmatex">\(40 - 15\)</span>) durante el año. Ese dinero entró a
+la caja y está disponible para los accionistas. Es caja prestada, no generada — y ahí está la
+advertencia: <strong>un FCFE alto sostenido por deuda nueva no es señal de salud</strong>, sino de que el
+balance se está apalancando.</p>
+<p><strong>El detalle del <span class="arithmatex">\((1-t)\)</span>:</strong> se restan los intereses <strong>después de impuestos</strong> porque son
+deducibles. El costo real para la empresa de pagar <span class="arithmatex">\(\$25\)</span> de intereses es <span class="arithmatex">\(\$20\)</span>; los otros
+<span class="arithmatex">\(\$5\)</span> los absorbe el fisco vía menor impuesto. Es el escudo fiscal, otra vez.</p>
+<div class="admonition danger">
+<p class="admonition-title">La regla que nunca se puede romper</p>
+<p>Cada flujo tiene <strong>su</strong> tasa de descuento y <strong>su</strong> resultado:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Flujo</th>
+<th>Se descuenta al…</th>
+<th>Da como resultado…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FCFF</strong></td>
+<td><strong>WACC</strong></td>
+<td>Enterprise Value → restar deuda neta para llegar al equity</td>
+</tr>
+<tr>
+<td><strong>FCFE</strong></td>
+<td><strong><span class="arithmatex">\(r_e\)</span></strong> (costo del patrimonio)</td>
+<td>Equity Value <strong>directamente</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mezclarlos produce errores de valuación de dos dígitos.</strong> Descontar FCFE al WACC infla el
+valor (el WACC es menor que <span class="arithmatex">\(r_e\)</span> porque incluye deuda barata); descontar FCFF a <span class="arithmatex">\(r_e\)</span> lo
+hunde.</p>
+<p>En la práctica el FCFF es el estándar, por dos razones: es <strong>independiente de la estructura
+de capital</strong> (permite comparar empresas con endeudamientos distintos) y es <strong>más estable</strong>,
+porque no oscila con las emisiones y amortizaciones de deuda de cada año.</p>
+<p>El FCFE se reserva para valorar bancos y aseguradoras, donde la deuda <strong>es</strong> el negocio y
+separarla no tiene sentido.</p>
+</div>
+<hr />
+<h2>Cuarto ejercicio: cuándo el EBITDA engaña más</h2>
+<p>TechBuild tiene un EBITDA de <span class="arithmatex">\(\$200\)</span> y un FCFF de <span class="arithmatex">\(\$90\)</span>: el EBITDA sobreestima la caja en un
+122 %. Pero la brecha depende radicalmente del sector. Compara tres empresas con <strong>el mismo
+EBITDA de <span class="arithmatex">\(\$200\)</span></strong>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>SoftCo</strong> (software)</th>
+<th><strong>TechBuild</strong> (industrial)</th>
+<th><strong>MineraX</strong> (minería)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EBITDA</td>
+<td>200</td>
+<td>200</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Depreciación</td>
+<td>10</td>
+<td>50</td>
+<td>90</td>
+</tr>
+<tr>
+<td>EBIT</td>
+<td>190</td>
+<td>150</td>
+<td>110</td>
+</tr>
+<tr>
+<td>NOPAT (20 %)</td>
+<td>152</td>
+<td>120</td>
+<td>88</td>
+</tr>
+<tr>
+<td>(+) Depreciación</td>
+<td>10</td>
+<td>50</td>
+<td>90</td>
+</tr>
+<tr>
+<td>(−) CapEx</td>
+<td>(15)</td>
+<td>(60)</td>
+<td>(150)</td>
+</tr>
+<tr>
+<td>(−) Δ Capital de trabajo</td>
+<td>(5)</td>
+<td>(20)</td>
+<td>(10)</td>
+</tr>
+<tr>
+<td><strong>FCFF</strong></td>
+<td><strong>142</strong></td>
+<td><strong>90</strong></td>
+<td><strong>18</strong></td>
+</tr>
+<tr>
+<td><strong>FCFF / EBITDA</strong></td>
+<td><strong>71 %</strong></td>
+<td><strong>45 %</strong></td>
+<td><strong>9 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tres empresas con EBITDA idéntico generan 142, 90 y 18 de caja libre.</strong> Un inversionista que
+las valorase con el mismo múltiplo EV/EBITDA estaría cometiendo un error grosero.</p>
+<p><strong>La razón está en la intensidad de capital.</strong> La minera necesita reponer maquinaria pesada
+constantemente: su CapEx (<span class="arithmatex">\(150\)</span>) supera con creces su depreciación (<span class="arithmatex">\(90\)</span>), señal de que además
+está expandiendo. El software casi no tiene activos físicos que reponer.</p>
+<div class="admonition tip">
+<p class="admonition-title">El ratio que revela la trampa en cinco segundos</p>
+<div class="arithmatex">\[\frac{CapEx}{\text{Depreciación}}: \quad \text{SoftCo } 1.5 \qquad \text{TechBuild } 1.2 \qquad \text{MineraX } 1.7\]</div>
+<p>Y sobre todo:</p>
+<div class="arithmatex">\[\frac{FCFF}{EBITDA}\]</div>
+<p>Cuando este ratio es bajo y <strong>estructuralmente</strong> bajo (no por un año de inversión puntual),
+el EBITDA es una métrica engañosa para esa empresa. Es exactamente la trampa que verás
+formalizada en la Semana 38 al comparar múltiplos entre sectores con distinta intensidad de
+capital: para la minera, <strong>EV/EBIT o EV/FCF</strong> son mucho más informativos que EV/EBITDA.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

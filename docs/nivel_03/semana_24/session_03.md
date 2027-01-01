@@ -10,7 +10,7 @@ Eres el Director Financiero de OmegaCorp. Quieres evaluar la compra de una nueva
 * Beta ($\beta$) de OmegaCorp: 1.2
 * Costo de la deuda antes de impuestos ($r_d$): 8%
 * Tasa de Impuesto Corporativa ($T$): 25%
-* Estructura de Capital: La empresa vale $1,000 millones. $600 millones son Patrimonio ($E$) y $400 millones son Deuda ($D$). (Por lo tanto, $E/V = 60\%$ y $D/V = 40\%$).
+* Estructura de Capital: La empresa vale \$1,000 millones. \$600 millones son Patrimonio ($E$) y \$400 millones son Deuda ($D$). (Por lo tanto, $E/V = 60\%$ y $D/V = 40\%$).
 
 **Paso 1: Calcular el Costo del Patrimonio ($r_e$) con CAPM**
 * $r_e = 4\% + 1.2 \times 6\% = 4\% + 7.2\% = \mathbf{11.2\%}$

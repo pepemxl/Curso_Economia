@@ -33,9 +33,9 @@ Ajustas la realidad: Una empresa de coworking no va a crecer al 5% para siempre;
 Haz un mini-DCF en Excel o en papel para la empresa "LogiTrans".
 * **WACC:** 12%
 * **Período explícito:** 3 años.
-* **FCFF Año 1:** $50 Millones
-* **FCFF Año 2:** $60 Millones
-* **FCFF Año 3:** $70 Millones
+* **FCFF Año 1:** \$50 Millones
+* **FCFF Año 2:** \$60 Millones
+* **FCFF Año 3:** \$70 Millones
 * **Crecimiento perpetuo después del Año 3 ($g$):** 1.5%
 * **Deuda Neta actual:** $40 Millones
 * **Acciones en circulación:** 5 Millones

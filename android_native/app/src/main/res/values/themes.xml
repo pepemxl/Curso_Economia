@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose dibuja toda la UI; este tema sólo pinta la ventana de arranque
+         antes de que Compose tome el control. -->
+    <style name="Theme.Economia" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/economia_bg</item>
+        <item name="android:statusBarColor">@color/economia_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 13 · Sesión 2: Profundización</h1>
+<h2>4. Sistemas de Amortización de Préstamos</h2>
+<p>Amortizar significa &ldquo;pagar una deuda de forma gradual&rdquo;. Todo pago de una cuota tiene dos componentes:</p>
+<ol>
+<li><strong>Intereses:</strong> Lo que le cobras al deudor por usar el dinero en ese periodo.</li>
+<li><strong>Amortización al Capital:</strong> La parte de la cuota que reduce el saldo de la deuda original.</li>
+</ol>
+<p>Existen 3 sistemas clásicos en la banca mundial:</p>
+<p><strong>A. Sistema Francés (El más común en hipotecas y autos)</strong></p>
+<ul>
+<li><strong>Característica:</strong> La <strong>cuota total (C) es FIJA</strong> durante toda la vida del préstamo.</li>
+<li><strong>Dinámica interna:</strong> Al principio, como la deuda es muy grande, la mayor parte de tu cuota va a pagar intereses y muy poco a bajar el capital. Al final del préstamo, casi toda la cuota es capital y muy poco es interés.</li>
+<li><em>Fórmula de la cuota:</em> Se usa la misma fórmula de VP de Anualidad Ordinaria, despejando <span class="arithmatex">\(C\)</span>.</li>
+</ul>
+<p><strong>B. Sistema Alemán (El favorito de las empresas con flujos decrecientes)</strong></p>
+<ul>
+<li><strong>Característica:</strong> Lo que es <strong>fija es la amortización al capital</strong>. Se paga la misma cantidad de principal en cada cuota. La cuota total va disminuyendo mes a mes.</li>
+<li><strong>Dinámica interna:</strong> Como el principal baja linealmente, los intereses van bajando rápido. Las primeras cuotas son las más caras, y las últimas son muy baratas.</li>
+</ul>
+<p><strong>C. Sistema Americano (El &ldquo;Bullet Loan&rdquo; de la banca corporativa)</strong></p>
+<ul>
+<li><strong>Característica:</strong> El deudor paga <strong>únicamente los intereses</strong> en cada periodo, y devuelve <strong>todo el capital (préstamo original) en un solo pago al final</strong> del plazo.</li>
+<li><strong>Dinámica interna:</strong> Las cuotas periódicas son bajas y constantes, pero requiere una enorme capacidad de ahorro o refinanciamiento al final. Usado en bonos corporativos y préstamos puente (Bridge loans) para fusiones empresariales.</li>
+</ul>
+<hr />
+<h2>Anualidades: las cuatro variantes que hay que distinguir</h2>
+<p>Una <strong>anualidad</strong> es una serie de pagos iguales a intervalos regulares. Las cuatro formas y sus
+fórmulas de valor presente:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Cuándo ocurre el pago</th>
+<th>Valor presente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ordinaria</strong> (vencida)</td>
+<td>Al <strong>final</strong> de cada período</td>
+<td><span class="arithmatex">\(VP = C \cdot \dfrac{1-(1+i)^{-n}}{i}\)</span></td>
+</tr>
+<tr>
+<td><strong>Anticipada</strong> (<em>due</em>)</td>
+<td>Al <strong>inicio</strong> de cada período</td>
+<td><span class="arithmatex">\(VP_{ant} = VP_{ord} \times (1+i)\)</span></td>
+</tr>
+<tr>
+<td><strong>Perpetuidad</strong></td>
+<td>Para siempre, al final</td>
+<td><span class="arithmatex">\(VP = \dfrac{C}{i}\)</span></td>
+</tr>
+<tr>
+<td><strong>Perpetuidad creciente</strong></td>
+<td>Para siempre, creciendo a <span class="arithmatex">\(g\)</span></td>
+<td><span class="arithmatex">\(VP = \dfrac{C}{i-g}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La diferencia entre ordinaria y anticipada</strong> es exactamente un período de descuento. Un
+alquiler se paga por adelantado (anticipada); una cuota de préstamo, al final del mes
+(ordinaria). Sobre 20 años al 6 %, confundirlas cambia el resultado un 6 %.</p>
+<p><strong>La perpetuidad creciente</strong> es la fórmula de Gordon que usarás en la Semana 37 para el valor
+terminal, y en la Semana 13 para valorar acciones preferentes con dividendo creciente. Su única
+condición es <span class="arithmatex">\(i &gt; g\)</span>: si el crecimiento igualara o superara la tasa de descuento, el valor
+sería infinito.</p>
+<p><em>Ejemplo:</em> una acción preferente que paga <span class="arithmatex">\(\$5\)</span> este año, creciendo al 2 % anual, con
+rendimiento exigido del 8 %:</p>
+<div class="arithmatex">\[VP = \frac{5}{0.08 - 0.02} = \$83.33\]</div>
+<p>Frente a los <span class="arithmatex">\(\$62.50\)</span> que valdría sin crecimiento (<span class="arithmatex">\(5/0.08\)</span>). <strong>Un 2 % de crecimiento perpetuo
+añade un 33 % de valor</strong> — la sensibilidad que hace tan peligroso el valor terminal de un DCF.</p>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>
