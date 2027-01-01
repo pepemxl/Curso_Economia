@@ -22,3 +22,11 @@ __pycache__/
 Thumbs.db
 .idea/
 .vscode/
+
+# Variables de entorno y logs locales
+.env
+*.log
+
+# Trabajo del alumno en el contenedor de notebooks (copia de notebooks/)
+/practica/
+.ipynb_checkpoints/

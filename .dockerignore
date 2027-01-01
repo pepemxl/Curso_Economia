@@ -1,0 +1,12 @@
+# Las imágenes sólo copian sus requirements (y la de notebooks su entrypoint);
+# el contenido se monta como volumen. Se excluye lo pesado del contexto de build.
+.git
+android_native
+LOCAL_DATA
+PLAN
+practica
+site
+venv
+.venv
+**/__pycache__
+**/.ipynb_checkpoints

@@ -24,7 +24,11 @@ src/
   verificar_plantillas.py  Evalúa las fórmulas de los .xlsx y comprueba sus invariantes
   nivel_*/semana_*/    Scripts `fig_*.py` (figuras) y `xls_*.py` (plantillas)
   containers/docs/     Dockerfile e imagen del sitio
+  containers/notebooks/  Dockerfile, dependencias y entrypoint de JupyterLab
+  notebooks/           Fuentes de los notebooks (`semana_NN.py`) y su generador `construir.py`
+notebooks/             Notebooks de práctica generados: uno por semana, con ejercicios autocalificados
 mkdocs.yml             Configuración del sitio
+docker-compose.yml     Servicios `docs` (sitio) y `notebooks` (JupyterLab)
 ```
 
 ## Levantar la documentación
@@ -41,6 +45,33 @@ En local, con Python:
 make docs_deps        # instala las dependencias fijadas
 make docs_serve       # http://127.0.0.1:8085 con live-reload
 ```
+
+## Notebooks de práctica
+
+Un notebook de Jupyter por semana con **ejemplos ejecutables de cada tema** (las fórmulas de
+las lecciones convertidas en código que puedes modificar y graficar) y **159 ejercicios que se
+califican solos** con `comprobar(...)`, sin revelar la respuesta. Las soluciones vienen plegadas.
+
+Con Docker, JupyterLab en español queda en http://localhost:8888:
+
+```bash
+make up_notebooks     # build + run; o bien: docker compose up notebooks
+```
+
+Los originales de `notebooks/` se montan de solo lectura y se copian la primera vez a
+`practica/` (ignorada por git), donde se guarda tu trabajo entre reinicios. JupyterLab corre
+sin token y solo escucha en `127.0.0.1`: no lo expongas a la red.
+
+Los `.ipynb` se generan desde `src/notebooks/`, y las respuestas esperadas salen de ejecutar
+las soluciones:
+
+```bash
+make notebooks_deps   # dependencias fijadas (solo la primera vez)
+make notebooks        # regenera notebooks/ y notebooks/_comun/respuestas.json
+make notebooks_check  # verifica que estén al día y que se ejecuten sin errores
+```
+
+Más detalles en [`notebooks/README.md`](notebooks/README.md).
 
 ## Regenerar las figuras
 
@@ -64,7 +95,8 @@ make plantillas       # ejecuta los src/**/xls_*.py y verifica sus fórmulas
 make docs_build       # mkdocs build --strict: falla ante enlaces rotos o config inválida
 ```
 
-Es el mismo comando que ejecuta la CI (`.github/workflows/docs.yml`).
+Es el mismo comando que ejecuta la CI (`.github/workflows/docs.yml`). Si tocaste
+`src/notebooks/`, corre `make notebooks` y `make notebooks_check`.
 
 ## Convenciones del contenido
 
@@ -89,3 +121,5 @@ Es el mismo comando que ejecuta la CI (`.github/workflows/docs.yml`).
 3. **Hábito de lectura:** sigue diariamente noticias económicas (Bloomberg, Financial Times,
    Wall Street Journal, Reuters) para aplicar la teoría a la realidad.
 4. **Evaluación semanal:** resuelve el ejercicio de la sesión 4 **antes** de abrir la solución.
+5. **Practica con código:** después de cada semana, abre su notebook, cambia los datos de los
+   ejemplos y resuelve los ejercicios autocalificados.

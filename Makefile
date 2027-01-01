@@ -121,6 +121,49 @@ plantillas:
 	@echo "--- verificando formulas ---"
 	@$(FIG_PY) src/verificar_plantillas.py
 
+############# Notebooks de práctica ############
+# JupyterLab contenerizado con un notebook por semana (notebooks/). Los
+# originales se montan de solo lectura y se copian a ./practica, donde queda
+# el trabajo del alumno (ignorado por git).
+.PHONY: build_notebooks run_notebooks up_notebooks clean_notebooks
+.PHONY: notebooks notebooks_check notebooks_deps
+DOCKERFILE_DIR_NB := ./src/containers/notebooks
+IMAGE_NAME_NB := eco-notebooks
+CONTAINER_NAME_NB := eco-notebooks
+PORT_NB := 8888
+
+build_notebooks:
+	$(DOCKER) build --build-arg UID=$$(id -u) -t $(IMAGE_NAME_NB) -f $(DOCKERFILE_DIR_NB)/Dockerfile .
+
+# Solo escucha en 127.0.0.1: JupyterLab corre sin token
+run_notebooks:
+	mkdir -p practica
+	$(DOCKER) run --rm -it \
+		--name $(CONTAINER_NAME_NB) \
+		-e PUERTO=$(PORT_NB) \
+		-p 127.0.0.1:$(PORT_NB):8888 \
+		-v $(PWD)/notebooks:/opt/curso/notebooks:ro \
+		-v $(PWD)/practica:/home/curso/practica \
+		$(IMAGE_NAME_NB)
+
+up_notebooks: build_notebooks run_notebooks
+
+clean_notebooks:
+	$(DOCKER) stop $(CONTAINER_NAME_NB) || true
+	$(DOCKER) rm $(CONTAINER_NAME_NB) || true
+	$(DOCKER) rmi $(IMAGE_NAME_NB) || true
+
+# Build de los notebooks desde src/notebooks/ (sin Docker)
+notebooks_deps:
+	$(FIG_PY) -m pip install -r $(DOCKERFILE_DIR_NB)/requirements.txt
+
+notebooks:
+	$(FIG_PY) src/notebooks/construir.py
+
+# Verifica que notebooks/ esté al día y que todo se ejecute sin errores
+notebooks_check:
+	$(FIG_PY) src/notebooks/construir.py --check
+
 # Lista los targets disponibles
 help:
 	@grep -hE '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
