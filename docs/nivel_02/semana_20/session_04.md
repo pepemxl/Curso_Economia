@@ -9,7 +9,7 @@ El equipo macroeconómico ha dicho: "El precio del cobre hoy es $4.00 el kg, per
 Un analista junior hace un análisis de sensibilidad bidimensional y dice: "En el peor caso (8,000 toneladas y $3 precio), el VNA es -$50M. En el mejor caso, es +$200M". El comité directivo no sabe siinvertir porque el rango es demasiado amplío.
 
 **Tu Solución con Monte Carlo:**
-1. Modelas el Precio del cobre con una Media de $4.00 y una Desviación del $0.50 (Distribución Normal).
+1. Modelas el Precio del cobre con una Media de \$4.00 y una Desviación del \$0.50 (Distribución Normal).
 2. Modelas la Producción con una Media de 10,000 y una Desviación de 1,000.
 3. Corres una simulación de 10,000 iteraciones (10,000 posibles combinaciones de precio y producción cruzadas aleatoriamente).
 4. El resultado arroja: *"El VNA promedio es de +$75M. Sin embargo, la probabilidad de que el VNA sea menor a cero (pérdida de la inversión) es del 8.5% (850 de cada 10,000 simulaciones)."*

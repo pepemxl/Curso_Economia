@@ -2,7 +2,7 @@
 
 ## 4. Ejercicio Práctico: La Magia Matemática del Multiplicador
 
-El Banco Central de "MacroState" inyecta $1,000 millones en efectivo comprando bonos al sistema bancario (Política Monetaria Expansiva, Semana 6). El Coeficiente de Caja (Reserva) que exige el regulador es del **10%** ($r = 0.10$).
+El Banco Central de "MacroState" inyecta \$1,000 millones en efectivo comprando bonos al sistema bancario (Política Monetaria Expansiva, Semana 6). El Coeficiente de Caja (Reserva) que exige el regulador es del **10%** ($r = 0.10$).
 
 **El Efecto Dominó:**
 * **Banco A:** Recibe los $1,000M. Guarda $100M (10%). Presta $900M a una fábrica.

@@ -2,7 +2,7 @@
 
 ## 6. Ejercicio Práctico: El VaR y CVaR de un Portafolio en Excel
 
-Gestionas un portafolio de acciones de tecnología valorado en **$10,000,000**. Descargas el historial de los últimos 5 años de retornos diarios. En Excel calculas que la volatilidad diaria ($\sigma$) es de **1.5%** (0.015). Asumimos que el retorno promedio diario ($\mu$) es 0% para ser conservadores. (Confianza del 99% -> $Z = 2.326$).
+Gestionas un portafolio de acciones de tecnología valorado en **\$10,000,000**. Descargas el historial de los últimos 5 años de retornos diarios. En Excel calculas que la volatilidad diaria ($\sigma$) es de **1.5%** (0.015). Asumimos que el retorno promedio diario ($\mu$) es 0% para ser conservadores. (Confianza del 99% -> $Z = 2.326$).
 
 **Cálculo del VaR Paramétrico en Excel:**
 1. Valor = 10,000,000
@@ -28,7 +28,7 @@ El Excel te arroja que el promedio de esos días desastrosos fue un retorno de *
     La hoja **VaR paramétrico** calcula el VaR a 1 y a *T* días, el **Expected Shortfall** y el
     número de contratos de futuros para cubrir la cartera ajustando por *beta*.
 
-    Con los datos del ejercicio: VaR 1 día ≈ **$232.635**, VaR 10 días ≈ **$735.656** y
+    Con los datos del ejercicio: VaR 1 día ≈ **\$232.635**, VaR 10 días ≈ **$735.656** y
     **24 contratos** a vender.
 
     (El libro usa `NORM.S.INV(99%)` = 2,32635 en lugar del 2,326 redondeado del enunciado; de

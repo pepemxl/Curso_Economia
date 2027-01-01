@@ -25,8 +25,8 @@
 2. Si la inflación de un país es del 100% anual (hiperinflación), ¿qué le sucede al "Valor Presente" de una utilidad que la empresa espera recibir en 5 años más? ¿Por qué los analistas en estos países desechan proyectos de retorno a largo plazo?
 
 **C. Ejercicio Matemático a entregar (Calculator y papel en mano):**
-1. **Cálculo de Interés Compuesto:** Inviertes $15,000 al 8% anual con capitalización compuesta. ¿Cuánto tendrás exactamente después de 10 años?
-2. **Cálculo de Valor Presente:** Te ofrecen un pagaré que te pagará $50,000 dentro de 5 años. Si tu costo de oportunidad (tasa de descuento exigida) es del 6% anual, ¿Cuál es el Valor Presente de ese pagaré? ¿Cuánto deberías pagar hoy por él como máximo?
+1. **Cálculo de Interés Compuesto:** Inviertes \$15,000 al 8% anual con capitalización compuesta. ¿Cuánto tendrás exactamente después de 10 años?
+2. **Cálculo de Valor Presente:** Te ofrecen un pagaré que te pagará \$50,000 dentro de 5 años. Si tu costo de oportunidad (tasa de descuento exigida) es del 6% anual, ¿Cuál es el Valor Presente de ese pagaré? ¿Cuánto deberías pagar hoy por él como máximo?
 3. **Comparación de Tasas:** El Banco A te ofrece un Certificado a Plazo al 12% capitalizable semestralmente ($m=2$). El Banco B te ofrece el 11.8% capitalizable mensualmente ($m=12$). ¿Cuál banco te da realmente la mejor Tasa Efectiva Anual (muestra tus cálculos)?
 
 

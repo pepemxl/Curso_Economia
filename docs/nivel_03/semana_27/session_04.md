@@ -24,7 +24,7 @@ La justificación del CEO de AOL fue: *"Sinergias perfectas. Vamos a llevar el c
 
 **C. Ejercicio Matemático a entregar:**
 Eres parte de un fondo VC evaluando invertir en "MediTech", una startup de software médico.
-* Inversión Requerida: **$5,000,000**
+* Inversión Requerida: **\$5,000,000**
 * Tasa de Retorno Objetivo anual exigido por el fondo: **40%**
 * Tiempo esperado hasta la salida (Exit): **4 años**
 * Se estima que MediTech será adquirida en el Año 4 por un Valor Terminal de **$80,000,000**.

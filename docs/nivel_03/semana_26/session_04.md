@@ -22,7 +22,7 @@ Apple tiene cientos de miles de millones de dólares en efectivo acumulado en el
 2. Un inversor compra acciones de una empresa de biotecnología en crecimiento. En la junta de accionistas, exige que la empresa empiece a pagar dividendos en efectivo. Como CFO de la empresa, ¿qué argumento basado en la Teoría de la Jerarquía y la Señalización le das para rechazar esta demanda?
 
 **C. Ejercicio Práctico a entregar:**
-La empresa "BlueSky" no tiene deuda y vale $10,000 millones (100% patrimonio). El gobierno aplica una tasa de impuesto corporativa del 25%. BlueSky decide hacer un apalancamiento: emitirá **$3,000 millones en bonos** y usará ese efectivo para recomprar acciones (reduciendo el patrimonio).
+La empresa "BlueSky" no tiene deuda y vale \$10,000 millones (100% patrimonio). El gobierno aplica una tasa de impuesto corporativa del 25%. BlueSky decide hacer un apalancamiento: emitirá **$3,000 millones en bonos** y usará ese efectivo para recomprar acciones (reduciendo el patrimonio).
 
 Contesta:
 1. Usando la fórmula de M&M con impuestos, calcula el Valor Total de la firma apalancada ($V_L$). (Recuerda: $V_L = V_U + D \times T$).

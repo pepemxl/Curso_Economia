@@ -3,7 +3,7 @@
 ## 7. Análisis de Caso: El Flash Crash de 2010 y los Algoritmos HFT
 *Eres un regulador de la SEC (Comisión de Valores de EE. UU.). Es la tarde del 6 de mayo de 2010. De repente, el Dow Jones se desploma 1,000 puntos en 5 minutos (la mayor caída intradía de la historia).*
 
-Empresas como Accenture, valuadas en $40, llegaron a cotizarse momentáneamente a **$0.01** (un centavo).
+Empresas como Accenture, valuadas en \$40, llegaron a cotizarse momentáneamente a **$0.01** (un centavo).
 
 **La Autopsia Microestructural:**
 No fue un ataque terrorista. Fue un fallo en la interacción entre un orden masiva y los algoritmos de **High-Frequency Trading (HFT)**. Un fondo vendió una orden masiva de futuros E-mini S&P de forma excepcionalmente rápida.

@@ -25,7 +25,7 @@ El banco te ofrece dos opciones de reestructuración de la deuda:
 2. ¿Por qué el Sistema Americano es considerado el más riesgoso para el prestamista (el banco) pero el más cómodo a corto plazo para el prestatario (la empresa)?
 
 **C. Ejercicio Matemático a entregar:**
-1. **Perpetuidad:** Una acción preferente pagará un dividendo fijo de $8 cada año, de forma indefinida. Si los inversionistas exigen un rendimiento del 10% anual, ¿cuál es el Valor Presente (precio teórico) de esta acción preferente?
+1. **Perpetuidad:** Una acción preferente pagará un dividendo fijo de \$8 cada año, de forma indefinida. Si los inversionistas exigen un rendimiento del 10% anual, ¿cuál es el Valor Presente (precio teórico) de esta acción preferente?
 2. **Amortización Alemán:** Un préstamo de **$3,000** al 10% anual a ser pagado en 3 cuotas con **Sistema Alemán** (amortización de capital constante).
    * a) Calcula la cuota de amortización a capital fija que se pagará cada año.
    * b) Construye el cuadro de amortización de los 3 años (Saldo Inicial, Interés, Cuota Total, Saldo Final). Recuerda que en el Alemán, la cuota total varía, pero la amortización al capital es fija.

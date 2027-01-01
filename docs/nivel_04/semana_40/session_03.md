@@ -39,7 +39,7 @@
     | **5 Rúbrica** | Autoevaluación sobre 100 puntos y comprobaciones técnicas |
 
     Viene con datos de ejemplo coherentes para que funcione desde el primer momento: DCF
-    **$47,12**, Comps **$47,32**, mezclado **$47,20** frente a un precio de mercado de $42
+    **\$47,12**, Comps **\$47,32**, mezclado **$47,20** frente a un precio de mercado de $42
     (+12,4 % → **MANTENER**). Que dos métodos independientes converjan es precisamente la
     señal de una valuación sana.
 

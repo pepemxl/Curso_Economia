@@ -31,7 +31,7 @@ La empresa "AlphaTech" tiene las siguientes cuentas al cierre del año (en miles
 *(Supongamos que AlphaTech decide no pagar dividendos este año).*
 
 **B. Construcción del Balance General:**
-Primero actualizamos las Ganancias Retenidas: $139 (Año anterior) + $161 (Utilidad Neta de este año) - $0 (Dividendos) = **$300**.
+Primero actualizamos las Ganancias Retenidas: \$139 (Año anterior) + \$161 (Utilidad Neta de este año) - \$0 (Dividendos) = **$300**.
 
 | | Cuenta | Monto |
 |---|---|---|

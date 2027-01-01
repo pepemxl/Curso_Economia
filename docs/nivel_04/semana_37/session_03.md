@@ -25,11 +25,11 @@
 * $EV = VP_{FCFFs} (150) + VP_{TV} (237.5) = \mathbf{\$387.5 \text{ Millones}}$
 
 **Paso 4: El Puente al Equity Value**
-* Deuda Neta = Deuda (50) - Efectivo (10) = $40 Millones.
+* Deuda Neta = Deuda (50) - Efectivo (10) = \$40 Millones.
 * Equity Value = EV (387.5) - Deuda Neta (40) = **$347.5 \text{ Millones}}**
 
 **Paso 5: Precio por Acción**
-* Target Price = Equity Value / Acciones = $347.5M / 10 Millones = **$34.75 por acción**.
+* Target Price = Equity Value / Acciones = \$347.5M / 10 Millones = **$34.75 por acción**.
 
 *(Si la acción hoy cotiza en la bolsa a $25, tu recomendación de inversión es **COMPRAR**, porque el valor intrínseco es 39% superior al precio de mercado).*
 

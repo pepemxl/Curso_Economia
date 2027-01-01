@@ -1,7 +1,5 @@
 # Semana 21 · Sesión 2: Profundización
 
-# Semana 21 · Sesión 2: Profundización
-
 ## 3. Los 4 Pilares del Análisis Financiero
 
 ### A. Ratios de Liquidez (¿Puede pagar sus cuentas mañana?)

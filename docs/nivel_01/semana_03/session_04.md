@@ -21,7 +21,7 @@ Warren Buffett, uno de los inversores más grandes de la historia, busca empresa
 2. Menciona una empresa cotizada en bolsa actual que consideres que opera en un oligopolio y explica cuál es su principal barrera de entrada (poder de mercado).
 
 **C. Ejercicio Práctico a entregar:**
-Una empresa produce tabletas gráficas. Su Costo Fijo Total es de $5,000. Su Costo Variable Total se comporta de forma no lineal según la producción ($Q$), con la siguiente función:
+Una empresa produce tabletas gráficas. Su Costo Fijo Total es de \$5,000. Su Costo Variable Total se comporta de forma no lineal según la producción ($Q$), con la siguiente función:
 $CVT = 10Q + 0.01Q^2$
 El precio de mercado de cada tabletas es constante en $50 (asumimos mercado altamente competitivo por simplicidad).
 

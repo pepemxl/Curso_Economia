@@ -16,7 +16,7 @@ $$ LCR = \frac{800 \text{ Millones}}{700 \text{ Millones}} = 1.1428 \text{ (114.
 
 **El giro del Stress Testing:**
 El regulador aplica un shock: *"Imaginemos que hay una crisis y el rating del país cae, los Bonos del Tesoro que tienes pierden el 20% de su valor y se evaporan de la categoría HQLA"*.
-* Nuevo HQLA = Efectivo ($500M) + Bonos desvalorizados al 80% ($240M) = $740M.
+* Nuevo HQLA = Efectivo (\$500M) + Bonos desvalorizados al 80% ($240M) = $740M.
 * Nuevo LCR = $740M / $700M = 105.7%. 
 *Aprobado, pero apenas. El banco recibe una advertencia de liquidez.*
 

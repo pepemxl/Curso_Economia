@@ -3,7 +3,7 @@
 ## 7. Análisis de Caso: El error de $50 millones en el M&A
 *El equipo de Fusiones y Adquisiciones (M&A) de un banco de inversión está evaluando comprar una cadena de hoteles.*
 
-Un analista junior usa la función `=VNA(tasa, A1:A10)` e incluye la inversión inicial de $500M en la celda A1, junto con los flujos de los próximos 9 años en A2:A10. El resultado arroja un VNA de +$20M. La junta directiva aprueba la compra basándose en ese número.
+Un analista junior usa la función `=VNA(tasa, A1:A10)` e incluye la inversión inicial de \$500M en la celda A1, junto con los flujos de los próximos 9 años en A2:A10. El resultado arroja un VNA de +$20M. La junta directiva aprueba la compra basándose en ese número.
 
 Tú, como Director Financiero, revisas el modelo y te das cuenta del error: Al incluir la inversión inicial en A1 dentro de la función VNA, Excel asumió que los $500M se gastaron al final del Año 1, no el Día 0. Al descontar erroneamete esa massive cifra un año extra al 10%, el número estaba inflado.
 

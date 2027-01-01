@@ -21,6 +21,6 @@ Una fusión es la unión de dos empresas para formar una sola. Una adquisición 
 * **Valor Total Combinado ($V_{AB}$):** $V_A + V_B + S$
 
 > **💥 La "Prima de Adquisición" (Control Premium):**
-> La empresa B en el mercado vale $100 (su precio de acción actual). Para que los accionistas de B acepten vender, la empresa A debe ofrecer una "Prima" (ej. 30% extra, pagando $130). 
+> La empresa B en el mercado vale \$100 (su precio de acción actual). Para que los accionistas de B acepten vender, la empresa A debe ofrecer una "Prima" (ej. 30% extra, pagando \$130). 
 > *Pregunta de oro:* ¿CuántoValor puede pagar A antes de destruir valor para sus propios accionistas?
 > *Regla:* La prima máxima que A puede pagar es igual al Valor Presente de las Sinergias ($S$). Si las sinergias son $40, A puede pagar hasta $140 (Prima de 40%) por la empresa B. Si pagan más, destruyen el valor de la empresa A.
