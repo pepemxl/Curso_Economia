@@ -55,5 +55,4 @@ python src/notebooks/construir.py --solo semana_07   # sólo una semana, mientra
 ```
 
 Las respuestas esperadas **salen de ejecutar las soluciones**, así que nunca se escriben a
-mano. Las claves de los ejercicios de la semana 7 empiezan por `s07.`. La CI
-(`.github/workflows/notebooks.yml`) corre la verificación y comprueba que la imagen arranca.
+mano. Las claves de los ejercicios de la semana 7 empiezan por `s07.`.
