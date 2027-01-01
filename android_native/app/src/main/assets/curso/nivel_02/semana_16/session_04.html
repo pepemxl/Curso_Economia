@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 16 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: El Modelo CAPM (Capital Asset Pricing Model)</h2>
+<p><em>Eres un analista de equity (acciones). Necesitas calcular el costo de capital de una acción (la tasa de retorno que los inversores exigen).</em></p>
+<p>La teoría financiera dice que la rentabilidad de una acción depende de cuánto se mueve con el mercado (el Riesgo Sistemático, llamado <strong>Beta, <span class="arithmatex">\(\beta\)</span></strong>).
+La fórmula del CAPM es: <span class="arithmatex">\(E(R_i) = R_f + \beta_i (E(R_m) - R_f)\)</span></p>
+<p><strong>Cómo lo resuelves con regresión:</strong></p>
+<ol>
+<li>Descargas el histórico de 5 años de rendimientos mensuales de la acción de Coca-Cola (<span class="arithmatex">\(Y\)</span>).</li>
+<li>Descargas el histórico del índice S&amp;P 500 (<span class="arithmatex">\(X\)</span>).</li>
+<li>El rendimiento libre de riesgo (<span class="arithmatex">\(R_f\)</span>), como el bono del tesoro a 10 años, a menudo se resta primero de ambas series para obtener &ldquo;exces returns&rdquo; (retornos en exceso).</li>
+<li>Corres una regresión lineal simple en Excel: Retorno de Coca-Cola = <span class="arithmatex">\(\alpha\)</span> + <span class="arithmatex">\(\beta \times\)</span> Retorno del S&amp;P 500.</li>
+<li>El <strong>Coeficiente <span class="arithmatex">\(\beta_1\)</span> de la regresión</strong> es el Beta de la acción. Si sale 0.85, significa que Coca-Cola es &ldquo;defensiva&rdquo; (se mueve menos que el mercado). Si sale 1.40, es agresiva (se mueve más que el mercado).</li>
+<li>El <strong><span class="arithmatex">\(\alpha\)</span> (intercepto)</strong> de la regresión te dice si el fondo ha generado valor agregado (habilidad del gestor) o si simplemente sigue el mercado.</li>
+</ol>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 16</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li><em>Estadística para Administración y Economía</em> (Anderson, Sweeney, Williams). Capítulos 9 (Pruebas de Hipótesis), 14 (Regresión Lineal Simple) y 15 (Regresión Lineal Múltiple).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Define con tus propias palabras la diferencia entre &ldquo;Correlación&rdquo; y &ldquo;Causalidad&rdquo;. Da un ejemplo absurdo donde exista correlación matemática pero no causalidad económica.</li>
+<li>¿Por qué un modelo de regresión con un R-cuadrado del 95% (muy alto) no garantiza que vayamos a predecir correctamente el futuro de los mercados financieros? ¿Qué factor externo rompe el modelo?</li>
+</ol>
+<p><strong>C. Ejercicio Práctico a entregar:</strong>
+Tienes un modelo de regresión para predecir las ventas de autos de una concesionaria (<span class="arithmatex">\(Y\)</span>, en unidades vendidas). Usas dos variables: Presupuesto en Publicidad (<span class="arithmatex">\(X_1\)</span>, en miles de dólares) y Tasa de Interés del Banco Central (<span class="arithmatex">\(X_2\)</span>, en porcentaje).</p>
+<p>El software estadístico arroja estos resultados:</p>
+<ul>
+<li>Intercepto (<span class="arithmatex">\(\beta_0\)</span>): 500</li>
+<li>Coeficiente Publicidad (<span class="arithmatex">\(\beta_1\)</span>): 4.2 (p-value: 0.03)</li>
+<li>Coeficiente Tasa de Interés (<span class="arithmatex">\(\beta_2\)</span>): -15.5 (p-value: 0.20)</li>
+<li>R-cuadrado: 0.65</li>
+</ul>
+<p>Contesta:</p>
+<ol>
+<li>¿Es la Publicidad un predictor estadísticamente significativo? Explica por qué usando el p-value.</li>
+<li>Interpreta el coeficiente de la Tasa de Interés. ¿Qué significa matemáticamente ese número negativo? ¿Es estadísticamente confiable para tomar decisiones?</li>
+<li>Si el año que viene la empresa planea gastar $100,000 en publicidad (valor <span class="arithmatex">\(X_1 = 100\)</span>) y se espera que la tasa de interés sea del 5% (valor <span class="arithmatex">\(X_2 = 5\)</span>), ¿cuántas unidades matemáticas predice el modelo que se venderán? (Usa la fórmula <span class="arithmatex">\(Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2\)</span>).</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. ¿Es la Publicidad estadísticamente significativa?</strong></p>
+<p><strong>Sí.</strong> El <span class="arithmatex">\(p\)</span>-value de <span class="arithmatex">\(\beta_1\)</span> es <strong>0.03</strong>, menor que el umbral convencional
+de <span class="arithmatex">\(\alpha = 0.05\)</span>.</p>
+<p>El <span class="arithmatex">\(p\)</span>-value responde a: <em>&ldquo;si la publicidad realmente no tuviera ningún efecto
+sobre las ventas (<span class="arithmatex">\(H_0: \beta_1 = 0\)</span>), ¿qué probabilidad habría de observar un
+coeficiente tan grande como 4.2 solo por azar muestral?&rdquo;</em>. La respuesta es 3 %:
+lo bastante improbable como para <strong>rechazar <span class="arithmatex">\(H_0\)</span></strong> y concluir que el efecto es real.</p>
+<p>Interpretación de la magnitud: <strong>cada <span class="arithmatex">\(\$1{,}000\)</span> adicionales de publicidad
+(una unidad de <span class="arithmatex">\(X_1\)</span>) se asocian con 4.2 autos vendidos más</strong>, manteniendo la
+tasa de interés constante.</p>
+<p><strong>2. Interpretación del coeficiente de la Tasa de Interés</strong></p>
+<p><em>Matemáticamente:</em> <span class="arithmatex">\(\beta_2 = -15.5\)</span> significa que <strong>por cada punto porcentual
+que sube la tasa del banco central, las ventas caen 15.5 unidades</strong>, con la
+publicidad constante. El signo negativo es económicamente coherente: los autos se
+compran a crédito, y un crédito más caro reduce la demanda (Semanas 2 y 6).</p>
+<p><em>Estadísticamente:</em> <strong>no es confiable.</strong> Con <span class="arithmatex">\(p = 0.20 &gt; 0.05\)</span>, no podemos
+rechazar <span class="arithmatex">\(H_0: \beta_2 = 0\)</span>. Hay un 20 % de probabilidad de ver un coeficiente
+así por puro azar, aunque la tasa de interés no influyera en nada.</p>
+<div class="admonition warning">
+<p class="admonition-title">El error que hay que evitar</p>
+<p>&ldquo;No significativo&rdquo; <strong>no</strong> quiere decir &ldquo;el efecto es cero&rdquo;. Quiere decir que
+<strong>estos datos no alcanzan para demostrarlo</strong>. Puede deberse a muestra
+pequeña, a poca variación histórica de la tasa en el período, o a
+colinealidad con otra variable.</p>
+<p>Para decidir gasto publicitario, apóyate en <span class="arithmatex">\(\beta_1\)</span>. Para decidir en
+función de tasas, <strong>consigue más datos antes de actuar</strong>.</p>
+</div>
+<p><strong>3. Predicción del modelo</strong></p>
+<div class="arithmatex">\[Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2\]</div>
+<div class="arithmatex">\[Y = 500 + 4.2(100) + (-15.5)(5)\]</div>
+<div class="arithmatex">\[Y = 500 + 420 - 77.5 = \mathbf{842.5 \text{ unidades}}\]</div>
+<p>En la práctica se reporta <strong>≈ 843 autos</strong> (no se venden medias unidades).</p>
+<p><strong>Sobre el <span class="arithmatex">\(R^2 = 0.65\)</span>:</strong> el modelo explica el 65 % de la variabilidad de las
+ventas. Es razonable para datos económicos, pero deja un <strong>35 % sin explicar</strong>
+(competencia, lanzamientos, estacionalidad, reputación de marca). La predicción
+de 843 unidades es el <strong>centro</strong> de un rango, no una certeza: siempre debe
+acompañarse de su intervalo de confianza.</p>
+</details>
+<hr />
+<p><em>¡Felicidades por completar la Semana 16! Has terminado el bloque de estadística pura. Ya sabes medir el riesgo, probar teorías y modelar variables. En la Semana 17 empezamos el bloque de Hojas de Cálculo y Modelación Financiera: Excel financiero intermedio-avanzado y Modelación de Estados Financieros.</em></p>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

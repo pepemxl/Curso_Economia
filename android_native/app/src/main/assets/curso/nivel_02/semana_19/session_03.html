@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 19 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: El Switch de Escenarios</h2>
+<p>Estás proyectando las cosas (Ventas de la empresa &ldquo;TechCorp&rdquo;). En tu pestaña de Supuestos tienes 3 columnas: Base, Optimista, Pesimista.</p>
+<ul>
+<li>Tasa de Crecimiento Base: 5%</li>
+<li>Tasa de Crecimiento Optimista: 15%</li>
+<li>Tasa de Crecimiento Pesimista: -2%</li>
+</ul>
+<p><strong>Paso a paso en Excel:</strong></p>
+<ol>
+<li>En la celda A1 creas una lista desplegable con validación de datos permitiendo solo 1, 2 o 3. Llama a A1 &ldquo;Selector&rdquo;.</li>
+<li>En la celda B1 (Tu Tasa de Crecimiento para el modelo) escribes:
+   <code>=ELEGIR(A1; 5%; 15%; -2%)</code></li>
+<li>En tu Estado de Resultados: <code>Ventas Año 1 = Ventas Año 0 * (1 + $B$1)</code></li>
+</ol>
+<p><em>Si el director quiere ver el caso optimista, le basta con cambiar el número de A1 a 2. Todo el modelo se recalcula a exceso de ventas al instante, permitiéndole ver si la empresa tendrá capacidad de planta para producir tanto o necesitará pedir más deuda (CapEx).</em></p>
+<hr />
+<h2>Segundo ejercicio: análisis de sensibilidad con tabla de datos</h2>
+<p>El <em>dashboard</em> anterior cambia <strong>un escenario completo</strong>. La tabla de datos hace algo distinto y
+complementario: muestra <strong>cómo responde un resultado a un rango continuo de valores</strong>.</p>
+<p><strong>Montaje de una tabla de una variable:</strong></p>
+<p>Supón un modelo cuyo VAN está en <code>B10</code> y cuya tasa de descuento está en <code>B4</code>.</p>
+<ol>
+<li>En <code>D2:D8</code> escribe los valores a probar de la tasa: 6 %, 8 %, 10 %, 12 %, 14 %, 16 %, 18 %.</li>
+<li>En <code>E1</code> —la celda <strong>arriba y a la derecha</strong> de la columna de valores— escribe <code>=B10</code>.</li>
+<li>Selecciona <code>D1:E8</code>.</li>
+<li><strong>Datos → Análisis de hipótesis → Tabla de datos.</strong></li>
+<li>En <em>Celda de entrada (columna)</em> pon <strong><code>B4</code></strong> (porque los valores están en una columna).</li>
+</ol>
+<p>Excel sustituirá <code>B4</code> por cada valor y recalculará el modelo completo, rellenando la columna E.</p>
+<p><strong>Tabla de dos variables</strong> (la que de verdad se presenta a un comité): valores de la primera
+variable en una <strong>columna</strong> (D3:D8), los de la segunda en una <strong>fila</strong> (E2:J2), y la referencia
+<code>=B10</code> en la <strong>esquina</strong> <code>D2</code>. Al ejecutar, se indican <em>ambas</em> celdas de entrada.</p>
+<div class="admonition warning">
+<p class="admonition-title">Los tres fallos que hacen que la tabla de datos no funcione</p>
+<ol>
+<li><strong>La referencia va en la esquina</strong>, no encima de la primera columna de resultados. Es el
+   error más común y no da ningún mensaje: simplemente sale vacía o mal.</li>
+<li><strong>Las celdas de entrada deben estar en la misma hoja</strong> que la tabla. Si tu modelo está en
+   otra pestaña, crea una celda puente.</li>
+<li><strong>El recálculo se vuelve lentísimo</strong> en modelos grandes: la tabla recalcula el libro
+   entero por cada celda. Si tu tabla es de 6 × 6, son 36 recálculos completos. Cambia a
+   cálculo manual (<code>Fórmulas → Opciones para el cálculo → Automático excepto en tablas de
+   datos</code>) y refresca con <span class="keys"><kbd class="key-f9">F9</kbd></span>.</li>
+</ol>
+<p>Alternativa moderna y auditable: <strong>escribir la matriz de fórmulas explícitas</strong>, como hace la
+hoja <em>Sensibilidad</em> de la plantilla DCF de la Semana 37. Es más transparente, se puede
+auditar celda por celda y no depende de una función oculta de Excel.</p>
+</div>
+<hr />
+<h2>Herramientas de control de errores y validación</h2>
+<p>Un modelo que otro va a usar necesita defensas. Las cuatro capas, de menor a mayor robustez:</p>
+<p><strong>1. Validación de datos</strong> (Datos → Validación de datos)</p>
+<ul>
+<li><strong>Lista:</strong> restringe a un conjunto cerrado de opciones.</li>
+<li><strong>Número entero / decimal entre X e Y:</strong> impide valores absurdos (una tasa del 500 %).</li>
+<li><strong>Personalizada:</strong> una fórmula lógica, p. ej. <code>=Y(B1&gt;0;B1&lt;1)</code> para forzar una tasa entre 0 y 1.</li>
+<li><strong>Mensaje de entrada y alerta de error:</strong> explica al usuario qué se espera antes de que se
+  equivoque.</li>
+</ul>
+<p><strong>2. Formato condicional para hacer visibles los problemas</strong></p>
+<ul>
+<li>La fila de comprobación del balance: verde si es 0, roja si no.</li>
+<li>Semáforos en ratios clave (cobertura de intereses, deuda/EBITDA) frente a sus <em>covenants</em>.</li>
+<li>Escalas de color en matrices de sensibilidad.</li>
+</ul>
+<p><strong>3. Auditoría de fórmulas</strong> (pestaña Fórmulas)</p>
+<ul>
+<li><strong>Rastrear precedentes / dependientes:</strong> dibuja flechas mostrando de dónde viene y a dónde va
+  cada celda. Imprescindible al heredar el modelo de otra persona.</li>
+<li><strong>Evaluar fórmula:</strong> ejecuta la fórmula paso a paso, mostrando el resultado intermedio.</li>
+<li><strong>Ventana de inspección:</strong> fija en pantalla las celdas críticas (VAN, TIR, comprobaciones)
+  mientras navegas por otras hojas.</li>
+<li><strong>Comprobación de errores:</strong> localiza <code>#¡REF!</code>, <code>#¡DIV/0!</code>, referencias circulares.</li>
+</ul>
+<p><strong>4. Protección de hoja</strong></p>
+<p>Bloquea todas las celdas salvo las de entrada. Es la única forma real de garantizar que quien
+use el modelo no sobrescriba una fórmula por accidente.</p>
+<hr />
+<h2>Tercer ejercicio: detectar el error en un modelo ajeno</h2>
+<p>Recibes este modelo de un compañero. Encuentra los cuatro problemas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Celda</th>
+<th>Fórmula</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B5</td>
+<td><code>=B4*1.21</code></td>
+<td>Ventas con IVA</td>
+</tr>
+<tr>
+<td>B8</td>
+<td><code>=SUMA(B5:B7)</code></td>
+<td>Total ingresos</td>
+</tr>
+<tr>
+<td>C8</td>
+<td><code>=SUMA(C5:C6)</code></td>
+<td>Total ingresos año 2</td>
+</tr>
+<tr>
+<td>B12</td>
+<td><code>=SI.ERROR(B8/B10;0)</code></td>
+<td>Margen</td>
+</tr>
+<tr>
+<td>B15</td>
+<td><code>=VNA(10%;B8:F8)</code></td>
+<td>VAN del proyecto</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Los cuatro problemas:</strong></p>
+<ol>
+<li><strong>B5 — número mágico.</strong> El 1,21 está incrustado. Cuando cambie el IVA, habrá que buscarlo por
+   todo el modelo. Debe ser <code>=B4*(1+$C$2)</code> con la tasa etiquetada.</li>
+<li><strong>C8 — inconsistencia de rango.</strong> La fila 8 suma <code>B5:B7</code> en una columna y <code>C5:C6</code> en la
+   siguiente. Alguien arrastró mal o insertó una fila. <strong>Toda la fila debe tener la misma
+   fórmula.</strong></li>
+<li><strong>B12 — <code>SI.ERROR</code> que oculta el problema.</strong> Si <code>B10</code> está vacía, la división da <code>#¡DIV/0!</code> y
+   la función devuelve <strong>0</strong>, un margen del 0 % que parece un dato real. Es preferible
+   <code>=SI(B10=0;"⚠ falta base";B8/B10)</code>.</li>
+<li><strong>B15 — tasa incrustada y Año 0 mal tratado.</strong> El 10 % debería estar en una celda, y si <code>B8</code>
+   es el flujo del Año 0, <code>VNA</code> lo está descontando un período de más.</li>
+</ol>
+<div class="admonition tip">
+<p class="admonition-title">El test de los dos minutos</p>
+<p>Antes de entregar cualquier modelo, haz esto:</p>
+<ul>
+<li>Selecciona todo y pulsa <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-grave">`</kbd></span> (mostrar fórmulas). ¿Ves números sueltos dentro de
+  las fórmulas? Corrígelos.</li>
+<li><code>Inicio → Buscar y seleccionar → Constantes</code>: resalta todas las celdas con valores
+  escritos a mano. Deberían estar <strong>solo</strong> en la hoja de supuestos.</li>
+<li>Cambia un supuesto clave a un valor extremo (crecimiento del −50 %). ¿El modelo devuelve
+  un resultado coherente o explota? Un modelo robusto degrada con elegancia.</li>
+</ul>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

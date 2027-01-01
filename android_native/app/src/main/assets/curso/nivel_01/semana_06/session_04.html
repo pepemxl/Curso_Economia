@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 6 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>6. Análisis de Caso: La Curva de Rendimientos (Yield Curve) y la valuación de acciones</h2>
+<p><em>Eres un analista de fondos de inversión evaluando el mercado de acciones y bonos de EE. UU.</em></p>
+<p>El gobierno (Fiscal) está gastando masivamente, generando inflación. Para combatirla, el Banco Central (Reserva Federal) sube agresivamente la tasa de interés de referencia a corto plazo (Política Monetaria Restringida).</p>
+<p><strong>El impacto en la Curva de Rendimientos:</strong>
+En condiciones normales, cuanto más largo es el plazo de un bono, mayor es su interés (por el riesgo). Pero en este escenario, la subida abrupta de tasas a corto plazo por parte del Banco Central hace que los intereses a corto plazo sean más altos que los intereses a largo plazo (10 años). La Curva de Rendimientos se <strong>invierte</strong> (pendiente negativa hacia afuera).</p>
+<p><strong>Impacto en Finanzas Corporativas (Ganancia/Advertencia):</strong></p>
+<ol>
+<li><strong>Renta Variable (Acciones):</strong> Una curva invertida indica que el mercado espera una recesión en 12-18 meses. Las acciones de empresas cíclicas (automotrices, banca, consumo discrecional) ven sus proyecciones de ingresos a futuro recortadas en tus modelos de Excel. Es hora de mover capital a acciones <em>defensivas</em> (salud, energía, consumo básico).</li>
+<li><strong>Valuación de Empresas (WACC):</strong> El incremento en la &ldquo;tasa libre de riesgo&rdquo; (generalmente el bono a 10 años del gobierno) elevará el Costo de Capital (WACC) de las empresas en tus modelos DCF (Descuento de Flujos de Caja). Al descontar los flujos futuros por una tasa más alta, el Valor Presente de la empresa cae. Las acciones bajan de precio intrínsecamente, aunque la empresa no haya hecho nada malo. Es pura matemática impulsada por la política monetaria.</li>
+</ol>
+<hr />
+<h2>7. Tareas y Evaluación de la Semana 6</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li>Mankiw, N. Gregory. <em>Principios de Economía</em>. Capítulos 16 (La influencia de la política monetaria y fiscal) y el Capítulo 20 (Las fluctuaciones económicas). </li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Si un gobierno entra en recesión y decide recortar el gasto público y subir impuestos para &ldquo;equilibrar su presupuesto&rdquo; (Política Fiscal Restrictiva), ¿cómo reaccionará el PIB a corto plazo según el multiplicador keynesiano? ¿Por qué muchos economistas critican esta medida en medio de una recesión?</li>
+<li>Explica el concepto de &ldquo;Efecto Expulsión&rdquo; (Crowding out), en el cual una política fiscal expansiva puede ir en detrimento de la inversión privada.</li>
+</ol>
+<p><strong>C. Ejercicio Matemático a entregar:</strong>
+La economía de &ldquo;MacroState&rdquo; está sobrecalentada (Brecha Inflacionaria). 
+El gobierno quiere aplicar una <strong>Política Fiscal Restrictiva</strong> aumentando los impuestos para reducir el consumo. 
+<em>El PIB actual es de <span class="arithmatex">\(\$2,400\)</span> millones, y el PIB Potencial es de <span class="arithmatex">\(\$2,000\)</span> millones. (Hay una brecha inflacionaria de <span class="arithmatex">\(\$400\)</span> millones).</em></p>
+<ul>
+<li>La propensión marginal a consumir (<span class="arithmatex">\(PMgC\)</span>) es <span class="arithmatex">\(0.8\)</span>.</li>
+</ul>
+<p>Contesta:</p>
+<ol>
+<li>¿Cuál es el multiplicador de los impuestos en este país? (Pista: El multiplicador de los impuestos es igual al multiplicador del gasto, pero negativo y ligeramente menor: <span class="arithmatex">\(k_{imp} = - \frac{PMgC}{1 - PMgC}\)</span>). Calcula su valor.</li>
+<li>¿Cuánto debe subir los impuestos (<span class="arithmatex">\(\Delta T\)</span>) el gobierno exactamente para cerrar esa brecha inflacionaria y enfriar el PIB de <span class="arithmatex">\(\$2,400\)</span> hasta el nivel potencial de <span class="arithmatex">\(\$2,000\)</span>? (Recuerda: la reducción del PIB será <span class="arithmatex">\(k_{imp} \times \Delta T\)</span>. Despeja <span class="arithmatex">\(\Delta T\)</span>).</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Multiplicador de los impuestos</strong></p>
+<div class="arithmatex">\[k_{imp} = -\frac{PMgC}{1 - PMgC} = -\frac{0.8}{1 - 0.8} = -\frac{0.8}{0.2} = \mathbf{-4}\]</div>
+<p>Cada peso de impuesto adicional <strong>reduce</strong> el PIB en 4 pesos.</p>
+<p><strong>2. Subida de impuestos necesaria</strong></p>
+<p>La brecha inflacionaria a cerrar es de <span class="arithmatex">\(-400\)</span> millones (hay que enfriar el PIB
+de <span class="arithmatex">\(2{,}400\)</span> a <span class="arithmatex">\(2{,}000\)</span>):</p>
+<div class="arithmatex">\[\Delta PIB = k_{imp} \times \Delta T\]</div>
+<div class="arithmatex">\[-400 = -4 \times \Delta T \Longrightarrow \Delta T = \mathbf{100 \text{ millones}}\]</div>
+<p><strong>Comprobación:</strong> <span class="arithmatex">\(-4 \times 100 = -400\)</span> ✓</p>
+<p><strong>¿Por qué el multiplicador fiscal es menor en valor absoluto que el del gasto?</strong></p>
+<p>Con la misma <span class="arithmatex">\(PMgC = 0.8\)</span>, el multiplicador del <strong>gasto</strong> sería
+<span class="arithmatex">\(k_G = 1/(1-0.8) = 5\)</span>, frente a <span class="arithmatex">\(|k_{imp}| = 4\)</span>.</p>
+<p>La razón es que el gasto público entra <strong>completo</strong> al flujo circular: el
+gobierno gasta los 100 millones y los 100 se convierten en ingreso de alguien.
+En cambio, un impuesto de 100 no reduce el consumo en 100, sino solo en
+<span class="arithmatex">\(0.8 \times 100 = 80\)</span>: el contribuyente absorbe los otros 20 reduciendo su
+<strong>ahorro</strong>, no su consumo. El impuesto actúa con un paso de retraso.</p>
+<p><strong>Implicación de política:</strong> para enfriar la economía, <strong>subir impuestos es
+menos potente que recortar gasto</strong>. Para cerrar los mismos 400 millones bastaría
+con recortar <span class="arithmatex">\(400/5 = 80\)</span> millones de gasto, frente a los 100 de impuestos.</p>
+</details>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

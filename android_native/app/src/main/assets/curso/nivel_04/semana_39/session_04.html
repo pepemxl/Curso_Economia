@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 39 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>8. Análisis de Caso: El colapso de Long-Term Capital Management (LTCM)</h2>
+<p><em>Eres un regulador en 1998. el Fondo &ldquo;LTCM&rdquo; (gestionado por dos Premios Nobel de Economía, Merton y Scholes) usa la Teoría de Markowitz y matemáticas avanzadas para encontrar &ldquo;ineficiencias&rdquo; en el mercado.</em></p>
+<p>Tienen un portafolio masivamente diversificado en bonos de docenas de países. Su Ratio de Sharpe histórico era de 4.0 (prácticamente imposible, sin riesgo y con altísimo retorno). </p>
+<p><strong>La falla en la Teoría Moderna de Portafolios:</strong>
+Markowitz asume que la correlación histórica se mantendrá en el futuro. En agosto de 1998, Rusia entra en default y los inversores entran en pánico mundial. De repente, <em>todos</em> los mercados del mundo se vuelven a vender al mismo tiempo. La correlación de todos los activos del mundo saltó de 0 a <strong>1.0</strong> instantáneamente. </p>
+<p>Al moverse todos a la baja juntos, la diversificación de LTCM falló matemáticamente. El portafolio sumamente diversificado perdió el 90% de su valor en semanas y la FED tuvo que organizar un rescate de $3.6 billones.</p>
+<p><strong>Lección de Inversión:</strong> La Teoría de Markowitz funciona el 99% de los días normales, pero en las crisis extremas (&ldquo;Black Swans&rdquo;), las correlaciones convergen a 1. En el Nivel 4, los nuevos modelos de Asset Allocation buscan activos &ldquo;anti-frágiles&rdquo; (como el oro o la volatilidad misma) que suban precisamente cuando todo lo demás colapsa, para blindar los portafolios ante la ruptura de la correlación.</p>
+<hr />
+<h2>9. Tareas y Evaluación de la Semana 39</h2>
+<p><strong>A. Lectura y Práctica Obligatoria:</strong></p>
+<ul>
+<li><em>Investments</em> (Bodie, Kane, Marcus). Capítulos sobre &ldquo;Optimal Risky Portfolios&rdquo; (Markowitz) y &ldquo;The Capital Asset Pricing Model&rdquo; (CAPM).</li>
+<li><em>Lectura opcional:</em> &ldquo;A Random Walk Down Wall Street&rdquo; (Burton Malkiel) sobre la eficiencia del mercado y la importancia de la Asset Allocation.</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Explica la diferencia fundamental entre el &ldquo;Riesgo Sistemático&rdquo; y el &ldquo;Riesgo No Sistemático&rdquo;. ¿Por qué el mercado financiero NO recompensa (no paga una prima de riesgo) a un inversor por asumir Riesgo No Sistemático?</li>
+<li>Describe cómo el &ldquo;Wealth Management&rdquo; para un cliente multimillonario difiere de un fondo de &ldquo;Asset Management&rdquo; de BlackRock que cotiza en la bolsa para millones de clientes. ¿Por qué el Wealth Management cobra más comisiones?</li>
+</ol>
+<p><strong>C. Ejercicio Práctico a entregar:</strong>
+Eres un Wealth Manager evaluando dos fondos de inversión para un cliente:</p>
+<ul>
+<li><strong>Fondo Alfa:</strong> Retorno = 12%. Volatilidad (<span class="arithmatex">\(\sigma\)</span>) = 15%.</li>
+<li><strong>Fondo Beta:</strong> Retorno = 8%. Volatilidad (<span class="arithmatex">\(\sigma\)</span>) = 5%.</li>
+<li>La Tasa Libre de Riesgo (<span class="arithmatex">\(R_f\)</span>) actual en el mercado es del <strong>3%</strong>.</li>
+</ul>
+<p>Contesta:</p>
+<ol>
+<li>Calcula el <strong>Ratio de Sharpe</strong> para ambos fondos: <span class="arithmatex">\((R_p - R_f) / \sigma_p\)</span>.</li>
+<li>Aunque el Fondo Alfa rinde más (12% vs 8%), ¿qué fondo es matemáticamente superior en términos de rentabilidad ajustada por riesgo? Justifica.</li>
+<li>Si el cliente ultra conservador te dice &ldquo;Quiero el fondo que rinde 12% porque necesito más dinero&rdquo;, ¿qué contraargumento basado en el Ratio de Sharpe y la Teoría de Markowitz le das para convencerlo de que rentabilidad absoluta no es la métrica correcta?</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Ratio de Sharpe de ambos fondos</strong></p>
+<div class="arithmatex">\[S = \frac{R_p - R_f}{\sigma_p}\]</div>
+<p><em>Fondo Alfa:</em></p>
+<div class="arithmatex">\[S_{Alfa} = \frac{12\% - 3\%}{15\%} = \frac{9}{15} = \mathbf{0.60}\]</div>
+<p><em>Fondo Beta:</em></p>
+<div class="arithmatex">\[S_{Beta} = \frac{8\% - 3\%}{5\%} = \frac{5}{5} = \mathbf{1.00}\]</div>
+<p><strong>2. ¿Cuál es matemáticamente superior?</strong></p>
+<p><strong>El Fondo Beta, con claridad.</strong> Su Sharpe de 1.00 supera en 67 % al 0.60 de Alfa.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Fondo Alfa</th>
+<th>Fondo Beta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Retorno</td>
+<td>12 %</td>
+<td>8 %</td>
+</tr>
+<tr>
+<td>Volatilidad</td>
+<td>15 %</td>
+<td>5 %</td>
+</tr>
+<tr>
+<td>Exceso sobre <span class="arithmatex">\(R_f\)</span></td>
+<td>9 %</td>
+<td>5 %</td>
+</tr>
+<tr>
+<td><strong>Sharpe</strong></td>
+<td><strong>0.60</strong></td>
+<td><strong>1.00</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>El Sharpe mide <strong>cuánto retorno por encima del activo libre de riesgo se obtiene
+por cada unidad de riesgo asumida</strong>. Beta entrega <span class="arithmatex">\(\$1.00\)</span> de exceso de retorno
+por cada punto de volatilidad; Alfa solo <span class="arithmatex">\(\$0.60\)</span>.</p>
+<p>Alfa rinde más en términos absolutos, pero <strong>paga con creces por ese retorno</strong>:
+triplica la volatilidad para conseguir apenas 4 puntos porcentuales más.</p>
+<p><strong>3. El contraargumento para el cliente</strong></p>
+<p>Aquí está el argumento decisivo, y no es retórico sino aritmético:</p>
+<blockquote>
+<p><em>&ldquo;Si lo que le preocupa es el retorno, puedo darle <strong>más del 12 % asumiendo
+exactamente el mismo riesgo</strong> que el Fondo Alfa. Y lo hago con el Fondo Beta.&rdquo;</em></p>
+</blockquote>
+<p><strong>La Línea de Asignación de Capital (CAL).</strong> Si el cliente tolera una volatilidad
+del 15 %, se invierte en el Fondo Beta <strong>apalancado 3 veces</strong> (con <span class="arithmatex">\(\$1\)</span> propio y
+<span class="arithmatex">\(\$2\)</span> prestados a la tasa libre de riesgo del 3 %):</p>
+<div class="arithmatex">\[\sigma_{cartera} = 3 \times 5\% = 15\% \quad (\text{idéntico a Alfa})\]</div>
+<div class="arithmatex">\[R_{cartera} = 3 \times 8\% - 2 \times 3\% = 24\% - 6\% = \mathbf{18\%}\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Con volatilidad del 15 %</th>
+<th>Retorno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fondo Alfa</td>
+<td>12 %</td>
+</tr>
+<tr>
+<td><strong>Fondo Beta apalancado 3×</strong></td>
+<td><strong>18 %</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>+600 puntos básicos</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Comprobación con la ecuación de la CAL:</p>
+<div class="arithmatex">\[R = R_f + S \times \sigma\]</div>
+<div class="arithmatex">\[\text{Alfa:} \quad 3\% + 0.60 \times 15\% = 12\% \quad ✓\]</div>
+<div class="arithmatex">\[\text{Beta:} \quad 3\% + 1.00 \times 15\% = 18\% \quad ✓\]</div>
+<p><strong>La conclusión que hay que transmitirle al cliente:</strong> el retorno absoluto no es
+la métrica correcta porque <strong>el nivel de riesgo se elige por separado</strong> —vía
+apalancamiento o vía mezcla con activo libre de riesgo—. Lo único que no se puede
+fabricar es la <strong>eficiencia</strong> del gestor, y eso es justamente lo que mide el
+Sharpe. Se elige primero el fondo con mayor Sharpe, y <em>después</em> se ajusta el
+riesgo a la tolerancia del cliente.</p>
+<p>Y para un cliente <strong>ultra conservador</strong> hay una alternativa sin apalancamiento:
+mezclar Beta con el activo libre de riesgo. Un 60 % en Beta y 40 % en letras da
+<span class="arithmatex">\(\sigma = 3\%\)</span> y retorno <span class="arithmatex">\(0.6(8) + 0.4(3) = 6\%\)</span> — <strong>la mitad de la volatilidad
+de Alfa</strong> con un retorno digno.</p>
+<div class="admonition warning">
+<p class="admonition-title">Los límites del Sharpe (y la lección de LTCM)</p>
+<p>El propio caso de esta semana muestra por qué el ratio no basta. <strong>LTCM
+reportaba un Sharpe histórico de 4.0</strong> justo antes de perder el 90 % de su
+capital. Las limitaciones:</p>
+<ul>
+<li><strong>Asume normalidad.</strong> El Sharpe usa <span class="arithmatex">\(\sigma\)</span>, que no distingue entre
+  volatilidad al alza y a la baja, y subestima el riesgo cuando hay colas
+  gordas o asimetría negativa.</li>
+<li><strong>Es histórico y retrospectivo.</strong> Estrategias que venden riesgo de cola
+  —vender opciones, arbitrajes apalancados— muestran Sharpes altísimos
+  durante años hasta el día en que estallan.</li>
+<li><strong>Ignora la iliquidez.</strong> Un activo que no cotiza a diario parece poco
+  volátil simplemente porque no se marca a mercado.</li>
+<li><strong>El apalancamiento tiene límites reales.</strong> El ejemplo del 3× asume que se
+  puede pedir prestado a <span class="arithmatex">\(R_f\)</span> ilimitadamente. En una crisis el crédito
+  desaparece y llegan las llamadas de margen — precisamente lo que mató a LTCM.</li>
+</ul>
+<p>Por eso se complementa con el <strong>ratio de Sortino</strong> (que solo penaliza la
+volatilidad a la baja), el <strong>máximo drawdown</strong> y pruebas de estrés.</p>
+</div>
+</details>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

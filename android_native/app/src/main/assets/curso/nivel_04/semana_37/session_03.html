@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 37 · Sesión 3: Aplicación Práctica</h1>
+<h2>5. Ejercicio Práctico: El DCF de &ldquo;CloudCorp&rdquo; en Excel</h2>
+<ul>
+<li><strong>Datos de CloudCorp (Proyectados a 5 años):</strong></li>
+<li>WACC: 10%</li>
+<li>Suma del Valor Presente de los FCFF de los años 1 al 5: <strong>$150 Millones</strong></li>
+<li>FCFF del Año 5: <strong>$30 Millones</strong></li>
+<li>Tasa de crecimiento perpetuo (<span class="arithmatex">\(g\)</span>): <strong>2%</strong></li>
+<li>Deuda Total: <strong>$50 Millones</strong></li>
+<li>Efectivo: <strong>$10 Millones</strong></li>
+<li>Número de Acciones: <strong>10 Millones</strong></li>
+</ul>
+<p><strong>Modelaje en Excel paso a paso:</strong></p>
+<p><strong>Paso 1: Cálculo del Valor Terminal (TV) al final del Año 5</strong></p>
+<ul>
+<li><span class="arithmatex">\(FCFF_{Año6} = 30 \times (1 + 0.02) = 30.6\)</span></li>
+<li><span class="arithmatex">\(TV = \frac{30.6}{0.10 - 0.02} = \frac{30.6}{0.08} = \mathbf{\$382.5 \text{ Millones}}\)</span></li>
+</ul>
+<p><strong>Paso 2: Traer el Valor Terminal a Valor Presente (Año 0)</strong></p>
+<ul>
+<li>El TV ocurre en el Año 5, así que debe descontarse 5 años al WACC.</li>
+<li><span class="arithmatex">\(VP_{TV} = \frac{382.5}{(1.10)^5} = \frac{382.5}{1.6105} = \mathbf{\$237.5 \text{ Millones}}\)</span></li>
+</ul>
+<p><strong>Paso 3: Calcular el Enterprise Value (EV)</strong></p>
+<ul>
+<li><span class="arithmatex">\(EV = VP_{FCFFs} (150) + VP_{TV} (237.5) = \mathbf{\$387.5 \text{ Millones}}\)</span></li>
+</ul>
+<p><strong>Paso 4: El Puente al Equity Value</strong></p>
+<ul>
+<li>Deuda Neta = Deuda (50) - Efectivo (10) = $40 Millones.</li>
+<li>Equity Value = EV (387.5) - Deuda Neta (40) = <strong>$347.5 \text{ Millones}}</strong></li>
+</ul>
+<p><strong>Paso 5: Precio por Acción</strong></p>
+<ul>
+<li>Target Price = Equity Value / Acciones = $347.5M / 10 Millones = <strong>$34.75 por acción</strong>.</li>
+</ul>
+<p><em>(Si la acción hoy cotiza en la bolsa a $25, tu recomendación de inversión es <strong>COMPRAR</strong>, porque el valor intrínseco es 39% superior al precio de mercado).</em></p>
+<h2>Plantilla de Excel</h2>
+<div class="admonition abstract">
+<p class="admonition-title">Descarga: modelo DCF con sensibilidad</p>
+<p><strong><a href="../../assets/plantillas/dcf_wacc.xlsx">📊 dcf_wacc.xlsx</a></strong></p>
+<p>La hoja <strong>DCF</strong> monta el modelo completo: flujos explícitos, valor terminal por Gordon,
+puente de Enterprise Value a precio por acción, y el <strong>peso del valor terminal sobre el EV</strong>
+como señal de alarma.</p>
+<p>La hoja <strong>Sensibilidad</strong> es una matriz WACC × g de 36 celdas, cada una recalculando el DCF
+entero. Es la forma profesional de presentar una valuación: <strong>un rango, no un número</strong>.</p>
+<p>Con los datos de LogiTrans reproduce la solución de esta semana: EV <strong>623,94</strong>,
+Equity <strong>583,94</strong> y <strong>$116,79 por acción</strong> (con el valor terminal pesando el 77 %).</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

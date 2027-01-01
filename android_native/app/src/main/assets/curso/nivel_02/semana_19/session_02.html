@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 19 · Sesión 2: Profundización</h1>
+<h2>4. Tablas Dinámicas (Pivot Tables): El Analista de Datos</h2>
+<p>A veces, el CFO te entrega un Excel con 50,000 filas de transacciones de ventas (fecha, vendedor, producto, monto). Es imposible leer eso. Las Tablas Dinámicas resumen millones de datos en 5 segundos.</p>
+<ul>
+<li><strong>Cómo funciona:</strong> Arrastras y sueltas. Pones &ldquo;Vendedor&rdquo; en Filas, &ldquo;Mes&rdquo; en Columnas y &ldquo;Monto&rdquo; en Valores. Mágicamente verás una matriz resumida que te dice exactamente cuánto vendió cada persona por mes.</li>
+<li><strong>Uso en Modelación:</strong> Extraes los resultados anuales de la Tabla Dinámica (Ej. Total Ventas 2019, 2020, 2021) y debes usar un CORTAR (Slicer) para conectarlas a tu dashboard.</li>
+</ul>
+<hr />
+<h2>5. El Rey del Modelo: Configuración de Escenarios</h2>
+<p>Hasta ahora, tus modelos tenían un solo &ldquo;Supuesto Base&rdquo;. En finanzas, esto es inaceptable. El Banco Central, el equipo de ventas y la economía son inciertos. Debemos crear 3 escenarios:</p>
+<ol>
+<li><strong>Escenario Base (Expected):</strong> Lo que racionalmente creemos que va a pasar.</li>
+<li><strong>Escenario Optimista (Upside / Bull):</strong> Todo sale bien. Ventas altas, costos bajos, tasas de interés bajas.</li>
+<li><strong>Escenario Pesimista (Downside / Bear):</strong> Lo peor. Pérdida de clientes, inflación alta, costos de petróleo disparados.</li>
+</ol>
+<p><strong>La Herramienta &ldquo;ELEGIR&rdquo; (CHOOSE):</strong>
+En Excel, la forma más limpia de cambiar de escenarios sin que el modelo colapse (sin usar macros complejas) es creando un &ldquo;Switch&rdquo; con la función ELEGIR. </p>
+<ul>
+<li><em>Fórmula:</em> <code>=ELEGIR(index_num; valor1; valor2; valor3)</code></li>
+<li><em>Lógica:</em> Creas una celda llamada &ldquo;Selector de Escenario&rdquo; (donde validas que solo se pueda escribir 1, 2 o 3). </li>
+<li>Si escribe 1 -&gt; La celda jala el supuesto Base.</li>
+<li>Si escribe 2 -&gt; La celda jala el supuesto Optimista.</li>
+<li>Si escribe 3 -&gt; La celda jala el supuesto Pesimista.</li>
+<li>Todo tu P&amp;L referenciará a esa celda. Cambias el 1 a un 3, y tu Utilidad Neta cambiará de ying a yang instantáneamente.</li>
+</ul>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

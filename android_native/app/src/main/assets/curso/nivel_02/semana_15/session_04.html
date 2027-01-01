@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 15 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: El colapso de Long-Term Capital Management (LTCM)</h2>
+<p><em>Eres un regulador financiero en 1998. LTCM es un Hedge Fund gestionado por dos Premiados economistas ganadores del Nobel (Robert Merton y Myron Scholes). Utilizan modelos matemáticos supremamente complejos basados en la <strong>Distribución Normal</strong>.</em></p>
+<p>Su modelo decía: &ldquo;Los retornos de los bonos rusos y americanos siguen una campana de Gauss. Para que perdamos todo nuestro capital, tendría que ocurrir un evento de 10 desviaciones estándar (sigma), algo que estadísticamente ocurre una vez cada <span class="arithmatex">\(10^{24}\)</span> años. Es matemáticamente imposible quebrar nuestro fondo&rdquo;.</p>
+<p><strong>La Realidad y el Error de la Normalidad:</strong>
+En agosto de 1998, Rusia suspende el pago de su deuda soberana de forma inesperada ( un Cisne Negro). Los mercados se congelaron por pánico. El evento de pánico fue de &ldquo;10 sigmas&rdquo;, una probabilidad &ldquo;imposible&rdquo; en teoría, pero que en los mercados financieros ocurre cada 10 o 15 años debido a la interconexión emocional de los humanos (pánico).</p>
+<p><strong>Lección para tu modelado en Excel (Semana futura):</strong> La Distribución Normal es fantástica para modelar el 95% de los días bursátiles comunes. Pero los analistas de riesgo modernos usan la <strong>Distribución T-Student</strong> o Simulaciones Monte Carlo para capturar los eventos extremos (las &ldquo;Colas Gordas&rdquo;), porque asumir que el mundo comercial es perfecto y simétrico causó la mayor quiebra de un hedge fund de la historia (LTCM fue rescatado por la Reserva Federal).</p>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 15</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li><em>Estadística para Administración y Economía</em> (Anderson, Sweeney, Williams). Capítulos 5 y 6 (Probabilidad y Distribuciones de Probabilidad).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Explica con tus propias palabras por qué el modelo de Distribución Normal es engañoso en la valoración del &ldquo;Riesgo de Cola&rdquo; (Tail Risk) en los mercados financieros gubernamentales y bancarios.</li>
+<li>Da un ejemplo práctico en el área de seguros donde se debería utilizar una distribución Binomial y donde se debería utilizar una de Poisson.</li>
+</ol>
+<p><strong>C. Ejercicio Matemático a entregar:</strong></p>
+<ol>
+<li><strong>Binomial:</strong> Un fondo de capital de riesgo (Venture Capital) invierte en 5 startups idénticas. La probabilidad histórica de éxito de una startup (salida a bolsa) es del 20%. ¿Cuál es la probabilidad de que el fondo tenga <strong>exactamente 2</strong> startups exitosas y 3 fracasos? (Muestra la fórmula y despeje).</li>
+<li><strong>Normal y VaR:</strong> Las acciones de Amazon tienen un retorno diario esperado (<span class="arithmatex">\(\mu\)</span>) del 0.05% y una desviación estándar diaria (<span class="arithmatex">\(\sigma\)</span>) del 2%. 
+   a) Calcula la puntuación Z (Z-score) para un retorno diario de -3.95%.
+   b) Usando cualquier tabla Z de internet o Excel (función <code>=DISTR.NORM.N(-3.95%; 0.05%; 2%; VERDADERO)</code>), ¿Cuál es la probabilidad de que un día cualquiera Amazon pierda más del 3.95% de su valor?</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Distribución Binomial — el fondo de Venture Capital</strong></p>
+<p>Se cumplen los supuestos binomiales: 5 ensayos independientes e idénticos, dos
+resultados posibles (éxito/fracaso) y probabilidad constante.</p>
+<p>Parámetros: <span class="arithmatex">\(n = 5\)</span>, <span class="arithmatex">\(k = 2\)</span>, <span class="arithmatex">\(p = 0.20\)</span>, <span class="arithmatex">\(q = 1-p = 0.80\)</span></p>
+<div class="arithmatex">\[P(X=k) = \binom{n}{k} p^k q^{n-k}\]</div>
+<div class="arithmatex">\[\binom{5}{2} = \frac{5!}{2!\,3!} = \frac{120}{2 \times 6} = 10\]</div>
+<div class="arithmatex">\[P(X=2) = 10 \times (0.20)^2 \times (0.80)^3 = 10 \times 0.04 \times 0.512\]</div>
+<div class="arithmatex">\[P(X=2) = 0.2048 = \mathbf{20.48\%}\]</div>
+<p>En Excel: <code>=DISTR.BINOM.N(2; 5; 0.2; FALSO)</code>.</p>
+<p><em>Contexto:</em> el número <strong>esperado</strong> de éxitos es <span class="arithmatex">\(E[X] = np = 5 \times 0.2 = 1\)</span>.
+Que salgan exactamente 2 es mejor que el promedio, y ocurre en 1 de cada 5
+fondos. Vale la pena notar que <span class="arithmatex">\(P(X=0) = 0.8^5 = 32.8\%\)</span>: <strong>un tercio de los
+fondos con esta estrategia no acierta ni una sola vez</strong>. De ahí que el capital
+de riesgo exija retornos enormes en los aciertos — tienen que pagar por todos
+los fracasos.</p>
+<p><strong>2. Distribución Normal y VaR</strong></p>
+<p><em>a) Puntuación Z:</em></p>
+<div class="arithmatex">\[Z = \frac{x - \mu}{\sigma} = \frac{-3.95\% - 0.05\%}{2\%} = \frac{-4.00\%}{2\%} = \mathbf{-2.00}\]</div>
+<p>La caída de 3.95 % está <strong>exactamente 2 desviaciones estándar por debajo</strong> del
+retorno esperado.</p>
+<p><em>b) Probabilidad de perder más de 3.95 % en un día:</em></p>
+<div class="arithmatex">\[P(Z &lt; -2.00) = 0.02275 = \mathbf{2.28\%}\]</div>
+<p><strong>Interpretación:</strong> hay un 2.28 % de probabilidad de que Amazon caiga más de
+3.95 % en un día cualquiera. Con ~252 días hábiles al año, eso son
+<span class="arithmatex">\(252 \times 0.0228 \approx\)</span> <strong>6 días al año</strong>.</p>
+<p>Leído al revés, esto <strong>es</strong> un Value at Risk: con 97.72 % de confianza, la
+pérdida diaria no superará el 3.95 %. Es exactamente la herramienta que
+formalizarás en la Semana 32.</p>
+<div class="admonition warning">
+<p class="admonition-title">El supuesto que mata: las colas gordas</p>
+<p>Este cálculo asume que los retornos son <strong>normales</strong>, y los retornos
+bursátiles reales <strong>no lo son</strong>. Las crisis producen movimientos de 5, 8 o
+10 desviaciones estándar con una frecuencia muchísimo mayor que la que
+predice la campana de Gauss.</p>
+<p>Bajo normalidad, un evento de <span class="arithmatex">\(-10\sigma\)</span> debería ocurrir aproximadamente
+una vez cada <span class="arithmatex">\(10^{21}\)</span> años. En octubre de 1987 el Dow Jones cayó más de
+20 desviaciones estándar en un solo día.</p>
+<p>Por eso el VaR normal <strong>subestima sistemáticamente el riesgo de cola</strong>, y
+por eso Basilea III exige complementarlo con <em>Expected Shortfall</em> (CVaR) y
+pruebas de estrés (Semanas 32 y 34).</p>
+</div>
+</details>
+<hr />
+<p><em>¡Felicidades por completar la Semana 15! Hoy has dado tu primer paso serio en el modelado del riesgo cuantitativo. En la Semana 16 cerraremos el bloque de estadística con <strong>Inferencia Estadística, Pruebas de Hipótesis y Regresión Lineal</strong> para descubrir cómo se predicen las ventas de una empresa en base a variables externas.</em></p>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

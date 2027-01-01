@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 28 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: La ruina del &ldquo;Carry Trade&rdquo; en 2008</h2>
+<p><em>Eres un analista en un Hedge Fund. Te das cuenta de que en Japón las tasas de interés estaban en 0%, mientras que en EE. UU. los bonos del tesoro pagaban 5% anual.</em></p>
+<p>Ideas una estrategia &ldquo;supuestamente sin riesgo&rdquo; llamada <strong>Carry Trade</strong>: 
+Pides prestados $100 Millones de Yenes Japoneses al 0.5%. Conviertes los Yenes a Dólares (Forex). Compras Bonos del Tesoro de USA al 5% anul. 
+<em>Situación ideal:</em> Pagas 0.5% de interés en Japón y ganas 5% en USA. Ganancias de 4.5% millonarias &ldquo;gratis&rdquo; (apalancados por la deuda en Yenes).</p>
+<p><strong>El Efecto Dominó (Black Swan de 2008):</strong>
+La crisis de Lehman Brothers hace pánico global. Los inversores entran en modo &ldquo;Risk Off&rdquo; (aversionar el riesgo) y venden todo lo estadounidense para refugiarse. Deben devolver los Yenes prestados. La demanda masiva de Yenes hace que la moneda Japonesa se <strong>aprecíe bruscamente</strong> un 20% frente al Dólar. </p>
+<p><strong>La Matemática de la Ruina:</strong>
+Ahora tus Dólares valen 20% menos en Yenes. Cuando intentas devolver el préstamo yen Japonés, la pérdida cambiaria del 20% aniquila la ganancia del 4.5% de los bonos. Pierdes el 15% de tu capital en días. Los mercados no entienden de reservas internacionales; un movimiento repentino en el mercado de divisas (Forex) puede destruir billones de dólares más rápido de lo que la macro fundamental se mueve.</p>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 28</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li><em>Fundamentos de Finanzas Corporativas</em> (Ross, Westerfield, Jordan) – Capítulos 7 (Mercados de Renta Variable) y 8 (Valuación de Bonos).</li>
+<li>Repasa el impacto de las subidas de tasas en la banca y los bonos, visto en la Semana 6 (Política Monetaria).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Si la Reserva Federal anuncia una política de recorte de tasas de interés (bajan las tasas del 5% al 2%), ¿qué le ocurriría matemáticamente al precio de un bono del tesoro a 10 años que pagaba un cupón fijo del 5%?</li>
+<li>En tiempos de guerra geopolítica o pandemia, ¿qué suele ocurrir con el riesgo fiscal y el tipo de cambio de emerging markets respecto a la &ldquo;Renta Fija Refugio&rdquo; (el dólar / bonos del tesoro de EE.UU.)?</li>
+</ol>
+<p><strong>C. Ejercicio Práctico a entregar:</strong></p>
+<ol>
+<li><strong>Renta Variable:</strong> Si la empresa &ldquo;TechGlobal&rdquo; tiene 50 millones de acciones en circulación y cada acción cotiza a $120 en bolsa. Su Utilidad Neta fue de $200 millones. Calcula su Market Cap (Capitalización de mercado) y su Ratio P/E (Precio / Utilidad por acción, EPS). ¿Qué significa este P/E para el mercado?</li>
+<li><strong>Renta Fija:</strong> Tienes un bono corporativo con valor nominal de $10,000 que vence en exactamente 1 año y paga un cupón final del 8% ($10,800 en total al vencimiento). La inflación y la crisis han hecho que los inversores exijan un rendimiento de mercado (YTM) del 12% para comprar bonos de tu empresa. ¿A qué precio máximo un inversor estará dispuesto a comprarte el bono en el mercado secundario hoy? (Usa la fórmula de Valor Presente).</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Renta Variable — &ldquo;TechGlobal&rdquo;</strong></p>
+<p><em>Capitalización de mercado:</em></p>
+<div class="arithmatex">\[\text{Market Cap} = \text{Acciones} \times \text{Precio} = 50{,}000{,}000 \times \$120\]</div>
+<div class="arithmatex">\[\mathbf{= \$6{,}000 \text{ millones}}\]</div>
+<p><em>Utilidad por acción (EPS):</em></p>
+<div class="arithmatex">\[EPS = \frac{\text{Utilidad Neta}}{\text{Acciones}} = \frac{200{,}000{,}000}{50{,}000{,}000} = \mathbf{\$4.00}\]</div>
+<p><em>Ratio Precio / Utilidad:</em></p>
+<div class="arithmatex">\[P/E = \frac{\text{Precio}}{EPS} = \frac{120}{4} = \mathbf{30\times}\]</div>
+<p><strong>Qué significa un P/E de 30:</strong></p>
+<ul>
+<li><strong>Lectura literal:</strong> el mercado paga <span class="arithmatex">\(\$30\)</span> por cada <span class="arithmatex">\(\$1\)</span> de utilidad anual.</li>
+<li><strong>Lectura de plazo:</strong> a utilidades constantes, se necesitarían <strong>30 años</strong> para
+  recuperar la inversión vía beneficios.</li>
+<li><strong>Lectura de rendimiento:</strong> el <em>earnings yield</em> inverso es
+  <span class="arithmatex">\(1/30 = 3.33\%\)</span> anual.</li>
+</ul>
+<p><strong>Lo que realmente comunica: expectativas de crecimiento.</strong> Nadie paga 30 años de
+utilidades por una empresa estancada. Un P/E de 30 dice que el mercado espera que
+esas utilidades <strong>crezcan sustancialmente</strong>. Como referencia, el S&amp;P 500 promedia
+históricamente un P/E de 15-20; las tecnológicas en expansión cotizan a 30-50;
+las utilities maduras, a 10-15.</p>
+<p>El P/E alto es un arma de doble filo: si TechGlobal decepciona en su próximo
+reporte, no solo caen las utilidades — el múltiplo también se comprime. <strong>Los dos
+factores se multiplican a la baja</strong>, y por eso las acciones de alto P/E caen tan
+violentamente ante una mala noticia.</p>
+<p><strong>2. Renta Fija — el bono corporativo</strong></p>
+<p>Solo hay un flujo: <span class="arithmatex">\(\$10{,}800\)</span> dentro de un año (principal + cupón del 8 %).
+Se descuenta al rendimiento que el mercado exige <strong>hoy</strong>:</p>
+<div class="arithmatex">\[P = \frac{VF}{1 + YTM} = \frac{10{,}800}{1.12}\]</div>
+<div class="arithmatex">\[\mathbf{P = \$9{,}642.86}\]</div>
+<p><strong>El bono cotiza con descuento</strong>: vale <span class="arithmatex">\(\$9{,}642.86\)</span> frente a un nominal de
+<span class="arithmatex">\(\$10{,}000\)</span>, una pérdida de <strong><span class="arithmatex">\(\$357.14\)</span> (−3.57 %)</strong> para quien lo tenga en cartera.</p>
+<p>La razón es el desajuste entre el cupón y la tasa de mercado. El bono está
+contractualmente obligado a pagar solo 8 %, pero los inversionistas ahora
+consiguen 12 % en otra parte. <strong>El cupón es fijo; lo único que puede ajustarse es
+el precio.</strong> Al bajar a <span class="arithmatex">\(\$9{,}642.86\)</span>, el comprador obtiene su 12 %:
+<span class="arithmatex">\((10{,}800 - 9{,}642.86)/9{,}642.86 = 12\%\)</span> ✓</p>
+<div class="admonition tip">
+<p class="admonition-title">La relación inversa precio-tasa</p>
+<p>Es el principio más importante de la renta fija:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Precio del bono</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cupón <span class="arithmatex">\(&gt;\)</span> YTM</td>
+<td>Cotiza <strong>con prima</strong> (sobre par)</td>
+</tr>
+<tr>
+<td>Cupón <span class="arithmatex">\(=\)</span> YTM</td>
+<td>Cotiza <strong>a la par</strong></td>
+</tr>
+<tr>
+<td>Cupón <span class="arithmatex">\(&lt;\)</span> YTM</td>
+<td>Cotiza <strong>con descuento</strong> ← este caso</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aquí la pérdida fue de solo 3.57 % porque el bono vence en <strong>un año</strong>. Si
+venciera en 10 años, la misma subida de tasas provocaría una caída de precio
+cercana al <strong>22 %</strong>. Esa sensibilidad se mide con la <strong>duración</strong>, y explica
+por qué los fondos de bonos de largo plazo sufrieron pérdidas de dos dígitos
+en los ciclos de alza de tasas.</p>
+<p>Y ojo con el nombre: la renta fija se llama así porque el <em>cupón</em> es fijo,
+<strong>no porque el precio lo sea</strong>.</p>
+</div>
+</details>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

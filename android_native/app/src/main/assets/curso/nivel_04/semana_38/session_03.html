@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 38 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: El múltiplo de &ldquo;AutoCorp&rdquo;</h2>
+<p>Tienes dos empresas de fabricación de autos:</p>
+<ul>
+<li><strong>AutoCorp USA:</strong> Mucho apalancamiento financiero. Muy poco efectivo en caja.</li>
+<li><strong>AutoCorp Mexico:</strong> No tiene deuda, opera con todo efectivo.</li>
+</ul>
+<p>Ambas empresas cotizan en bolsa a $500 Millones (Market Cap). ¿Cuál es más cara?</p>
+<p><strong>Análisis con Market Cap (P/E):</strong> 
+Si miras solo las acciones, ambas valen $500M. Alias, parecen iguales. Pero AutoCorp USA tiene $1,000 Millones en deuda, y AutoCorp Mexico tiene $0 deuda y $200M de efectivo.</p>
+<p><strong>Cálculo del Enterprise Value (EV):</strong></p>
+<ul>
+<li><span class="arithmatex">\(EV_{USA} = \$500 \text{ (Market Cap)} + \$1,000 \text{ (Deuda)} - \$0 \text{ (Cash)} = \mathbf{\$1,500 \text{ Millones}}\)</span></li>
+<li><span class="arithmatex">\(EV_{Mexico} = \$500 \text{ (Market Cap)} + \$0 \text{ (Deuda)} - \$200 \text{ (Cash)} = \mathbf{\$300 \text{ Millones}}\)</span></li>
+</ul>
+<p><strong>Veredicto Financiero:</strong> 
+Si comparas solo acciones (P/E), parecen iguales. Pero si calculas el <strong>EV/EBITDA</strong>, AutoCorp USA es matemáticamente <strong>5 veces más cara</strong> que AutoCorp Mexico. Un analista junior se dejaría engañar por el Market Cap idéntico, pero el analista senior usa EV/EBITDA y ve que AutoCorp Mexico es una gangosa inmobiliaria perfecta.</p>
+<hr />
+<h2>Ejercicio: construir una tabla de comparables desde cero</h2>
+<p>La valuación relativa parece fácil y es donde más se hace trampa. Vamos paso a paso con una
+tabla real.</p>
+<p><strong>Empresa objetivo — &ldquo;RetailPlus&rdquo;:</strong> Ventas 2,000 · EBITDA 300 · Utilidad neta 120 · Deuda 500 ·
+Caja 100 · 50 M de acciones · Precio $18.</p>
+<p><strong>Paso 1 — Calcular sus propias métricas</strong></p>
+<div class="arithmatex">\[\text{Market Cap} = 50 \times 18 = \$900\text{M}\]</div>
+<div class="arithmatex">\[\text{Deuda neta} = 500 - 100 = \$400\text{M}\]</div>
+<div class="arithmatex">\[EV = 900 + 400 = \$1{,}300\text{M}\]</div>
+<div class="arithmatex">\[EV/EBITDA = \frac{1{,}300}{300} = 4.33\times \qquad P/E = \frac{900}{120} = 7.5\times\]</div>
+<p><strong>Paso 2 — La tabla de comparables</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Empresa</th>
+<th>EV/EBITDA</th>
+<th>P/E</th>
+<th>Margen EBITDA</th>
+<th>Crecimiento</th>
+<th>Deuda/EBITDA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comp A</td>
+<td>6.2×</td>
+<td>12.1×</td>
+<td>14 %</td>
+<td>5 %</td>
+<td>2.1×</td>
+</tr>
+<tr>
+<td>Comp B</td>
+<td>7.8×</td>
+<td>15.4×</td>
+<td>18 %</td>
+<td>9 %</td>
+<td>1.4×</td>
+</tr>
+<tr>
+<td>Comp C</td>
+<td>5.1×</td>
+<td>9.8×</td>
+<td>11 %</td>
+<td>2 %</td>
+<td>3.2×</td>
+</tr>
+<tr>
+<td>Comp D</td>
+<td>6.9×</td>
+<td>13.5×</td>
+<td>16 %</td>
+<td>7 %</td>
+<td>1.8×</td>
+</tr>
+<tr>
+<td><strong>Mediana</strong></td>
+<td><strong>6.55×</strong></td>
+<td><strong>12.8×</strong></td>
+<td><strong>15 %</strong></td>
+<td><strong>6 %</strong></td>
+<td><strong>1.95×</strong></td>
+</tr>
+<tr>
+<td><strong>RetailPlus</strong></td>
+<td><strong>4.33×</strong></td>
+<td><strong>7.5×</strong></td>
+<td><strong>15 %</strong></td>
+<td><strong>4 %</strong></td>
+<td><strong>1.33×</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Paso 3 — La valuación implícita</strong></p>
+<div class="arithmatex">\[EV_{implícito} = 6.55 \times 300 = \$1{,}965\text{M}\]</div>
+<div class="arithmatex">\[\text{Equity} = 1{,}965 - 400 = \$1{,}565\text{M} \quad \Rightarrow \quad \frac{1{,}565}{50} = \mathbf{\$31.30/acción}\]</div>
+<p>Frente a los <span class="arithmatex">\(\$18\)</span> del mercado: <strong>+74 % de potencial</strong>.</p>
+<p><strong>Paso 4 — La pregunta que hay que hacerse antes de comprar</strong></p>
+<p>Un descuento del 34 % frente a la mediana del sector es enorme. <strong>¿Por qué existe?</strong> Tres
+posibilidades, y solo una es una oportunidad:</p>
+<ol>
+<li><strong>El mercado se equivoca</strong> → oportunidad real de valor.</li>
+<li><strong>RetailPlus es peor de lo que muestran estas métricas</strong> → descuento justificado.</li>
+<li><strong>La tabla está mal construida</strong> → el análisis no vale nada.</li>
+</ol>
+<p>Los datos apuntan en direcciones mixtas: su margen EBITDA (15 %) está <strong>en la mediana</strong>, y su
+apalancamiento (1,33×) es <strong>el mejor del grupo</strong>. Pero su crecimiento (4 %) está <strong>por debajo</strong>
+de la mediana del 6 %.</p>
+<p>Un menor crecimiento justifica un menor múltiplo, pero <strong>no un 34 % de descuento</strong>. Aquí es
+donde el analista tiene que ir a las notas y buscar qué falta: ¿litigios pendientes?
+¿concentración en un cliente? ¿un accionista de control con mala reputación? ¿arrendamientos
+fuera de balance que inflarían la deuda real?</p>
+<div class="admonition danger">
+<p class="admonition-title">Los cinco errores que invalidan una tabla de comparables</p>
+<ol>
+<li><strong>Mezclar EV con métricas de equity.</strong> El EV incluye la deuda, así que se compara con
+   métricas <strong>antes de intereses</strong>: EBITDA, EBIT, ventas. El P/E, en cambio, es de equity y
+   va contra la utilidad neta. <strong><code>EV/Utilidad neta</code> no significa nada.</strong></li>
+<li><strong>Mezclar períodos.</strong> Todos los múltiplos deben ser del mismo año fiscal y de la misma
+   naturaleza: todos <em>forward</em> (NTM) o todos <em>trailing</em> (LTM). Comparar un forward contra un
+   trailing en un sector cíclico produce el error del caso petrolero de esta semana.</li>
+<li><strong>Elegir &ldquo;comparables&rdquo; que no lo son.</strong> Deben coincidir en sector, tamaño, geografía,
+   crecimiento y modelo de negocio. Comparar una cadena de descuento con una de lujo, o una
+   empresa de un mercado emergente con una estadounidense, no es análisis.</li>
+<li><strong>Usar la media en vez de la mediana.</strong> Un solo comparable con P/E de 80 destruye el
+   promedio.</li>
+<li><strong>No ajustar la deuda por arrendamientos.</strong> Bajo NIIF 16 los arrendamientos van al
+   balance, pero si comparas empresas bajo normas distintas, unas tendrán deuda que otras
+   ocultan. Ajusta antes de comparar.</li>
+</ol>
+</div>
+<hr />
+<h2>Qué múltiplo usar en cada situación</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Múltiplo</th>
+<th>Úsalo cuando</th>
+<th>Evítalo cuando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EV/EBITDA</strong></td>
+<td>Comparar empresas con distinto apalancamiento; el estándar en M&amp;A</td>
+<td>La intensidad de capital difiere mucho (ignora el CapEx)</td>
+</tr>
+<tr>
+<td><strong>EV/EBIT</strong></td>
+<td>La intensidad de capital difiere: sí recoge la depreciación</td>
+<td>Las políticas de amortización son muy dispares</td>
+</tr>
+<tr>
+<td><strong>EV/Ventas</strong></td>
+<td>La empresa <strong>no gana dinero</strong> todavía (SaaS, biotech)</td>
+<td>Los márgenes del sector son heterogéneos</td>
+</tr>
+<tr>
+<td><strong>P/E</strong></td>
+<td>Empresas maduras y rentables del mismo sector</td>
+<td>Utilidad negativa, o estructuras de capital muy distintas</td>
+</tr>
+<tr>
+<td><strong>P/B (Precio/Valor libro)</strong></td>
+<td><strong>Bancos y aseguradoras</strong>, donde el balance <em>es</em> el negocio</td>
+<td>Empresas cuyo valor está en intangibles</td>
+</tr>
+<tr>
+<td><strong>EV/FCF</strong></td>
+<td>El más riguroso conceptualmente</td>
+<td>El FCF de un año concreto es muy volátil</td>
+</tr>
+<tr>
+<td><strong>PEG</strong> (<span class="arithmatex">\(P/E \div g\)</span>)</td>
+<td>Comparar empresas con crecimientos muy distintos</td>
+<td>El crecimiento es negativo o errático</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El PEG aplicado a RetailPlus:</strong></p>
+<div class="arithmatex">\[PEG_{RetailPlus} = \frac{7.5}{4} = 1.88 \qquad PEG_{mediana} = \frac{12.8}{6} = 2.13\]</div>
+<p>Ajustado por crecimiento, el descuento se reduce mucho: RetailPlus está <strong>un 12 % más barata</strong>,
+no un 34 %. <strong>Buena parte del descuento aparente era simplemente su menor crecimiento.</strong></p>
+<p>Esa es la lección de método: un múltiplo bajo casi nunca es una anomalía; suele ser el mercado
+descontando algo que el múltiplo solo, aislado, no muestra.</p>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

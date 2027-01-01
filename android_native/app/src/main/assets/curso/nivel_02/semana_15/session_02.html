@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 15 · Sesión 2: Profundización</h1>
+<h2>4. Distribución de Poisson: El Modelo de Riesgo Operativo</h2>
+<p>Se usa para modelar el número de veces que ocurre un evento en un <strong>intervalo específico de tiempo o espacio</strong>. Es ideal para eventos raros (tasas de ocurrencia muy bajas).</p>
+<ul>
+<li><strong>Parámetro:</strong> <span class="arithmatex">\(\lambda\)</span> (lambda), la tasa media de ocurrencia esperada en el periodo.</li>
+<li><strong>Fórmula:</strong> Probabilidad de exactamente <span class="arithmatex">\(x\)</span> eventos:
+  $$ P(x) = \frac{\lambda^x \cdot e^{-\lambda}}{x!} $$ <em>(Donde <span class="arithmatex">\(e\)</span> es la base del logaritmo natural, 2.71828)</em></li>
+</ul>
+<blockquote>
+<p><strong>💥 Aplicación Financiera (Riesgo Operativo):</strong> Eres el Director de Riesgos de una plataforma de Trading (Brokerage). Estadísticamente, el sistema se cae por caer un servidor en promedio 2 veces al año (<span class="arithmatex">\(\lambda = 2\)</span>). ¿Cuál es la probabilidad de que este año ocurran <strong>exactamente 0 caídas</strong>? Y ¿Cuál de que ocurran <strong>exactamente 3 caídas</strong>?
+* Para 0 caídas: <span class="arithmatex">\(P(0) = \frac{2^0 \cdot e^{-2}}{0!} = \frac{1 \cdot 0.1353}{1} = \mathbf{13.53\%}\)</span> (Tienes un 13% de chance de tener un año perfecto).
+* Para 3 caídas: <span class="arithmatex">\(P(3) = \frac{2^3 \cdot e^{-2}}{3!} = \frac{8 \cdot 0.1353}{6} = \frac{1.0824}{6} = \mathbf{18.02\%}\)</span>
+Con esta data, el equipo de IT (Tecnología) decide si vale la pena pagar $50,000 extra por servidores redundantes para reducir <span class="arithmatex">\(\lambda\)</span> de 2 a 1, sabiendo que una caída de 4 horas les cuesta a la firma $100,000 en clientes enojados.</p>
+</blockquote>
+<hr />
+<h2>5. Distribución Normal: El Rey de Wall Street</h2>
+<p>Es la distribución más importante en estadística financiera. Es simétrica (forma de campana), donde la Media, la Mediana y la Moda son iguales. Sus colas se acercan infinitamente al eje horizontal pero nunca lo tocan (teóricamente, cualquier valor es posible, aunque muy poco probable).</p>
+<ul>
+<li><strong>Propiedades clave (Regla Empírica):</strong></li>
+<li>El 68% de los datos están a <span class="arithmatex">\(\pm 1\)</span> Desviación Estándar (<span class="arithmatex">\(\sigma\)</span>) de la media (<span class="arithmatex">\(\mu\)</span>).</li>
+<li>El 95% de los datos están a <span class="arithmatex">\(\pm 2\sigma\)</span> de la media.</li>
+<li>El 99.7% de los datos están a <span class="arithmatex">\(\pm 3\sigma\)</span> de la media.</li>
+</ul>
+<p><strong>La Estandarización (Puntuación Z):</strong>
+Todas las acciones tienen diferentes medias y desviaciones. Para comparar el riesgo de Apple con el de Tesla, debemos llevar ambas a una &ldquo;misma escala&rdquo;. Se hace restando la media y dividiendo entre la desviación estándar, creando una variable <span class="arithmatex">\(Z\)</span> que sigue una Normal Estándar (media 0, desviación 1).
+$$ Z = \frac{x - \mu}{\sigma} $$
+<em>(El resultado <span class="arithmatex">\(Z\)</span> nos dice &ldquo;cuántas desviaciones estándar está el valor <span class="arithmatex">\(x\)</span> por encima o por debajo de la media&rdquo;).</em></p>
+<blockquote>
+<p><strong>💥 Aplicación Financiera (Value at Risk - VaR):</strong> La distribución Normal es la base matemática del modelo de Black-Scholes para valuar opciones y del VaR (Valor en Rieslo) bancaario. Asume que los retornos de las acciones se distribuyen normalmente. (Nota para el analista moderno: La realidad tiene &ldquo;Colas Gordas&rdquo; o Fat Tails, donde crisis extremas ocurren más a menudo de lo que la Normal predice. En el Nivel 4 abordaremos esto en Gestión de Riesgos).</p>
+</blockquote>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

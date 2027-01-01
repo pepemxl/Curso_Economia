@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 34 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: Silicon Valley Bank (SVB) y la violación del NSFR</h2>
+<p><em>A principios de 2023, el Silicon Valley Bank colapsó. Eres el analista forense del regulador tratando de entender qué ratio de Basilea no cumplieron.</em></p>
+<p>SVB tenía depósitos a la vista (clientes de tecnología que podían retirar su dinero en 1 clic) de Startups. Con ese dinero de <em>corto plazo</em>, SVB compró Bonos del Tesoro a 10 años (giros a <em>largo plazo</em>). </p>
+<p><strong>La Falla del NSFR (Descalce de Madurez):</strong>
+A nivel contable, SVB cumplía el LCR porque los Bonos del Tesoro eran considerados &ldquo;HQLA&rdquo; (activos líquidos). Pero Basilea III los penalizaba en el NSFR: los bonos a 10 años requieren fondos estables (fondos que no se vayan a retirar en 30 días). SVB los estaba financiando con depósitos inestables de corto plazo. </p>
+<p><em>El Cisne Negro:</em> Acelerado por Twitter, los clientes retiran $42 billones en un día. SVB no tiene el efectivo/Pago inhibido, debe vender los Bonos del Tesoro a 10 años <em>hoy</em> para pagar. Pero como las tasas subieron (Semana 24), esos bonos valían menos. Al venderlos, realizaron pérdidas masivas que borraron su capital contable (CET1). Quiebra técnica.</p>
+<p><strong>Lección regulatoria:</strong> El LCR le dio una falsa sensación de seguridad a SVB porque asumía que los bonos del gobierno eran tan líquidos como el efectivo. La nueva regulación propuesta post-SVB obliga a trucar los bonos a su valor de mercado real (Hi-Fi) en las hojas de cálculo de liquidez, aplicando cortes (&ldquo;haircuts&rdquo;) a los HQLA en proporción a su riesgo de tasa de interés.</p>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 34</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li><em>Risk Management and Financial Institutions</em> (John C. Hull). Capítulos sobre Regulación (Basilea I, II y III) y Riesgo de Liquidez.</li>
+<li><em>Lectura recomendada:</em> Resumen ejecutivo del documento &ldquo;Basel III: Finalising post-crisis reforms&rdquo; del Banco de Pagos Internacionales (BIS).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Explica la diferencia entre &ldquo;Solvencia&rdquo; y &ldquo;Liquidez&rdquo; en un banco. ¿Cómo puede un banco ser contablemente millonario (solvencia) y fallar en pagar a sus clientes que hacen fila en la puerta (liquidez)?</li>
+<li>¿Por qué Basilea III exige que el capital CET1 (Patrimonio de Nivel 1) esté compuesto casi exclusivamente por acciones comunes y utilidades retenidas, en lugar de permitir activos intangibles como el &ldquo;Goodwill&rdquo; (Crédito Mercantil)?</li>
+</ol>
+<p><strong>C. Ejercicio Práctico a entregar:</strong>
+El &ldquo;GlobalBank&rdquo; reporta la siguiente información para su cálculo de Liquidez (LCR):</p>
+<ul>
+<li>Efectivo en bóveda y reservas en el Banco Central: $2,000 Millones.</li>
+<li>Bonos del gobierno soberano (AAA), vencimiento a 6 meses: $3,000 Millones.</li>
+<li>Bonos corporativos de empresas de alta calidad (AA), vencimiento a 1 año: $1,500 Millones.</li>
+<li>Préstamos hipotecarios a 30 años otorgados a clientes: $10,000 Millones.</li>
+</ul>
+<p>El regulador le informa a GlobalBank que, para el cálculo del LCR, solo el Efectivo y los Bonos Soberanos a corto plazo cuentan al 100% de su valor como Activos Líquidos de Alta Calidad (HQLA). Los corporativos AA solo cuentan al 50% (haircut del 50%) y los préstamos hipotecarios no cuentan como HQLA (0%).
+Además, en un escenario de Stress Testing, el banco proyecta salidas netas de efectivo a 30 días de <strong>$6,000 Millones</strong>.</p>
+<p>Contesta:</p>
+<ol>
+<li>Calcula el valor ajustado (HQLA) de GlobalBank aplicando los &ldquo;haircuts&rdquo; regulatorios de Basilea III.</li>
+<li>Calcula el LCR de GlobalBank. ¿Supera el banco el mínimo legal del 100%?</li>
+<li>Si los depositantes entran en pánico y las salidas netas proyectadas suben de $6,000 Millones a $7,000 Millones (Escenario Severamente Adverso), ¿cuál sería el nuevo LCR? ¿Sobreviviría GlobalBank a esta prueba de estrés?</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. HQLA ajustado por haircuts de Basilea III</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Activo</th>
+<th>Valor</th>
+<th>Ponderación</th>
+<th>HQLA computable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Efectivo y reservas en Banco Central</td>
+<td>2,000</td>
+<td>100 %</td>
+<td><strong>2,000</strong></td>
+</tr>
+<tr>
+<td>Bonos soberanos AAA a 6 meses</td>
+<td>3,000</td>
+<td>100 %</td>
+<td><strong>3,000</strong></td>
+</tr>
+<tr>
+<td>Bonos corporativos AA a 1 año</td>
+<td>1,500</td>
+<td>50 %</td>
+<td><strong>750</strong></td>
+</tr>
+<tr>
+<td>Hipotecas a 30 años</td>
+<td>10,000</td>
+<td>0 %</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>16,500</strong></td>
+<td></td>
+<td><strong>5,750</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="arithmatex">\[\mathbf{HQLA = \$5{,}750 \text{ millones}}\]</div>
+<p>El dato revelador: <strong>el banco tiene <span class="arithmatex">\(\$16{,}500\)</span> millones en activos, pero solo
+<span class="arithmatex">\(\$5{,}750\)</span> millones cuentan como liquidez de alta calidad.</strong> Los <span class="arithmatex">\(\$10{,}000\)</span>
+millones en hipotecas —el 61 % del balance— valen <strong>cero</strong> a efectos de LCR.</p>
+<p>No es que sean malos activos; muchas hipotecas son excelentes préstamos. Es que
+<strong>no se pueden convertir en efectivo el martes por la mañana</strong> para atender a
+depositantes que hacen fila. La regla de Basilea mide <em>liquidez inmediata</em>, no
+solvencia.</p>
+<p><strong>2. Ratio de Cobertura de Liquidez</strong></p>
+<div class="arithmatex">\[LCR = \frac{HQLA}{\text{Salidas netas de efectivo a 30 días}}\]</div>
+<div class="arithmatex">\[LCR = \frac{5{,}750}{6{,}000} = 0.9583 = \mathbf{95.83\%}\]</div>
+<p><strong>No supera el mínimo legal del 100 %.</strong></p>
+<p>GlobalBank tiene un <strong>déficit de <span class="arithmatex">\(\$250\)</span> millones</strong> (<span class="arithmatex">\(6{,}000 - 5{,}750\)</span>). En
+términos prácticos: podría atender retiros durante unos <strong>29 días</strong> del escenario
+de estrés de 30 días exigido, y se quedaría sin liquidez justo antes de llegar
+a la meta.</p>
+<p>Consecuencias regulatorias inmediatas: notificación al supervisor con un plan de
+restauración, probable restricción de dividendos y bonos, y exigencia de corregir
+el ratio en un plazo determinado.</p>
+<p><strong>3. Escenario severamente adverso — salidas de $7,000 millones</strong></p>
+<div class="arithmatex">\[LCR_{estrés} = \frac{5{,}750}{7{,}000} = 0.8214 = \mathbf{82.14\%}\]</div>
+<p><strong>No sobrevive.</strong> El déficit se amplía a <strong><span class="arithmatex">\(\$1{,}250\)</span> millones</strong>, y la cobertura
+cae a unos <strong>24-25 días</strong> de los 30 requeridos.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Salidas</th>
+<th>LCR</th>
+<th>Déficit</th>
+<th>¿Cumple?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base</td>
+<td>6,000</td>
+<td>95.83 %</td>
+<td>250</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Severamente adverso</td>
+<td>7,000</td>
+<td>82.14 %</td>
+<td>1,250</td>
+<td>❌❌</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Qué haría un tesorero para cerrar la brecha</strong></p>
+<ul>
+<li><strong>Subir el numerador:</strong> vender bonos corporativos AA y sustituirlos por deuda
+  soberana (cada peso movido añade <span class="arithmatex">\(\$0.50\)</span> de HQLA); captar depósitos estables.</li>
+<li><strong>Bajar el denominador:</strong> alargar el vencimiento del <em>funding</em> mayorista a más
+  de 30 días —lo que sale de la ventana de cálculo deja de computar como salida—
+  y migrar depósitos mayoristas volátiles hacia depósitos minoristas, que Basilea
+  pondera con tasas de fuga mucho menores.</li>
+<li><strong>Reducir compromisos</strong> no dispuestos de líneas de crédito, que también generan
+  salidas proyectadas.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">LCR y NSFR: dos plazos, dos preguntas</p>
+<p>Basilea III introdujo <strong>dos</strong> ratios de liquidez complementarios, y conviene
+no confundirlos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>LCR</strong></th>
+<th><strong>NSFR</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Horizonte</td>
+<td>30 días</td>
+<td>1 año</td>
+</tr>
+<tr>
+<td>Pregunta</td>
+<td>¿Sobrevivo a una corrida bancaria?</td>
+<td>¿Mi financiamiento es estructuralmente estable?</td>
+</tr>
+<tr>
+<td>Fórmula</td>
+<td>HQLA / Salidas netas 30d</td>
+<td>Financiamiento estable disponible / requerido</td>
+</tr>
+<tr>
+<td>Mínimo</td>
+<td>100 %</td>
+<td>100 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>El <strong>LCR</strong> es el extintor de incendios; el <strong>NSFR</strong> es la calidad de la
+construcción.</p>
+<p>Ambos nacieron de una lección concreta de 2008: <strong>Lehman Brothers y Northern
+Rock eran solventes en el papel</strong> —sus activos superaban sus pasivos— pero
+murieron por iliquidez. No pudieron convertir activos en efectivo lo bastante
+rápido cuando el financiamiento mayorista de corto plazo se evaporó en
+cuestión de días.</p>
+<p>La lección que resume Basilea III: <strong>la solvencia te mata lentamente; la
+liquidez te mata en una semana.</strong></p>
+</div>
+</details>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

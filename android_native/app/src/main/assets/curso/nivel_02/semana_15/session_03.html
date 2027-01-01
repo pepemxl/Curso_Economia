@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 15 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: El primer cálculo de Riesgo (VaR)</h2>
+<p>Tu portafolio de inversiones tiene un Retorno Promedio Esperado (<span class="arithmatex">\(\mu\)</span>) del <strong>10%</strong> y una Desviación Estándar (<span class="arithmatex">\(\sigma\)</span>) de la rentabilidad del <strong>15%</strong>. Asumimos que sigue una distribución Normal.</p>
+<p>Tu jefe te pregunta: <em>¿Cuál es la probabilidad de que el portafolio pierda dinero (tenga un retorno menor al 0%) el próximo año?</em></p>
+<p><strong>Cálculo paso a paso:</strong></p>
+<ol>
+<li>Tenemos <span class="arithmatex">\(x = 0\%\)</span>. Queremos saber <span class="arithmatex">\(P(X &lt; 0)\)</span>.</li>
+<li>Estandarizamos a Variable <span class="arithmatex">\(Z\)</span>:
+   $$ Z = \frac{0 - 10}{15} = \frac{-10}{15} = -0.667 $$</li>
+<li>Buscamos en la Tabla de Distribución Normal Estándar (Tabla Z) el valor de <span class="arithmatex">\(-0.667\)</span>.</li>
+<li>La tabla nos arroja un valor de <strong>0.2524</strong>.</li>
+</ol>
+<p><strong>Conclusión:</strong> Hay una <strong>25.24% de probabilidad</strong> matemática de que el portafolio tenga un rendimiento negativo (pérdida) este año. Con esa probabilidad, el área de &ldquo;Gestión de Riesgos&rdquo; exige que el fondo reserve capital en efectivo como colchón para soportar esa posible caída.</p>
+<hr />
+<h2>Segundo ejercicio: probabilidad condicional y el error del fiscal</h2>
+<p>Un banco usa un modelo de <em>scoring</em> para detectar créditos que acabarán en impago. El modelo
+tiene una precisión del <strong>95 %</strong>: si un cliente va a impagar, lo detecta el 95 % de las veces;
+y si no va a impagar, lo declara sano el 95 % de las veces.</p>
+<p>La tasa histórica de impago de la cartera es del <strong>2 %</strong>.</p>
+<p><strong>Pregunta:</strong> el modelo marca a un cliente como &ldquo;alto riesgo&rdquo;. ¿Cuál es la probabilidad de que
+realmente impague?</p>
+<p><strong>La respuesta intuitiva es 95 %. La respuesta correcta es 27,9 %.</strong></p>
+<p><strong>Teorema de Bayes:</strong></p>
+<div class="arithmatex">\[P(D \mid +) = \frac{P(+ \mid D) \cdot P(D)}{P(+ \mid D)P(D) + P(+ \mid \neg D)P(\neg D)}\]</div>
+<div class="arithmatex">\[P(D \mid +) = \frac{0.95 \times 0.02}{0.95 \times 0.02 + 0.05 \times 0.98} = \frac{0.019}{0.019 + 0.049} = \frac{0.019}{0.068}\]</div>
+<div class="arithmatex">\[P(D \mid +) = \mathbf{27.9\%}\]</div>
+<p><strong>Verifícalo con frecuencias, que es mucho más intuitivo.</strong> Sobre 10,000 clientes:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Impagan (200)</th>
+<th>No impagan (9,800)</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modelo dice &ldquo;alto riesgo&rdquo;</strong></td>
+<td>190</td>
+<td><strong>490</strong></td>
+<td>680</td>
+</tr>
+<tr>
+<td><strong>Modelo dice &ldquo;sano&rdquo;</strong></td>
+<td>10</td>
+<td>9,310</td>
+<td>9,320</td>
+</tr>
+</tbody>
+</table></div>
+<p>De los 680 marcados como alto riesgo, solo 190 impagan de verdad: <span class="arithmatex">\(190/680 = 27.9\%\)</span>.</p>
+<p><strong>Por qué:</strong> los que <strong>no</strong> impagan son 49 veces más numerosos. Aunque el modelo falle solo el
+5 % de las veces con ellos, ese 5 % de 9,800 son 490 falsos positivos, que aplastan a los 190
+verdaderos.</p>
+<div class="admonition danger">
+<p class="admonition-title">La falacia de la tasa base</p>
+<p>Es el error estadístico más costoso de las finanzas y la medicina. Confundir
+<span class="arithmatex">\(P(\text{señal} \mid \text{evento})\)</span> con <span class="arithmatex">\(P(\text{evento} \mid \text{señal})\)</span>.</p>
+<p><strong>Dónde muerde en finanzas:</strong></p>
+<ul>
+<li><strong>Detección de fraude.</strong> Un modelo con 99 % de precisión sobre una tasa de fraude del
+  0,1 % genera 10 falsos positivos por cada fraude real.</li>
+<li><strong>Señales de trading.</strong> Un indicador que &ldquo;acierta el 80 % de los cracks&rdquo; es inútil si
+  también dispara en el 20 % de los mercados normales: como los cracks son raros, casi
+  todas sus señales serán falsas alarmas.</li>
+<li><strong>Calificaciones crediticias.</strong> Es la razón por la que un rating BBB no significa 0 % de
+  riesgo, sino una probabilidad de impago históricamente baja <strong>sobre una base amplia</strong>.</li>
+</ul>
+<p><strong>La regla práctica:</strong> cuando el evento que buscas es raro, <strong>la tasa base domina la
+precisión del test</strong>. Siempre pregunta por la prevalencia antes de creer en un porcentaje de
+acierto.</p>
+</div>
+<hr />
+<h2>Tercer ejercicio: valor esperado y la decisión de un proyecto</h2>
+<p>Un fondo evalúa un proyecto minero. Tres escenarios posibles a un año:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th>Probabilidad</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yacimiento rico</td>
+<td>20 %</td>
+<td>+$50 M</td>
+</tr>
+<tr>
+<td>Yacimiento medio</td>
+<td>50 %</td>
+<td>+$10 M</td>
+</tr>
+<tr>
+<td>Yacimiento seco</td>
+<td>30 %</td>
+<td>−$25 M</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Paso 1 — Valor esperado</strong></p>
+<div class="arithmatex">\[E[X] = 0.20(50) + 0.50(10) + 0.30(-25) = 10 + 5 - 7.5 = \mathbf{+\$7.5 \text{ M}}\]</div>
+<p><strong>Paso 2 — Desviación estándar</strong></p>
+<div class="arithmatex">\[\sigma^2 = \sum p_i (x_i - E[X])^2\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Escenario</th>
+<th><span class="arithmatex">\(p_i\)</span></th>
+<th><span class="arithmatex">\(x_i - E[X]\)</span></th>
+<th><span class="arithmatex">\((x_i-E[X])^2\)</span></th>
+<th><span class="arithmatex">\(p_i \times\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rico</td>
+<td>0.20</td>
+<td>42.5</td>
+<td>1,806.25</td>
+<td>361.25</td>
+</tr>
+<tr>
+<td>Medio</td>
+<td>0.50</td>
+<td>2.5</td>
+<td>6.25</td>
+<td>3.13</td>
+</tr>
+<tr>
+<td>Seco</td>
+<td>0.30</td>
+<td>−32.5</td>
+<td>1,056.25</td>
+<td>316.88</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td><strong>Varianza</strong></td>
+<td><strong>681.26</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="arithmatex">\[\sigma = \sqrt{681.26} = \mathbf{\$26.1 \text{ M}}\]</div>
+<p><strong>Paso 3 — La decisión</strong></p>
+<div class="arithmatex">\[CV = \frac{26.1}{7.5} = \mathbf{3.48}\]</div>
+<p>El valor esperado es positivo, pero <strong>la desviación estándar es 3,5 veces mayor que el retorno
+esperado</strong>. Y hay un <strong>30 % de probabilidad de perder $$25 millones</strong>.</p>
+<p>Un valor esperado positivo <strong>no basta</strong> para aceptar un proyecto. Hay que preguntarse además:</p>
+<ul>
+<li>¿Puede el fondo <strong>sobrevivir</strong> al escenario malo? Si $$25 M es el 5 % del fondo, sí. Si es
+  el 60 %, la apuesta es de vida o muerte aunque el VE sea positivo.</li>
+<li>¿Es una decisión <strong>repetible</strong>? El valor esperado es una promesa estadística que se cumple
+  sobre muchas repeticiones. Con una sola tirada, lo relevante es la distribución completa.</li>
+<li>¿Está <strong>correlacionado</strong> con el resto de la cartera? Si el fondo ya está lleno de mineras, el
+  escenario seco llegará justo cuando todo lo demás también caiga.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">El puente hacia el Nivel 4</p>
+<p>Este ejercicio es, en miniatura, todo lo que harás en la Semana 20 (Monte Carlo, que
+sustituye tres escenarios por mil) y en la Semana 32 (VaR y Expected Shortfall, que miden
+precisamente la cola izquierda de esta distribución).</p>
+<p>La idea central es la misma en los tres: <strong>una decisión financiera no se toma con un número,
+se toma con una distribución.</strong></p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

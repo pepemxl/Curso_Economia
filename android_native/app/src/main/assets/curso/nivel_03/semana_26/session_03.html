@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 26 · Sesión 3: Aplicación Práctica</h1>
+<h2>5. Ejercicio Práctico: El Escudo Fiscal de &ldquo;DebtCorp&rdquo;</h2>
+<p>Tienes dos empresas idénticas: &ldquo;NoDebt Inc.&rdquo; (sin deuda) y &ldquo;DebtCorp&rdquo; (con deuda). Ambas generan un EBIT de $1,000 al año. La tasa de impuestos es del 30%.</p>
+<p><strong>NoDebt Inc. (100% Patrimonio):</strong></p>
+<ul>
+<li>EBIT = $1,000</li>
+<li>Impuestos (30%) = $300</li>
+<li><strong>Utilidad Neta = $700</strong>. (Flujo total a inversores = $700).</li>
+</ul>
+<p><strong>DebtCorp (Con Deuda):</strong></p>
+<ul>
+<li>EBIT = $1,000</li>
+<li>Gasto por Intereses = $200 (Asumamos que pagamos $200 de intereses)</li>
+<li>Ganancia antes de Impuestos (EBT) = $800</li>
+<li>Impuestos (30%) = $240</li>
+<li><strong>Utilidad Neta = $560</strong></li>
+<li>Flujo total a inversores = Utilidad Neta ($560) + Intereses que fuimos al banco ($200) = <strong>$760</strong>.</li>
+</ul>
+<p><strong>Conclusión Matemática:</strong>
+La empresa con deuda repartió <strong>$760</strong> entre bancos y accionistas, mientras que la empresa sin deuda solo repartió <strong>$700</strong>. 
+¿De dónde salieron los $60 extra? Del gobierno. Al pagar $200 de intereses, los impuestos bajaron de $300 a $240. El &ldquo;Escudo Fiscal&rdquo; nos ahorró $60 (que es el 30% de los $200 de intereses). Ese dinero extra incrementa el valor total de la firma.</p>
+<hr />
+<h2>Segundo ejercicio: el valor de la firma con y sin deuda</h2>
+<p>El ejercicio anterior mostró el escudo <strong>anual</strong>. Traduzcámoslo a <strong>valor de empresa</strong>.</p>
+<p>Supón que ambas empresas generan ese EBIT de <span class="arithmatex">\(\$1,000\)</span> <strong>a perpetuidad</strong>, que el costo del
+patrimonio sin deuda es del <strong>10 %</strong>, y que DebtCorp tiene <span class="arithmatex">\(\$2,000\)</span> de deuda al <strong>10 %</strong> (de
+ahí los <span class="arithmatex">\(\$200\)</span> de intereses).</p>
+<p><strong>Valor de NoDebt Inc. (empresa no apalancada):</strong></p>
+<div class="arithmatex">\[V_U = \frac{EBIT(1-t)}{r_U} = \frac{1{,}000 \times 0.70}{0.10} = \frac{700}{0.10} = \mathbf{\$7{,}000}\]</div>
+<p><strong>Valor de DebtCorp (empresa apalancada), por M&amp;M con impuestos:</strong></p>
+<div class="arithmatex">\[V_L = V_U + D \times t = 7{,}000 + 2{,}000 \times 0.30 = \mathbf{\$7{,}600}\]</div>
+<p><strong>Comprobación por el escudo perpetuo:</strong></p>
+<div class="arithmatex">\[VP_{escudo} = \frac{\text{Intereses} \times t}{r_d} = \frac{200 \times 0.30}{0.10} = \frac{60}{0.10} = \$600 \quad ✓\]</div>
+<p>Los <span class="arithmatex">\(\$600\)</span> de valor adicional son exactamente el valor presente de los <span class="arithmatex">\(\$60\)</span> anuales de
+ahorro fiscal.</p>
+<p><strong>El reparto del pastel:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>NoDebt</th>
+<th>DebtCorp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valor de la firma</td>
+<td>7,000</td>
+<td><strong>7,600</strong></td>
+</tr>
+<tr>
+<td>(−) Deuda</td>
+<td>0</td>
+<td>2,000</td>
+</tr>
+<tr>
+<td><strong>Patrimonio</strong></td>
+<td><strong>7,000</strong></td>
+<td><strong>5,600</strong></td>
+</tr>
+<tr>
+<td>Flujo anual a inversores</td>
+<td>700</td>
+<td><strong>760</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El costo del patrimonio sube con el apalancamiento.</strong> No es gratis:</p>
+<div class="arithmatex">\[r_E = r_U + (r_U - r_d)\frac{D}{E}(1-t) = 0.10 + (0.10 - 0.10)\frac{2{,}000}{5{,}600}(0.70) = 10\%\]</div>
+<p>En este caso particular <span class="arithmatex">\(r_U = r_d\)</span>, así que no cambia. Pero si <span class="arithmatex">\(r_U = 12\%\)</span> y <span class="arithmatex">\(r_d = 8\%\)</span>:</p>
+<div class="arithmatex">\[r_E = 0.12 + (0.12 - 0.08)\frac{2{,}000}{5{,}600}(0.70) = 0.12 + 0.01 = \mathbf{13\%}\]</div>
+<p><strong>Los accionistas exigen más porque asumen más riesgo.</strong> El apalancamiento no crea valor por
+hacer el capital &ldquo;más barato&rdquo;: lo crea <strong>únicamente</strong> por el escudo fiscal.</p>
+<hr />
+<h2>Tercer ejercicio: hasta dónde endeudarse (Trade-off)</h2>
+<p>Si <span class="arithmatex">\(V_L = V_U + Dt\)</span>, la fórmula sugiere endeudarse infinitamente. La teoría del <strong>trade-off</strong>
+introduce el otro plato de la balanza: los <strong>costos esperados de dificultades financieras</strong>.</p>
+<div class="arithmatex">\[V_L = V_U + \underbrace{D \times t}_{\text{escudo fiscal}} - \underbrace{PV(\text{costos de quiebra})}_{\text{crece exponencialmente}}\]</div>
+<p>Simulemos DebtCorp con distintos niveles de deuda. Supón que la probabilidad de dificultades
+financieras crece con el apalancamiento y que su costo, si ocurren, es del 25 % del valor de la
+firma (<span class="arithmatex">\(\$1,750\)</span>):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Deuda</th>
+<th>Escudo <span class="arithmatex">\(D \times t\)</span></th>
+<th>Prob. dificultades</th>
+<th>Costo esperado</th>
+<th><strong><span class="arithmatex">\(V_L\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0 %</td>
+<td>0</td>
+<td>7,000</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>300</td>
+<td>1 %</td>
+<td>18</td>
+<td>7,282</td>
+</tr>
+<tr>
+<td>2,000</td>
+<td>600</td>
+<td>4 %</td>
+<td>70</td>
+<td><strong>7,530</strong></td>
+</tr>
+<tr>
+<td>3,000</td>
+<td>900</td>
+<td>12 %</td>
+<td>210</td>
+<td><strong>7,690</strong></td>
+</tr>
+<tr>
+<td>4,000</td>
+<td>1,200</td>
+<td>28 %</td>
+<td>490</td>
+<td><strong>7,710</strong></td>
+</tr>
+<tr>
+<td>5,000</td>
+<td>1,500</td>
+<td>50 %</td>
+<td>875</td>
+<td>7,625</td>
+</tr>
+<tr>
+<td>6,000</td>
+<td>1,800</td>
+<td>75 %</td>
+<td>1,313</td>
+<td>7,487</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El óptimo está en torno a <span class="arithmatex">\(\$4,000\)</span> de deuda</strong>, donde el valor alcanza <span class="arithmatex">\(\$7,710\)</span>. A partir de
+ahí, cada peso adicional de deuda <strong>destruye</strong> más valor por riesgo de quiebra del que crea por
+escudo fiscal.</p>
+<p>La curva es <strong>plana cerca del óptimo</strong> (entre 3,000 y 5,000 el valor apenas varía) y <strong>cae
+bruscamente después</strong>. Eso tiene una implicación práctica importante: <strong>es mucho más costoso
+pasarse que quedarse corto</strong>. Por eso las empresas prudentes mantienen capacidad de
+endeudamiento sin usar (<em>financial slack</em>).</p>
+<div class="admonition tip">
+<p class="admonition-title">Qué predice cada teoría, y qué se observa</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Teoría</th>
+<th>Predicción</th>
+<th>¿Se observa?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>M&amp;M sin impuestos</strong></td>
+<td>La estructura es irrelevante</td>
+<td>No, pero aclara <em>por qué</em> importa</td>
+</tr>
+<tr>
+<td><strong>M&amp;M con impuestos</strong></td>
+<td>100 % deuda</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Trade-off</strong></td>
+<td>Existe un óptimo interior; ratio objetivo por sector</td>
+<td>Parcialmente</td>
+</tr>
+<tr>
+<td><strong>Jerarquía (<em>pecking order</em>)</strong></td>
+<td>Primero utilidades retenidas, luego deuda, y emitir acciones al final</td>
+<td><strong>Sí, es lo que más se observa</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>La <strong>jerarquía</strong> explica dos hechos que el trade-off no: que las empresas <strong>más rentables</strong>
+suelen ser las <strong>menos endeudadas</strong> (generan caja suficiente y no necesitan deuda), y que
+anunciar una emisión de acciones <strong>hace caer la cotización</strong> — el mercado lo lee como señal
+de que la dirección cree que la acción está cara.</p>
+<p>Ese efecto señalización es información asimétrica pura, y es la razón de que las empresas
+prefieran casi cualquier cosa antes que emitir capital.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

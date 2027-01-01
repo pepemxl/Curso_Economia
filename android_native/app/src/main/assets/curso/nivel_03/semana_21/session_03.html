@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 21 · Sesión 3: Aplicación Práctica</h1>
+<h2>4. Ejercicio Práctico: Diagnosticando a &ldquo;TechCorp&rdquo;</h2>
+<p>Tienes los siguientes extractos de los estados financieros de TechCorp al cierre de año:</p>
+<ul>
+<li>Ventas: $1,000,000</li>
+<li>COGS: $600,000</li>
+<li>Utilidad Neta: $80,000</li>
+<li>Activo Corriente: $300,000 (de los cuales $50,000 es Inventario)</li>
+<li>Pasivo Corriente: $150,000</li>
+<li>Activos Totales: $1,000,000</li>
+<li>Patrimonio: $400,000 (lo demás es deuda)</li>
+<li>EBIT: $130,000; Gasto Financiero: $30,000</li>
+</ul>
+<p><strong>Tu Diagnóstico de Ratios:</strong></p>
+<ol>
+<li><strong>Liquidez:</strong> Razón Corriente = 300k / 150k = <strong>2.0</strong>. (Muy sano, tiene $2 en activos por cada $1 de deuda a corto plazo). Prueba Ácida = (300k - 50k) / 150k = <strong>1.66</strong>. (Excelente, aún sin vender inventario, cubre sus deudas).</li>
+<li><strong>Solvencia:</strong> Cobertura de Intereses = 130k / 30k = <strong>4.33x</strong>. (Cubre los intereses 4.3 veces. Estructura de capital segura).</li>
+<li><strong>Rentabilidad:</strong> Margen Neto = 80k / 1,000k = <strong>8%</strong>. ROE = 80k / 400k = <strong>20%</strong>. (La empresa gana un 20% sobre el dinero de los accionistas. ¡Es una excelente inversión!)</li>
+</ol>
+<hr />
+<h2>Por qué el diagnóstico anterior está incompleto</h2>
+<p>La conclusión <em>&ldquo;ROE del 20 %, ¡excelente inversión!&rdquo;</em> es exactamente el tipo de análisis
+superficial que un ratio aislado invita a hacer. Descompongamos ese 20 % antes de celebrarlo.</p>
+<p><strong>Dupont sobre los mismos datos:</strong></p>
+<div class="arithmatex">\[ROE = \underbrace{\frac{80}{1{,}000}}_{\text{Margen } 8\%} \times \underbrace{\frac{1{,}000}{1{,}000}}_{\text{Rotación } 1.0} \times \underbrace{\frac{1{,}000}{400}}_{\text{Apalancamiento } 2.5}\]</div>
+<div class="arithmatex">\[ROE = 8\% \times 1.0 \times 2.5 = \mathbf{20\%}\]</div>
+<p><strong>El ROA es del 8 %</strong> (<span class="arithmatex">\(80/1{,}000\)</span>). El salto del 8 % al 20 % <strong>lo produce íntegramente el
+apalancamiento</strong>: TechCorp tiene <span class="arithmatex">\(\$600,000\)</span> de deuda frente a <span class="arithmatex">\(\$400,000\)</span> de patrimonio.</p>
+<p>Sin deuda, esta empresa rendiría un 8 %, no un 20 %. Eso no la invalida —el apalancamiento es
+una herramienta legítima— pero cambia por completo la lectura: <strong>lo que parecía calidad
+operativa es en buena parte riesgo financiero</strong>.</p>
+<hr />
+<h2>Segundo ejercicio: el mismo diagnóstico bajo estrés</h2>
+<p>Un analista de crédito nunca evalúa una empresa en su mejor año. Somete a TechCorp a un
+escenario adverso: <strong>las ventas caen un 20 %</strong> y, por apalancamiento operativo, <strong>el EBIT cae un
+40 %</strong> (de 130 a 78).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Ratio</th>
+<th>Escenario base</th>
+<th>Escenario adverso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ventas</td>
+<td>1,000,000</td>
+<td>800,000</td>
+</tr>
+<tr>
+<td>EBIT</td>
+<td>130,000</td>
+<td><strong>78,000</strong></td>
+</tr>
+<tr>
+<td>Gasto financiero</td>
+<td>30,000</td>
+<td>30,000</td>
+</tr>
+<tr>
+<td>EBT</td>
+<td>100,000</td>
+<td><strong>48,000</strong></td>
+</tr>
+<tr>
+<td>Utilidad neta (20 % impuestos)</td>
+<td>80,000</td>
+<td><strong>38,400</strong></td>
+</tr>
+<tr>
+<td><strong>Cobertura de intereses</strong></td>
+<td>4.33×</td>
+<td><strong>2.60×</strong></td>
+</tr>
+<tr>
+<td><strong>Margen neto</strong></td>
+<td>8.0 %</td>
+<td><strong>4.8 %</strong></td>
+</tr>
+<tr>
+<td><strong>ROE</strong></td>
+<td>20.0 %</td>
+<td><strong>9.6 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El ROE se desploma a la mitad ante una caída del 20 % en ventas.</strong> Esa es la contrapartida del
+apalancamiento: amplifica en las dos direcciones.</p>
+<p>Y si las tasas subieran, duplicando el gasto financiero a <span class="arithmatex">\(\$60,000\)</span> en el mismo escenario
+adverso:</p>
+<div class="arithmatex">\[\text{Cobertura} = \frac{78{,}000}{60{,}000} = \mathbf{1.30\times}\]</div>
+<p>Por debajo del <em>covenant</em> habitual de 2,0×. <strong>TechCorp entraría en incumplimiento técnico.</strong></p>
+<hr />
+<h2>El análisis que ningún ratio individual da: la comparación</h2>
+<p>Los ratios <strong>no tienen significado absoluto</strong>. Un margen del 8 % es magnífico en un supermercado
+y catastrófico en una farmacéutica. Solo dicen algo en tres comparaciones:</p>
+<p><strong>1. Contra la propia historia (análisis de tendencia).</strong> ¿El margen mejora o se deteriora en
+los últimos 3-5 años? Un ratio bueno en caída es peor señal que uno mediocre estable.</p>
+<p><strong>2. Contra el sector.</strong> Órdenes de magnitud típicos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Sector</th>
+<th>Margen neto</th>
+<th>Rotación de activos</th>
+<th>ROE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supermercados</td>
+<td>1-3 %</td>
+<td>2.5-3.5</td>
+<td>12-18 %</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>15-30 %</td>
+<td>0.5-0.8</td>
+<td>15-25 %</td>
+</tr>
+<tr>
+<td>Bancos</td>
+<td>20-25 %</td>
+<td>0.05-0.1</td>
+<td>8-15 %</td>
+</tr>
+<tr>
+<td>Utilities</td>
+<td>8-12 %</td>
+<td>0.3-0.4</td>
+<td>8-12 %</td>
+</tr>
+<tr>
+<td>Farmacéutica</td>
+<td>15-25 %</td>
+<td>0.5-0.7</td>
+<td>15-25 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Fíjate en la regularidad: <strong>margen alto y rotación baja, o margen bajo y rotación alta.</strong> Son
+dos estrategias competitivas distintas —diferenciación o costos— y el Dupont las hace visibles
+de inmediato.</p>
+<p><strong>3. Contra los <em>covenants</em>.</strong> Los contratos de deuda fijan umbrales concretos (cobertura
+mínima, Deuda/EBITDA máximo). Un ratio que se acerca a su límite contractual es una alarma
+inmediata, aunque en abstracto parezca aceptable.</p>
+<div class="admonition danger">
+<p class="admonition-title">Las trampas técnicas del cálculo de ratios</p>
+<ol>
+<li><strong>Saldos puntuales frente a promedios.</strong> El ROA usa una utilidad <strong>de todo el año</strong> sobre
+   activos <strong>de un solo día</strong>. Lo correcto es usar el promedio del saldo inicial y final,
+   sobre todo si hubo una adquisición.</li>
+<li><strong>Maquillaje de cierre (<em>window dressing</em>).</strong> Una empresa puede pagar deuda de corto
+   plazo justo antes del cierre para mejorar su razón corriente, y volver a endeudarse en
+   enero. Compara varios trimestres, no solo el anual.</li>
+<li><strong>Deuda fuera de balance.</strong> Arrendamientos operativos, garantías y compromisos con
+   proveedores pueden ocultar apalancamiento real. Están en las <strong>notas</strong>, no en el balance.</li>
+<li><strong>Sectores donde los ratios estándar no aplican.</strong> En un banco, el &ldquo;inventario&rdquo; no existe
+   y la deuda <strong>es</strong> su materia prima: un D/E de 10 es normal. Los ratios bancarios son
+   otros (margen de intermediación, ratio de capital, morosidad).</li>
+</ol>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

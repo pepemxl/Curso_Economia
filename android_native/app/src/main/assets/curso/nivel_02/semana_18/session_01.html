@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 18 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Entender la arquitectura de un Modelo de 3 Estados integrados.</li>
+<li>Aprender a proyectar el Estado de Resultados (P&amp;L) basado en supuestos de crecimiento y márgenes.</li>
+<li>Dominar las &ldquo;Schedules&rdquo; (Hoja de cálculo de apoyo) para proyectar Activos (PP&amp;E) y Deudas.</li>
+<li>Entender el concepto del <strong>&ldquo;Circulo Virtuoso&rdquo; (El Plug de Efectivo)</strong> que conecta el Balance General y el Flujo de Efectivo.</li>
+</ul>
+<hr />
+<h2>2. La Arquitectura del Modelo de 3 Estados</h2>
+<p>Un modelo financiero no es un amontonamiento de números; es un sistema vivo donde una hoja alimenta a la otra. Las reglas de oro de la modelación son:</p>
+<ol>
+<li><strong>Azul para supuestos:</strong> Todo número que tú escribas a mano (ej. &ldquo;La inflación será del 3%&rdquo;) debe ir en fuente color azul.</li>
+<li><strong>Negro para fórmulas:</strong> Todo número calculado por Excel debe ir en fuente negra.</li>
+<li><strong>Hoja de Supuestos (Inputs):</strong> Nunca pongas un supuesto dentro de tu Estado de Resultados. Debe haber una pestaña de <em>Assumptions</em> dedicada, y tu P&amp;L debe &ldquo;jalar&rdquo; (referenciar) de ahí. Si quieres cambiar un escenario, cambias el supuesto en un solo lugar y todo el modelo se actualiza.</li>
+</ol>
+<hr />
+<h2>Los <em>drivers</em>: de qué depende cada línea</h2>
+<p>Proyectar no es multiplicar todo por un porcentaje de crecimiento. Cada línea tiene su
+<strong>generador</strong> natural:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Línea</th>
+<th><em>Driver</em> habitual</th>
+<th>Cómo se proyecta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ventas</strong></td>
+<td>Volumen × precio, o crecimiento del mercado × cuota</td>
+<td>El supuesto más importante del modelo</td>
+</tr>
+<tr>
+<td><strong>Costo de ventas</strong></td>
+<td>% de ventas (margen bruto)</td>
+<td>Estable si no cambia la mezcla de producto</td>
+</tr>
+<tr>
+<td><strong>Gastos de venta</strong></td>
+<td>% de ventas</td>
+<td>Debería crecer algo menos que las ventas</td>
+</tr>
+<tr>
+<td><strong>Gastos de administración</strong></td>
+<td>Crecimiento fijo o % decreciente de ventas</td>
+<td><strong>Apalancamiento operativo</strong>: si crecen igual que las ventas, no hay escala</td>
+</tr>
+<tr>
+<td><strong>Depreciación</strong></td>
+<td>% del PP&amp;E bruto, o programa por activo</td>
+<td>Sale del <em>schedule</em> de PP&amp;E</td>
+</tr>
+<tr>
+<td><strong>CapEx</strong></td>
+<td>% de ventas, o plan de inversión declarado</td>
+<td>Separa mantenimiento de expansión</td>
+</tr>
+<tr>
+<td><strong>Capital de trabajo</strong></td>
+<td><strong>Días de rotación</strong> (DSO, DIO, DPO)</td>
+<td>Nunca como % de ventas plano</td>
+</tr>
+<tr>
+<td><strong>Gasto financiero</strong></td>
+<td>Saldo de deuda × tasa</td>
+<td>Sale del <em>schedule</em> de deuda</td>
+</tr>
+<tr>
+<td><strong>Impuestos</strong></td>
+<td>Tasa efectiva sobre EBT</td>
+<td>Marginal, no media</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La regla de oro:</strong> cada supuesto debe poder justificarse con una frase que empiece por <em>&ldquo;porque
+en los últimos tres años…&rdquo;</em> o <em>&ldquo;porque el sector…&rdquo;</em>. Un supuesto sin justificación es un número
+inventado con formato de celda.</p>
+<hr />
+<h2>Los dos <em>schedules</em> que sostienen el modelo</h2>
+<p>Son las hojas de apoyo que resuelven las dos líneas que el P&amp;L no puede calcular por sí solo.</p>
+<p><strong>A. Programa de PP&amp;E</strong></p>
+<div class="arithmatex">\[PP\&amp;E_t = PP\&amp;E_{t-1} + CapEx_t - \text{Depreciación}_t\]</div>
+<p>Alimenta dos cosas: la <strong>depreciación</strong> que baja al P&amp;L y el <strong>saldo de PP&amp;E</strong> que va al balance.</p>
+<p><strong>B. Programa de deuda</strong></p>
+<div class="arithmatex">\[\text{Deuda}_t = \text{Deuda}_{t-1} + \text{Emisiones}_t - \text{Amortizaciones}_t\]</div>
+<div class="arithmatex">\[\text{Gasto financiero}_t = \text{Deuda}_{t-1} \times \text{tasa}\]</div>
+<p>Nota el detalle: se calcula sobre el <strong>saldo inicial</strong>, no sobre el promedio. Usar el promedio es
+más preciso pero <strong>crea una referencia circular</strong> (los intereses dependen de la deuda, que
+depende del efectivo, que depende de la utilidad, que depende de los intereses). Para la mayoría
+de los propósitos, el saldo inicial es suficiente y mantiene el modelo estable.</p>
+<hr />
+<h2>El &ldquo;plug&rdquo; de efectivo: qué es y qué no es</h2>
+<p>El <strong>plug</strong> es la partida que absorbe el descuadre entre los activos y los pasivos proyectados.
+Habitualmente es el <strong>efectivo</strong>: si el modelo genera más caja de la prevista, el efectivo sube;
+si genera menos, baja.</p>
+<div class="arithmatex">\[\text{Efectivo}_t = \text{Efectivo}_{t-1} + CFO_t + CFI_t + CFF_t\]</div>
+<p><strong>Lo que el plug NO es:</strong> una celda donde escribir un número para que el balance cuadre.</p>
+<p>Si el efectivo proyectado sale <strong>negativo</strong>, el modelo te está diciendo algo real: <strong>la empresa
+necesita financiamiento</strong>. Un modelo profesional lo resuelve con una <strong>línea de crédito
+revolvente</strong> que se dispara automáticamente:</p>
+<pre class="highlight"><code class="language-excel">=SI(Efectivo_antes &lt; Mínimo; Mínimo - Efectivo_antes; 0)</code></pre>
+<p>Y esa línea genera intereses, que vuelven al P&amp;L… lo que introduce otra circularidad. Es
+exactamente el punto donde un modelo pasa de ser un ejercicio a ser una herramienta.</p>
+<div class="admonition danger">
+<p class="admonition-title">El síntoma de que tu modelo está roto</p>
+<p>Si tienes que escribir un número a mano para cuadrar el balance, <strong>el modelo está mal y lo
+acabas de ocultar</strong>.</p>
+<p>Un balance que no cierra siempre tiene una causa concreta, y casi siempre es una de estas
+cuatro:</p>
+<ol>
+<li>La depreciación se restó en el P&amp;L pero <strong>no se sumó de vuelta</strong> en el flujo de efectivo.</li>
+<li>El CapEx se sumó al PP&amp;E pero <strong>no se restó</strong> del flujo (o al revés).</li>
+<li>Los cambios en capital de trabajo tienen el <strong>signo cambiado</strong>.</li>
+<li>Los dividendos se restaron de Ganancias Retenidas pero <strong>no del flujo</strong> (o viceversa).</li>
+</ol>
+<p>Deja siempre una fila de comprobación visible con formato condicional. Es el equivalente a
+una prueba automática en programación: no evita el error, pero te avisa el mismo día que lo
+cometes.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

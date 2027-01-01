@@ -164,6 +164,16 @@ notebooks:
 notebooks_check:
 	$(FIG_PY) src/notebooks/construir.py --check
 
+############# App Android ############
+# Exporta docs/ a los assets de android_native y verifica que quedaron al día.
+.PHONY: app_content app_content_deps
+app_content_deps:
+	$(FIG_PY) -m pip install -r ./src/app/requirements.txt
+
+app_content:
+	$(FIG_PY) src/app/exportar_contenido.py
+	$(FIG_PY) src/app/exportar_contenido.py --check
+
 # Lista los targets disponibles
 help:
 	@grep -hE '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \

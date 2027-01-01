@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 16 · Sesión 2: Profundización</h1>
+<h2>4. Regresión Lineal Simple</h2>
+<p>Modela la relación entre una variable dependiente (<span class="arithmatex">\(Y\)</span>, lo que quieres predecir) y una variable independiente (<span class="arithmatex">\(X\)</span>, el predictor).</p>
+<ul>
+<li><strong>La Ecuación de la Recta:</strong>
+  $$ Y = \beta_0 + \beta_1 X + \epsilon $$</li>
+<li><span class="arithmatex">\(\beta_0\)</span>: Intercepto (donde empieza Y si X fuera cero).</li>
+<li><span class="arithmatex">\(\beta_1\)</span>: Coeficiente (cuánto cambia Y por cada unidad adicional de X).</li>
+<li><span class="arithmatex">\(\epsilon\)</span>: Error (lo que el modelo no puede explicar).</li>
+</ul>
+<p><strong>Métricas clave de un modelo de regresión:</strong></p>
+<ol>
+<li><strong>R-Cuadrado (<span class="arithmatex">\(R^2\)</span>):</strong> El Coeficiente de Determinación. Va de 0 a 1 (o 0% a 100%). Te dice qué porcentaje de la variación de Y es explicado por X. (Un <span class="arithmatex">\(R^2\)</span> de 0.85 significa que el 85% de los movimientos de tu variable se explican por tu modelo; el otro 15% es ruido o variables omitidas).</li>
+<li><strong>p-value de los coeficientes:</strong> Verifica si la variable X tiene impacto estadístico real. Si el <span class="arithmatex">\(p\text{-value}\)</span> del coeficiente <span class="arithmatex">\(\beta_1\)</span> es menor a 0.05, X es un predictor significativo para Y.</li>
+</ol>
+<blockquote>
+<p><strong>⚠️ Aviso Legal Estadístico: CORRELACIÓN NO IMPLICA CAUSALIDAD.</strong> Puedes hacer una regresión y encontrar un <span class="arithmatex">\(R^2\)</span> altísimo entre el precio del Bitcoin y la lluvia en Londres. Matemática cuadran, pero no hay lógica de negocios. Un buen analista financiero siempre exige sentido económico antes que matemático.</p>
+</blockquote>
+<hr />
+<h2>5. Regresión Lineal Múltiple</h2>
+<p>En la economía, rara vez un solo factor explica todo. La regresión múltiple usa varias variables independientes (<span class="arithmatex">\(X_1, X_2, X_3\)</span>) para predecir <span class="arithmatex">\(Y\)</span>.
+$$ Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + &hellip; + \beta_k X_k + \epsilon $$</p>
+<p><strong>El gran problema: Multicolinealidad</strong>
+Ocurre cuando dos o más variables independientes en tu modelo están altamente correlacionadas entre sí. (Ejemplo: Usar &ldquo;Precio del Petróleo&rdquo; y &ldquo;Precio de la Gasolina&rdquo; para predecir inflación de transporte). Esto infla artificialmente la varianza y vuelve inestables los coeficientes, haciendo que el p-value suba y variables importantes parezcan irrelevantes.</p>
+<ul>
+<li><em>Solución:</em> Eliminar una de las variables duplicadas o usar técnicas avanzadas (como Análisis de Componentes Principales - PCA).</li>
+</ul>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

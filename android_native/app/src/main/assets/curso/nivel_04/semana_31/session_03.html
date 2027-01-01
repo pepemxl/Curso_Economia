@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 31 · Sesión 3: Aplicación Práctica</h1>
+<h2>4. Ejercicio Práctico: Calculando la Pérdida Esperada (Riesgo de Crédito)</h2>
+<p>Eres el Director de Riesgos de un Banco Comercial. Tienes una cartera de 1,000 préstamos hipotecarios, cada uno por <strong>$200,000</strong>. El banco ha calculado estos parámetros basándose en su historial pasado y en el modelo de scoring de crédito:</p>
+<ul>
+<li><strong>EAD (Exposure at Default):</strong> $200,000 ( saldo promedio del préstamo)</li>
+<li><strong>PD (Probability of Default):</strong> 3% anual ( Hay un 97% de probabilidad de que el cliente pague la hipoteca sin problemas).</li>
+<li><strong>LGD (Loss Given Default):</strong> 40% (Que la casa, en caso de ejecución de la hipoteca, solo cubra el 60% de la deuda debido a la caída de los precios inmobiliarios y comisiones legales).</li>
+</ul>
+<p><strong>Cálculo Matemático (Pérdida Esperada de un Solo Préstamo):</strong>
+$$ EL = 0.03 \text{ (PD)} \times 0.40 \text{ (LGD)} \times $200,000 \text{ (EAD)} $$</p>
+<div class="arithmatex">\[ EL = 0.012 \times \$200,000 = \mathbf{\$2,400} \]</div>
+<p><strong>Cálculo para Toda la Cartera (1,000 clientes):</strong>
+$$ EL_{total} = 1,000 \times $2,400 = \mathbf{$2,400,000} $$</p>
+<p><strong>Veredicto Financiero:</strong>
+El banco <em>sabe</em> matemáticamente que perderá $2.4 millones este año en su cartera hipotecaria. No es una sorpresa, es la estadística promedio. Por lo tanto, el banco cobra a todos los clientes un &ldquo;spread&rdquo; (ej. 1% extra de interés) para cubrir esos $2.4M. Si la recaudación de ese spread supera los $2.4M, el riesgo ha sido rentable y el banco gana dinero de forma segura.</p>
+<hr />
+<h2>Segundo ejercicio: pérdida esperada frente a pérdida inesperada</h2>
+<p>El banco sabe que perderá <span class="arithmatex">\(\$2,4\)</span> millones. Lo que le puede matar <strong>no es eso</strong>, sino lo que no
+espera. Cuantifiquémoslo.</p>
+<p><strong>Paso 1 — La distribución de pérdidas si los impagos fueran independientes</strong></p>
+<p>Con <span class="arithmatex">\(n = 1{,}000\)</span> préstamos y <span class="arithmatex">\(PD = 3\%\)</span>, el número de impagos sigue una binomial:</p>
+<div class="arithmatex">\[\mu = np = 1{,}000 \times 0.03 = 30 \text{ impagos}\]</div>
+<div class="arithmatex">\[\sigma = \sqrt{np(1-p)} = \sqrt{1{,}000 \times 0.03 \times 0.97} = \sqrt{29.1} = 5.39\]</div>
+<p>Cada impago cuesta <span class="arithmatex">\(LGD \times EAD = 0.40 \times 200{,}000 = \$80{,}000\)</span>:</p>
+<div class="arithmatex">\[\sigma_{pérdida} = 5.39 \times 80{,}000 = \mathbf{\$431{,}400}\]</div>
+<p><strong>Paso 2 — Capital económico al 99,9 % (el estándar de Basilea)</strong></p>
+<div class="arithmatex">\[UL = z_{99.9\%} \times \sigma = 3.09 \times 431{,}400 = \mathbf{\$1.33 \text{ millones}}\]</div>
+<p>El banco necesitaría <strong><span class="arithmatex">\(\$1,33\)</span> M de capital</strong> además de los <span class="arithmatex">\(\$2,4\)</span> M de provisiones. Pérdida
+total en el peor escenario: <span class="arithmatex">\(\$3,73\)</span> M.</p>
+<p><strong>Paso 3 — Y ahora, la corrección que lo cambia todo: la correlación</strong></p>
+<p>El cálculo anterior asume que los impagos son <strong>independientes</strong>: que Juan deje de pagar su
+hipoteca no dice nada sobre María. <strong>Eso es falso.</strong> Ambos pierden el empleo en la misma
+recesión, y el valor de ambas casas cae a la vez.</p>
+<p>Si introducimos una correlación de impago <span class="arithmatex">\(\rho = 0.15\)</span> (el valor que Basilea prescribe para
+hipotecas), la desviación de la cartera crece drásticamente. Una aproximación:</p>
+<div class="arithmatex">\[\sigma_{corr} \approx \sigma_{indep}\sqrt{1 + (n-1)\rho} = 431{,}400 \times \sqrt{1 + 999(0.15)}\]</div>
+<div class="arithmatex">\[\sigma_{corr} \approx 431{,}400 \times 12.25 = \mathbf{\$5.28 \text{ millones}}\]</div>
+<p><strong>La desviación se multiplica por 12.</strong> El capital necesario pasa de <span class="arithmatex">\(\$1,33\)</span> M a más de
+<span class="arithmatex">\(\$16\)</span> M.</p>
+<div class="admonition danger">
+<p class="admonition-title">La correlación es el riesgo que de verdad importa</p>
+<p>Este es, en una fórmula, el error que provocó la crisis de 2008.</p>
+<p>Los modelos de las agencias de calificación asumían correlaciones bajas entre impagos
+hipotecarios de distintas regiones de Estados Unidos. Con ese supuesto, empaquetar miles de
+hipotecas <em>subprime</em> diversificaba el riesgo: las probabilidades de que fallaran todas a la
+vez eran ínfimas, y los tramos superiores merecían calificación AAA.</p>
+<p><strong>Cuando los precios de la vivienda cayeron a nivel nacional, la correlación saltó hacia 1.</strong>
+La diversificación se evaporó exactamente cuando se la necesitaba, y los tramos &ldquo;AAA&rdquo;
+perdieron el 80 % de su valor.</p>
+<p>Es el mismo fenómeno que hundió a LTCM en 1998 (Semana 39) y el mismo que invalida una
+simulación Monte Carlo que ignore correlaciones (Semana 20). <strong>En las crisis, todo
+correlaciona.</strong></p>
+</div>
+<hr />
+<h2>Los tres tipos de riesgo y cómo se miden</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Riesgo</th>
+<th>Definición</th>
+<th>Métrica principal</th>
+<th>Capital según Basilea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>De mercado</strong></td>
+<td>Pérdidas por movimientos de precios (tasas, divisas, acciones, materias primas)</td>
+<td>VaR, Expected Shortfall</td>
+<td>Modelo interno o estándar</td>
+</tr>
+<tr>
+<td><strong>De crédito</strong></td>
+<td>La contraparte no paga</td>
+<td><span class="arithmatex">\(EL = PD \times LGD \times EAD\)</span></td>
+<td>IRB o estándar por ponderaciones</td>
+</tr>
+<tr>
+<td><strong>Operativo</strong></td>
+<td>Fallos de procesos, personas, sistemas o eventos externos</td>
+<td>Base de datos de pérdidas internas</td>
+<td>Indicador de negocio</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El riesgo operativo es el más subestimado</strong>, precisamente porque no tiene una fórmula elegante.
+Incluye fraude interno, errores de ejecución, ciberataques, fallos legales y desastres. Su
+distribución tiene <strong>colas extremadamente gordas</strong>: muchísimos eventos pequeños y unos pocos
+catastróficos.</p>
+<p>Ejemplos que costaron más que cualquier pérdida de mercado de sus entidades:</p>
+<ul>
+<li><strong>Barings Bank (1995):</strong> un solo operador, Nick Leeson, con controles inexistentes. El banco,
+  de 233 años, quebró.</li>
+<li><strong>Société Générale (2008):</strong> Jérôme Kerviel, <span class="arithmatex">\(\$7.200\)</span> millones.</li>
+<li><strong>Knight Capital (2012):</strong> un despliegue de software defectuoso perdió <span class="arithmatex">\(\$440\)</span> millones <strong>en
+  45 minutos</strong>.</li>
+</ul>
+<p>A ellos se añaden dos riesgos que las tres categorías clásicas no capturan bien y que Basilea
+III incorporó tras 2008:</p>
+<ul>
+<li><strong>Riesgo de liquidez:</strong> ser solvente pero no poder convertir activos en efectivo a tiempo. Es
+  lo que mide el LCR de la Semana 34, y lo que mató a Lehman y a Northern Rock.</li>
+<li><strong>Riesgo sistémico:</strong> que el fallo de una entidad contagie al sistema entero por
+  interconexión. Es la razón de que existan las entidades &ldquo;demasiado grandes para caer&rdquo; y los
+  colchones de capital adicionales que se les exigen.</li>
+</ul>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

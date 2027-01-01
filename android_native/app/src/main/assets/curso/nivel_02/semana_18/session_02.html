@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 18 · Sesión 2: Profundización</h1>
+<h2>3. Paso a Paso: Cómo Proyectar</h2>
+<h3>A. El Estado de Resultados (P&amp;L)</h3>
+<p>Se proyecta de arriba hacia abajo usando combinaciones de matemáticas y estadística:</p>
+<ul>
+<li><strong>Ventas (Revenue):</strong> Se proyecta usando el crecimiento porcentual histórico o una regresión lineal. (Año 1 = Ventas Año 0 * (1 + Tasa de Crecimiento)).</li>
+<li><strong>Costo de Ventas (COGS):</strong> Se proyecta como un porcentaje de las Ventas (Ej. Si el margen bruto histórico es 40%, COGS será 60% de las ventas).</li>
+<li><strong>Depreciación:</strong> No se proyecta en el P&amp;L. Se jala de la pestaña de <em>PP&amp;E Schedule</em> (donde calculas cuánto se deprecia la maquinaria existente + la nueva).</li>
+<li><strong>Intereses:</strong> Se jalan de la pestaña de <em>Debt Schedule</em> (donde calculas la deuda promedio del año por la tasa de interés).</li>
+<li><strong>Impuestos:</strong> Se calcula como (EBT * Tasa de Impuesto). </li>
+<li><strong>Utilidad Neta:</strong> Fluye mágicamente al Balance General (a Ganancias Retenidas) y al Flujo de Efectivo (como base del CFO).</li>
+</ul>
+<h3>B. El Balance General (Balance Sheet)</h3>
+<p>Proyectar el Balance es más difícil porque requiere calendarios de apoyo (<em>Schedules</em>).</p>
+<ul>
+<li><strong>Capital de Trabajo (Activo Corriente):</strong> </li>
+<li>Cuentas por Cobrar = Días de Cobranza / 365 * Ventas. </li>
+<li>Inventario = Días de Inventario / 365 * COGS.</li>
+<li><strong>Propiedad, Planta y Equipo (PP&amp;E):</strong> Se necesita un <em>Schedule</em> de PP&amp;E. </li>
+<li>Fórmula: PP&amp;E Año 1 = PP&amp;E Año 0 + CapEx (Inversión nueva) - Depreciación del año.</li>
+<li><strong>Deuda (Pasivos Largo Plazo):</strong> Se necesita un <em>Debt Schedule</em>. Deuda Año 1 = Deuda Año 0 - Amortización del principal + Nueva deuda emitida.</li>
+</ul>
+<h3>C. La Conexión Final: El &ldquo;Plug&rdquo; de Efectivo (Circulo Virtuoso)</h3>
+<p>Una vez que tienes todo proyectado, el Flujo de Efectivo resume los cambios. </p>
+<ol>
+<li>Utilidad Neta + Depreciación + Cambios en Capital de Trabajo - CapEx = Flujo de Caja Libre Operativo (CFO).</li>
+<li>CFO + Emisión/Reembolso de Deuda + Dividendos = Variación Neta de Efectivo.</li>
+<li><strong>El Circulo:</strong> La &ldquo;Variación Neta de Efectivo&rdquo; de este año es la cuenta de &ldquo;Efectivo&rdquo; que debe aparecer al final del Balance General del próximo año. </li>
+<li>Si el Efectivo entra como activo, hace que el Balance cuadre. <strong>El Efectivo es el &ldquo;Plug&rdquo; (tapón)</strong> que hace que <span class="arithmatex">\(Activos = Pasivos + Patrimonio\)</span> en tu modelo.</li>
+</ol>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

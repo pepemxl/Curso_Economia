@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 7 · Sesión 2: Profundización</h1>
+<h2>4. El Ciclo Contable</h2>
+<p>Es el proceso continuo paso a paso que la contabilidad de una empresa realiza cada año. </p>
+<ol>
+<li><strong>Identificar y medir la transacción:</strong> Ocurre un evento económico (Ej. se compra una máquina). Se recoge el comprobante o factura.</li>
+<li><strong>Asiento en el Libro Diario (Journal Entry):</strong> Se registra la transacción cronológicamente usando la partida doble (Débitos y Créditos).</li>
+<li><strong>Traspaso al Libro Mayor (Ledger):</strong> Las cantidades de los asientos del diario se copian a las cuentas individuales (cuenta de &ldquo;Efectivo&rdquo;, cuenta de &ldquo;Bancos&rdquo;, etc.). Se usa la &ldquo;Cuenta T&rdquo; para visualizar esto.</li>
+<li><strong>Balanza de Comprobación (Trial Balance):</strong> Se hace una lista de todas las cuentas con sus saldos finales y se comprueba que la suma de los Débitos sea igual a la suma de los Créditos. Si no cuadra, hay un error matemático de registro.</li>
+<li><strong>Asientos de Ajuste:</strong> Al final del periodo, se ajustan cuentas que no se han registrado día a día (Ej. depreciación de la máquina, pago de salarios acumulados no pagados).</li>
+<li><strong>Estados Financieros:</strong> Se elaboran los reportes finales (Estado de Resultados, Balance General - vista en Semana 8).</li>
+<li><strong>Cierre (Closing entries):</strong> Se &ldquo;cierran&rdquo; las cuentas temporales (ingresos y gastos) contra la cuenta de patrimonio, dejándolas en cero para empezar el nuevo año.</li>
+</ol>
+<hr />
+<h2>La regla mecánica de los débitos y créditos</h2>
+<p>Los principiantes intentan razonar cada asiento desde cero y se pierden. Los contadores usan una
+regla mecánica que nunca falla. Las cinco cuentas se dividen en dos familias según <strong>de qué lado
+de la ecuación viven</strong>:</p>
+<div class="arithmatex">\[\underbrace{\text{ACTIVO}}_{\text{izquierda}} \;=\; \underbrace{\text{PASIVO} + \text{PATRIMONIO}}_{\text{derecha}}\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Naturaleza</th>
+<th>Aumenta con</th>
+<th>Disminuye con</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Activo</strong></td>
+<td>Deudora</td>
+<td><strong>Débito</strong></td>
+<td>Crédito</td>
+</tr>
+<tr>
+<td><strong>Gasto</strong></td>
+<td>Deudora</td>
+<td><strong>Débito</strong></td>
+<td>Crédito</td>
+</tr>
+<tr>
+<td><strong>Pasivo</strong></td>
+<td>Acreedora</td>
+<td>Débito</td>
+<td><strong>Crédito</strong></td>
+</tr>
+<tr>
+<td><strong>Patrimonio</strong></td>
+<td>Acreedora</td>
+<td>Débito</td>
+<td><strong>Crédito</strong></td>
+</tr>
+<tr>
+<td><strong>Ingreso</strong></td>
+<td>Acreedora</td>
+<td>Débito</td>
+<td><strong>Crédito</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Por qué gastos e ingresos siguen esa lógica.</strong> Ambos son en realidad cuentas de patrimonio
+disfrazadas: un ingreso <em>aumenta</em> el patrimonio (por eso se acredita, como el patrimonio), y un
+gasto lo <em>reduce</em> (por eso se debita, en sentido contrario). Al cerrar el ejercicio, ambas se
+vuelcan sobre las Ganancias Retenidas y quedan en cero. Son temporales; las otras tres son
+permanentes.</p>
+<div class="admonition warning">
+<p class="admonition-title">Débito no significa &lsquo;bueno&rsquo; ni crédito &lsquo;malo&rsquo;</p>
+<p>En el lenguaje cotidiano asociamos &ldquo;crédito&rdquo; con recibir y &ldquo;débito&rdquo; con pagar, y esa
+intuición <strong>es engañosa aquí</strong>. En contabilidad son simplemente <strong>izquierda</strong> y <strong>derecha</strong>:
+débito es la columna izquierda de la cuenta T, crédito la derecha. Nada más.</p>
+<p>Por eso cuando el banco te dice que &ldquo;abonó&rdquo; (acreditó) tu cuenta, desde <em>su</em> contabilidad
+está aumentando un <strong>pasivo</strong>: te debe ese dinero. Tu depósito es un activo tuyo y un pasivo
+del banco. Ese mismo hecho es la base de la creación de dinero que estudiarás en la
+Semana 33.</p>
+</div>
+<hr />
+<h2>Devengo frente a caja: la distinción que lo explica casi todo</h2>
+<p>La contabilidad puede llevarse con dos criterios, y entender la diferencia es la base de todo el
+análisis financiero posterior:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Base de devengo</strong> (<em>accrual</em>)</th>
+<th><strong>Base de caja</strong> (<em>cash</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingreso se reconoce</td>
+<td>cuando se <strong>gana</strong> (se entrega el bien)</td>
+<td>cuando se <strong>cobra</strong></td>
+</tr>
+<tr>
+<td>Gasto se reconoce</td>
+<td>cuando se <strong>incurre</strong></td>
+<td>cuando se <strong>paga</strong></td>
+</tr>
+<tr>
+<td>Obligatoria para</td>
+<td>empresas auditadas (NIIF, US GAAP)</td>
+<td>muy pequeños negocios, fiscalidad simplificada</td>
+</tr>
+</tbody>
+</table></div>
+<p>Las normas contables exigen <strong>devengo</strong> por el <em>principio de correspondencia</em>: los gastos deben
+reconocerse en el mismo período que los ingresos que ayudaron a generar. Si vendes en diciembre
+y cobras en febrero, la venta es de diciembre.</p>
+<p><strong>Y aquí nace el problema central del análisis financiero.</strong> Como la utilidad se calcula por
+devengo pero las facturas se pagan con efectivo, <strong>una empresa puede ser rentable y quedarse sin
+caja</strong>. Es la causa de quiebra más común en empresas que crecen rápido, y la razón por la que
+existe un estado financiero entero —el de Flujos de Efectivo (Semana 9)— dedicado a reconciliar
+ambos mundos.</p>
+<hr />
+<h2>Los asientos de ajuste: dónde vive el criterio (y la manipulación)</h2>
+<p>El paso 5 del ciclo es el más delicado, porque es el único que depende de <strong>juicios</strong>, no de
+comprobantes. Los cuatro tipos:</p>
+<ol>
+<li><strong>Gastos devengados no pagados.</strong> Salarios de la última quincena de diciembre que se pagan en
+   enero: <em>Débito Gasto de sueldos / Crédito Sueldos por pagar</em>.</li>
+<li><strong>Ingresos devengados no cobrados.</strong> Servicio prestado en diciembre, facturado en enero:
+   <em>Débito Cuentas por cobrar / Crédito Ingresos</em>.</li>
+<li><strong>Gastos pagados por anticipado que se consumen.</strong> Una póliza anual pagada en enero se
+   consume mes a mes: <em>Débito Gasto de seguro / Crédito Seguros pagados por anticipado</em>.</li>
+<li><strong>Ingresos cobrados por anticipado que se ganan.</strong> Una suscripción anual cobrada por
+   adelantado: <em>Débito Ingresos diferidos (pasivo) / Crédito Ingresos</em>.</li>
+</ol>
+<p>A ellos se suma la <strong>depreciación</strong>, que reparte el costo de un activo a lo largo de su vida
+útil sin que salga efectivo alguno.</p>
+<div class="admonition danger">
+<p class="admonition-title">Por qué un analista vigila los ajustes</p>
+<p>Los asientos de ajuste no tienen factura que los respalde: dependen de estimaciones sobre
+vidas útiles, incobrables o grado de avance de un contrato. Son, por tanto, <strong>la puerta de
+entrada de la contabilidad creativa</strong>.</p>
+<p>Señales que hay que mirar:</p>
+<ul>
+<li><strong>Cuentas por cobrar creciendo más rápido que las ventas</strong> → reconocimiento agresivo de
+  ingresos.</li>
+<li><strong>Vidas útiles inusualmente largas</strong> frente a las de los competidores → menor depreciación,
+  mayor utilidad.</li>
+<li><strong>Provisión de incobrables que baja</strong> mientras la cartera envejece.</li>
+<li><strong>Ingresos diferidos que caen</strong> de golpe → se está adelantando el reconocimiento.</li>
+</ul>
+<p>Todas ellas comparten un síntoma común: <strong>la utilidad crece pero el flujo de caja operativo
+no la acompaña.</strong> Ese será el diagnóstico que practiques en la Semana 10.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

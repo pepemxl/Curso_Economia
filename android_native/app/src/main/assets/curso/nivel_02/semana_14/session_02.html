@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 14 · Sesión 2: Profundización</h1>
+<h2>4. Medidas de Dispersión (El Alma del Riesgo)</h2>
+<p>Saber que el retorno promedio de una acción es del 10% no sirve de nada si no sabes <em>cuánto se aleja</em> ese retorno del 10% en los peores y mejores años. La dispersión mide el riesgo.</p>
+<ol>
+<li><strong>Rango (Range):</strong> La diferencia entre el valor máximo y el mínimo. Muy básico y sensible a outliers.</li>
+<li><strong>Varianza (<span class="arithmatex">\(\sigma^2\)</span> o <span class="arithmatex">\(s^2\)</span>):</strong> El promedio de las desviaciones al cuadrado respecto a la media.</li>
+<li><em>Fórmula (Muestra):</em> <span class="arithmatex">\(s^2 = \frac{\sum (x_i - \bar{x})^2}{n - 1}\)</span></li>
+<li><em>(Nota: Se elevan al cuadrado para que los valores negativos no anulen a los positivos).</em></li>
+<li><strong>Desviación Estándar (<span class="arithmatex">\(\sigma\)</span> o <span class="arithmatex">\(s\)</span>):</strong> Es la raíz cuadrada de la varianza.</li>
+<li><em>Fórmula:</em> <span class="arithmatex">\(s = \sqrt{s^2}\)</span><blockquote>
+<p><strong>💥 Impacto Financiero:</strong> La Desviación Estándar es la definición matemática universal de <strong>&ldquo;Volatilidad&rdquo;</strong>. Un bono del gobierno tiene una desviación estándar del 3% (bajo riesgo). Una criptomoneda tiene una desviación estándar del 80% (alto riesgo). A mayor desviación, mayor es el riesgo de perder o ganar dinero.</p>
+</blockquote>
+</li>
+<li><strong>Coeficiente de Variación (CV):</strong> Es la desviación estándar dividida por la media. <span class="arithmatex">\(CV = \frac{s}{\bar{x}}\)</span></li>
+<li>Sirve para comparar el riesgo relativo entre dos inversiones. Te dice cuánto riesgo asumas por cada unidad de retorno.</li>
+</ol>
+<hr />
+<h2>5. Asimetría (Skewness) y Gráficos</h2>
+<p>No todos los datos se distribuyen de forma perfecta simétrica (como una campana perfecta).</p>
+<ul>
+<li><strong>Distribución Simétrica:</strong> Media = Mediana = Moda. (Ej. Altura de hombres adultos).</li>
+<li><strong>Sesgo Positivo (Right-skewed):</strong> La cola larga está hacia la derecha. La media es mayor que la mediana. <em>Ejemplo financiero:</em> Los retornos de las acciones de startups. La mayoría quiebra (retornos de -100%), pero unas pocas dan retornos de +10,000%. <em>(Media Alta, Mediana Baja).</em></li>
+<li><strong>Sesgo Negativo (Left-skewed):</strong> La cola larga está hacia la izquierda. <em>Ejemplo financiero:</em> Retornos de venta de opciones (Ventas de Put desnudos). La mayoría de los meses ganas un pequeño premio (primas), pero ocasionalmente sufres pérdidas masivas (-500%). ¡Cuidado con estas estrategias!</li>
+</ul>
+<hr />
+<h2>Asimetría y curtosis: por qué los retornos no son una campana</h2>
+<p>La media y la desviación estándar describen bien una distribución <strong>normal</strong>. Los retornos
+financieros no lo son, y los dos momentos siguientes explican por qué.</p>
+<p><strong>Asimetría (<em>skewness</em>) — el tercer momento</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Forma</th>
+<th>Relación</th>
+<th>Ejemplo financiero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Positiva</strong></td>
+<td>Cola larga a la derecha</td>
+<td>Media &gt; Mediana</td>
+<td>Capital riesgo: muchas pérdidas pequeñas, pocos aciertos enormes</td>
+</tr>
+<tr>
+<td><strong>Simétrica</strong></td>
+<td>Campana</td>
+<td>Media = Mediana</td>
+<td>El supuesto de los modelos</td>
+</tr>
+<tr>
+<td><strong>Negativa</strong></td>
+<td>Cola larga a la izquierda</td>
+<td><strong>Media &lt; Mediana</strong></td>
+<td><strong>Acciones</strong>: subidas graduales, caídas abruptas</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Los retornos bursátiles tienen asimetría negativa</strong>, y eso importa: significa que el
+&ldquo;escenario típico&rdquo; es mejor que el promedio, pero cuando va mal, va <strong>muy</strong> mal. Un inversionista
+que solo mire la media subestima la profundidad de las caídas.</p>
+<p><strong>Curtosis — el cuarto momento</strong></p>
+<p>Mide el grosor de las colas. La normal tiene curtosis 3 (<em>exceso</em> de curtosis = 0).</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Curtosis</th>
+<th>Nombre</th>
+<th>Implicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 3</td>
+<td>Platicúrtica</td>
+<td>Colas finas; eventos extremos aún más raros</td>
+</tr>
+<tr>
+<td>= 3</td>
+<td>Mesocúrtica</td>
+<td>Normal</td>
+</tr>
+<tr>
+<td><strong>&gt; 3</strong></td>
+<td><strong>Leptocúrtica</strong></td>
+<td><strong>Colas gordas</strong>: los extremos ocurren mucho más de lo previsto</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Los retornos diarios de acciones tienen curtosis típica entre 5 y 10.</strong> No es un detalle
+técnico: es la razón matemática de que los modelos basados en normalidad <strong>subestimen
+sistemáticamente el riesgo de cola</strong>, y de que Basilea III exija complementar el VaR con
+Expected Shortfall (Semana 32).</p>
+<p>Para dimensionarlo: bajo normalidad, una caída de 5 desviaciones estándar debería ocurrir una
+vez cada <strong>7.000 años</strong>. En los mercados reales ocurre cada pocos años.</p>
+<hr />
+<h2>La covarianza y la correlación: la base de todo lo que viene</h2>
+<p>Hasta ahora hemos medido el riesgo de <strong>un</strong> activo. La gestión de carteras necesita medir cómo
+se mueven <strong>dos</strong> activos juntos.</p>
+<p><strong>Covarianza:</strong></p>
+<div class="arithmatex">\[Cov(X,Y) = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{n-1}\]</div>
+<p>El problema de la covarianza es que sus unidades son ininterpretables (%² ) y su magnitud
+depende de la escala. Por eso se normaliza:</p>
+<p><strong>Correlación:</strong></p>
+<div class="arithmatex">\[\rho_{XY} = \frac{Cov(X,Y)}{\sigma_X \sigma_Y} \qquad -1 \le \rho \le +1\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\rho\)</span></th>
+<th>Interpretación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(+1\)</span></td>
+<td>Se mueven idénticamente</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(+0.7\)</span></td>
+<td>Fuerte relación positiva</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(0\)</span></td>
+<td><strong>Sin relación lineal</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(-0.7\)</span></td>
+<td>Fuerte relación inversa</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(-1\)</span></td>
+<td>Espejos perfectos</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning">
+<p class="admonition-title">Tres advertencias sobre la correlación</p>
+<ol>
+<li><strong><span class="arithmatex">\(\rho = 0\)</span> no significa independencia.</strong> Solo significa que no hay relación <strong>lineal</strong>.
+   Si <span class="arithmatex">\(Y = X^2\)</span>, la correlación puede ser cero y sin embargo <span class="arithmatex">\(Y\)</span> está perfectamente
+   determinada por <span class="arithmatex">\(X\)</span>.</li>
+<li><strong>La correlación no es estable.</strong> Se calcula sobre una ventana histórica y cambia con el
+   régimen de mercado. En las crisis, las correlaciones entre activos de riesgo convergen
+   hacia 1 justo cuando la diversificación haría falta.</li>
+<li><strong>Correlación no es causalidad.</strong> Es el error de la regresión espuria que verás en la
+   Semana 16, y cuesta dinero real en construcción de carteras.</li>
+</ol>
+<p>La correlación es el ingrediente central de la frontera eficiente de Markowitz (Semana 39):
+combinar activos con <span class="arithmatex">\(\rho &lt; 1\)</span> reduce el riesgo de la cartera <strong>sin sacrificar retorno
+esperado</strong>. Es lo más parecido a un almuerzo gratis que hay en finanzas.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

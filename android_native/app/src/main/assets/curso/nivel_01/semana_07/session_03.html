@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 7 · Sesión 3: Aplicación Práctica</h1>
+<h2>5. Ejercicio Práctico: La Startup &ldquo;TechRise S.A.&rdquo;</h2>
+<p>Acabas de fundar una empresa de software. Estas fueron tus primeras transacciones en Enero:</p>
+<p><strong>Transacción 1:</strong> Inviertes <span class="arithmatex">\(\$10,000\)</span> de tu propio bolsillo para crear la empresa (capital).</p>
+<ul>
+<li>Análisis: Entra efectivo a la empresa (Activo Aumenta -&gt; Debitas). Al mismo tiempo, registras el aporte de los dueños (Patrimonio Aumenta -&gt; Acreditas).</li>
+<li><strong>Asiento en el Libro Diario:</strong></li>
+<li>Débito: Cuenta &ldquo;Efectivo&rdquo; <span class="arithmatex">\(\$10,000\)</span></li>
+<li>Crédito: Cuenta &ldquo;Capital Social&rdquo; <span class="arithmatex">\(\$10,000\)</span></li>
+<li><em>Comprobación Ecuación:</em> <span class="arithmatex">\(A (10,000) = P (0) + E (10,000)\)</span>. ¡Balancea!</li>
+</ul>
+<p><strong>Transacción 2:</strong> Compras computadoras por <span class="arithmatex">\(\$3,000\)</span> en efectivo.</p>
+<ul>
+<li>Análisis: Entra un nuevo activo, las computadoras (Equipo aumenta -&gt; Debitas). Sale efectivo de las arcas (Activo Efectivo disminuye -&gt; Acreditas).</li>
+<li><strong>Asiento en el Libro Diario:</strong></li>
+<li>Débito: Cuenta &ldquo;Equipo de Cómputo&rdquo; <span class="arithmatex">\(\$3,000\)</span></li>
+<li>Crédito: Cuenta &ldquo;Efectivo&rdquo; <span class="arithmatex">\(\$3,000\)</span></li>
+<li><em>Comprobación Ecuación:</em> El total de Activos seguía siendo 10,000, pero cambió su composición: Efectivo 7,000 + Equipos 3,000. Pasivos 0, Patrimonio 10,000. ¡Balancea!</li>
+</ul>
+<p><strong>Transacción 3:</strong> Compras licencias de software para revender por <span class="arithmatex">\(\$2,000\)</span>, pero el proveedor te da 30 días de crédito para pagar.</p>
+<ul>
+<li>Análisis: Entra inventario de software (Activo Aumenta -&gt; Debitas). Nace una deuda con el proveedor (Pasivo Aumenta -&gt; Acreditas).</li>
+<li><strong>Asiento en el Libro Diario:</strong></li>
+<li>Débito: Cuenta &ldquo;Inventario&rdquo; <span class="arithmatex">\(\$2,000\)</span></li>
+<li>Crédito: Cuenta &ldquo;Cuentas por Pagar&rdquo; (Pasivo) <span class="arithmatex">\(\$2,000\)</span></li>
+<li><em>Comprobación Ecuación final:</em> </li>
+<li>Activos = 7,000 (Efectivo) + 3,000 (Equipos) + 2,000 (Inventario) = <span class="arithmatex">\(\$12,000\)</span></li>
+<li>Pasivos = 2,000 (Cuentas por Pagar)</li>
+<li>Patrimonio = 10,000 (Capital)</li>
+<li><strong><span class="arithmatex">\(12,000 (A) = 2,000 (P) + 10,000 (E)\)</span></strong>. ¡Perfecto!</li>
+</ul>
+<hr />
+<h2>Continuación: las transacciones que sí tocan el Estado de Resultados</h2>
+<p>Las tres primeras transacciones de TechRise solo movieron el Balance. Sigamos con febrero, donde
+por fin aparece el negocio.</p>
+<p><strong>Transacción 4:</strong> Vendes licencias por <strong><span class="arithmatex">\(\$5,000\)</span></strong>, cobrando <span class="arithmatex">\(\$3,000\)</span> al contado y dejando
+<span class="arithmatex">\(\$2,000\)</span> a crédito. El costo de esas licencias (que tenías en inventario) fue de <span class="arithmatex">\(\$1,200\)</span>.</p>
+<p>Ojo: <strong>son dos asientos</strong>, no uno. Uno reconoce el ingreso, otro da de baja el inventario.</p>
+<p><em>Asiento 4a — Reconocimiento del ingreso:</em></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Débito</th>
+<th>Crédito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Efectivo (Activo)</td>
+<td>3,000</td>
+<td></td>
+</tr>
+<tr>
+<td>Cuentas por Cobrar (Activo)</td>
+<td>2,000</td>
+<td></td>
+</tr>
+<tr>
+<td>Ingresos por ventas</td>
+<td></td>
+<td>5,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Asiento 4b — Costo de la mercancía vendida:</em></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Débito</th>
+<th>Crédito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Costo de ventas (Gasto)</td>
+<td>1,200</td>
+<td></td>
+</tr>
+<tr>
+<td>Inventario (Activo)</td>
+<td></td>
+<td>1,200</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Transacción 5:</strong> Pagas <span class="arithmatex">\(\$800\)</span> de sueldos del mes en efectivo.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Débito</th>
+<th>Crédito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gasto de sueldos</td>
+<td>800</td>
+<td></td>
+</tr>
+<tr>
+<td>Efectivo (Activo)</td>
+<td></td>
+<td>800</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Transacción 6 (ajuste):</strong> Las computadoras de <span class="arithmatex">\(\$3,000\)</span> tienen una vida útil de 3 años. La
+depreciación mensual es <span class="arithmatex">\(3{,}000 / 36 = \$83.33\)</span>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Cuenta</th>
+<th>Débito</th>
+<th>Crédito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gasto de depreciación</td>
+<td>83.33</td>
+<td></td>
+</tr>
+<tr>
+<td>Depreciación acumulada (contra-activo)</td>
+<td></td>
+<td>83.33</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nótese que <strong>no se acredita directamente la cuenta &ldquo;Equipo&rdquo;</strong>: se usa una cuenta correctora
+(<em>Depreciación acumulada</em>) para conservar visible el costo histórico del activo. En el balance
+aparecerán ambos, y su diferencia es el <strong>valor neto en libros</strong>.</p>
+<hr />
+<h2>Cierre del período: del libro diario a los estados</h2>
+<p><strong>Estado de Resultados de febrero:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Monto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ingresos por ventas</td>
+<td>5,000.00</td>
+</tr>
+<tr>
+<td>(−) Costo de ventas</td>
+<td>(1,200.00)</td>
+</tr>
+<tr>
+<td><strong>Utilidad bruta</strong></td>
+<td><strong>3,800.00</strong></td>
+</tr>
+<tr>
+<td>(−) Sueldos</td>
+<td>(800.00)</td>
+</tr>
+<tr>
+<td>(−) Depreciación</td>
+<td>(83.33)</td>
+</tr>
+<tr>
+<td><strong>Utilidad neta</strong></td>
+<td><strong>2,916.67</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Balance al cierre:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Cuenta</th>
+<th>Monto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ACTIVO</strong></td>
+<td>Efectivo (<span class="arithmatex">\(7{,}000 + 3{,}000 - 800\)</span>)</td>
+<td>9,200.00</td>
+</tr>
+<tr>
+<td></td>
+<td>Cuentas por cobrar</td>
+<td>2,000.00</td>
+</tr>
+<tr>
+<td></td>
+<td>Inventario (<span class="arithmatex">\(2{,}000 - 1{,}200\)</span>)</td>
+<td>800.00</td>
+</tr>
+<tr>
+<td></td>
+<td>Equipo de cómputo</td>
+<td>3,000.00</td>
+</tr>
+<tr>
+<td></td>
+<td>(−) Depreciación acumulada</td>
+<td>(83.33)</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total Activo</strong></td>
+<td><strong>14,916.67</strong></td>
+</tr>
+<tr>
+<td><strong>PASIVO</strong></td>
+<td>Cuentas por pagar</td>
+<td>2,000.00</td>
+</tr>
+<tr>
+<td><strong>PATRIMONIO</strong></td>
+<td>Capital social</td>
+<td>10,000.00</td>
+</tr>
+<tr>
+<td></td>
+<td>Ganancias retenidas (utilidad del período)</td>
+<td>2,916.67</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total Pasivo + Patrimonio</strong></td>
+<td><strong>14,916.67</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="arithmatex">\[14{,}916.67 = 14{,}916.67 \quad ✓\]</div>
+<div class="admonition tip">
+<p class="admonition-title">El detalle que revela por qué existe el estado de flujos</p>
+<p>La utilidad neta del mes fue de <strong>$$2,916.67</strong>, pero el efectivo solo aumentó en
+<span class="arithmatex">\(\$2,200\)</span> (de 7,000 a 9,200). ¿Dónde está la diferencia?</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Utilidad neta</td>
+<td>+2,916.67</td>
+</tr>
+<tr>
+<td>(+) Depreciación (no salió caja)</td>
+<td>+83.33</td>
+</tr>
+<tr>
+<td>(−) Aumento de cuentas por cobrar (no se cobró)</td>
+<td>(2,000.00)</td>
+</tr>
+<tr>
+<td>(+) Disminución de inventario (de 2,000 a 800; ya estaba pagado a crédito)</td>
+<td>+1,200.00</td>
+</tr>
+<tr>
+<td><strong>Variación del efectivo</strong></td>
+<td><strong>+2,200.00</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ganaste <span class="arithmatex">\(\$2,916\)</span> en el papel, pero <span class="arithmatex">\(\$2,000\)</span> siguen en el bolsillo de tus clientes. Si
+esos clientes no pagan, la utilidad era ficticia. <strong>Esa es exactamente la conciliación que
+formaliza el método indirecto de la Semana 9.</strong></p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

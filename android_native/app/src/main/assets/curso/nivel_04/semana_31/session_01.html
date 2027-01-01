@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 31 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Comprender la arquitectura de la Gestión de Riesgos (Risk Management) y el marco de Basilea.</li>
+<li>Identificar y medir el Riesgo de Mercado (Volatilidad y VaR).</li>
+<li>Calcular el Riesgo de Crédito a través de la Pérdida Esperada (PD, LGD, EAD).</li>
+<li>Entender el Riesgo Operativo y por qué es el más difícil de modelar matemáticamente.</li>
+</ul>
+<hr />
+<h2>2. La Santísima Trinidad del Riesgo (Marco de Basilea)</h2>
+<p>El Comité de Basilea (el regulador bancario global) divide el riesgo en tres categorías fundamentales. Un banco sólido debe provisionar capital para soportar pérdidas en estas tres áreas:</p>
+<h3>A. Riesgo de Mercado (Market Risk)</h3>
+<p>Es el riesgo de que las posiciones de trading de la institución pierdan valor debido a movimientos en los mercados financieros.</p>
+<ul>
+<li><strong>Factores:</strong> Cambios en los precios de las acciones, de las tasas de interés (riesgo de tasa y riesgo de curva), de los tipos de cambio (Forex) o de las materias primas (commodities).</li>
+<li><strong>Medición Estándar:</strong> El <strong>Value at Risk (VaR)</strong>. El VaR te dice: <em>&ldquo;Estoy 99% seguro de que en condiciones normales de mercado, mi portafolio NO perderá más de $X millones en el próximo mes&rdquo;</em>. (Lo calcularemos en Excel la próxima semana usando la Distribución Normal de la Semana 15).</li>
+</ul>
+<hr />
+<h2>Las tres líneas de defensa</h2>
+<p>El marco de gobernanza del riesgo se organiza en tres capas independientes, y su separación es
+tan importante como los modelos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Línea</th>
+<th>Quién</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Primera</strong></td>
+<td>Las áreas de negocio (<em>front office</em>)</td>
+<td><strong>Asumen</strong> y gestionan el riesgo día a día. Son dueñas de sus riesgos.</td>
+</tr>
+<tr>
+<td><strong>Segunda</strong></td>
+<td>Gestión de Riesgos y Cumplimiento</td>
+<td><strong>Vigilan, miden y limitan.</strong> Independientes del negocio, reportan al consejo.</td>
+</tr>
+<tr>
+<td><strong>Tercera</strong></td>
+<td>Auditoría interna</td>
+<td><strong>Verifica</strong> que las dos primeras funcionan. Reporta directamente al comité de auditoría.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Por qué la independencia es innegociable.</strong> Si quien mide el riesgo depende jerárquicamente
+de quien lo asume, el conflicto de interés es evidente: nadie va a reportar que su propio
+negocio es peligroso justo antes del reparto de bonos.</p>
+<p>Casi todos los grandes desastres operativos comparten el mismo fallo: <strong>la primera y la segunda
+línea estaban en la misma persona o en el mismo jefe.</strong> Nick Leeson en Barings controlaba
+simultáneamente la mesa de negociación y su liquidación; nadie independiente miraba sus cifras.</p>
+<hr />
+<h2>El apetito de riesgo: convertir la estrategia en límites</h2>
+<p>Antes de medir nada hay que decidir <strong>cuánto riesgo se está dispuesto a asumir</strong>. Ese es el
+<strong>apetito de riesgo</strong>, lo aprueba el consejo de administración, y se traduce en límites
+operativos concretos:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Declaración de apetito</strong></td>
+<td>&ldquo;No aceptamos pérdidas anuales superiores al 15 % del capital con un 99 % de confianza&rdquo;</td>
+</tr>
+<tr>
+<td><strong>Límites por tipo de riesgo</strong></td>
+<td>VaR de mercado máximo: <span class="arithmatex">\(\$50\)</span> M diarios</td>
+</tr>
+<tr>
+<td><strong>Límites de concentración</strong></td>
+<td>Ningún deudor puede superar el 5 % de la cartera</td>
+</tr>
+<tr>
+<td><strong>Límites operativos</strong></td>
+<td>Stop-loss por mesa, por operador, por instrumento</td>
+</tr>
+<tr>
+<td><strong>Umbrales de escalamiento</strong></td>
+<td>Al 80 % del límite se notifica al comité; al 100 % se cierra posición</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La secuencia lógica del proceso</strong> es siempre la misma, y ninguna etapa se puede saltar:</p>
+<div class="mermaid">flowchart LR
+    A["1 · IDENTIFICAR&lt;br/&gt;¿a qué estoy expuesto?"] --&gt; B["2 · MEDIR&lt;br/&gt;¿cuánto puedo perder?"]
+    B --&gt; C["3 · DECIDIR&lt;br/&gt;¿acepto, mitigo,&lt;br/&gt;transfiero o evito?"]
+    C --&gt; D["4 · MONITOREAR&lt;br/&gt;¿sigue dentro del límite?"]
+    D --&gt; A
+
+    C --&gt; C1["Aceptar&lt;br/&gt;(dentro del apetito)"]
+    C --&gt; C2["Mitigar&lt;br/&gt;(controles, diversificación)"]
+    C --&gt; C3["Transferir&lt;br/&gt;(seguros, derivados)"]
+    C --&gt; C4["Evitar&lt;br/&gt;(no hacer el negocio)"]
+
+    style A fill:#1f77b4,color:#fff
+    style C fill:#ff7f0e,color:#fff
+    style D fill:#2ca02c,color:#fff</div>
+<div class="admonition warning">
+<p class="admonition-title">El riesgo que ningún marco captura del todo</p>
+<p>Los tres riesgos de Basilea —mercado, crédito, operativo— son los que tienen modelo. Hay
+otros que importan tanto o más y se resisten a la cuantificación:</p>
+<ul>
+<li><strong>Riesgo de modelo.</strong> El riesgo de que tu modelo de riesgo esté equivocado. Es
+  recursivo y por eso incómodo, pero fue el corazón de 2008: los modelos de las agencias de
+  calificación asumían correlaciones que no se cumplieron.</li>
+<li><strong>Riesgo de liquidez.</strong> Ser solvente y no poder pagar. Mató a Lehman y a Northern Rock, y
+  es el que mide el LCR de la Semana 34.</li>
+<li><strong>Riesgo reputacional.</strong> No aparece en ningún balance hasta que aparece en todos.</li>
+<li><strong>Riesgo estratégico.</strong> Que el negocio entero deje de tener sentido. Kodak gestionaba
+  impecablemente su riesgo de mercado y de crédito mientras la fotografía digital hacía
+  irrelevante su modelo.</li>
+</ul>
+<p>Por eso la gestión de riesgos no es un ejercicio matemático: es un ejercicio de
+<strong>imaginación disciplinada</strong> sobre qué puede salir mal.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/mermaid/mermaid.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 16 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: Prediciendo los Ingresos de una aerolínea</h2>
+<p>Quieres predecir los Ingresos por Pasajeros (<span class="arithmatex">\(Y\)</span>, en millones) de una aerolínea basándote en el PIB Nacional (<span class="arithmatex">\(X\)</span>, en miles de millones). Corres un modelo de regresión en Excel ( usando la herramienta Análisis de Datos) y obtienes estos resultados:</p>
+<ul>
+<li><strong>Intercepto (<span class="arithmatex">\(\beta_0\)</span>):</strong> 50</li>
+<li><strong>Coeficiente del PIB (<span class="arithmatex">\(\beta_1\)</span>):</strong> 2.5</li>
+<li><strong>p-value del coeficiente:</strong> 0.01</li>
+<li><strong>R-cuadrado (<span class="arithmatex">\(R^2\)</span>):</strong> 0.78</li>
+</ul>
+<p><strong>Interpretación financiera:</strong></p>
+<ol>
+<li><strong>El p-value (0.01)</strong> es menor a 0.05. El PIB es un predictor estadísticamente significativo.</li>
+<li><strong>El Coeficiente (2.5):</strong> Por cada mil millones de dólares que crezca el PIB, los ingresos de la aerolínea subirán 2.5 millones.</li>
+<li><strong>El Intercepto (50):</strong> Si el PIB fuera cero (sólo teoría), la aerolínea tendría ingresos base de 50 millones.</li>
+<li><strong>R-cuadrado (0.78):</strong> El 78% de los ingresos de la aerolínea se explican por el PIB. El restante 22% se debe a factores no contemplados (precio del petróleo, huelgas, tipo de cambio, etc.).</li>
+</ol>
+<hr />
+<h2>Segundo ejercicio: interpretar una salida de regresión completa</h2>
+<p>Un analista estima el siguiente modelo para las ventas trimestrales de una cadena de retail:</p>
+<div class="arithmatex">\[\text{Ventas} = \beta_0 + \beta_1 (\text{PIB}) + \beta_2 (\text{Publicidad}) + \beta_3 (\text{Tiendas})\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Coeficiente</th>
+<th>Error estándar</th>
+<th>Estadístico <span class="arithmatex">\(t\)</span></th>
+<th><span class="arithmatex">\(p\)</span>-value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intercepto</td>
+<td>120.0</td>
+<td>45.0</td>
+<td>2.67</td>
+<td>0.012</td>
+</tr>
+<tr>
+<td>PIB (% crec.)</td>
+<td>8.5</td>
+<td>2.1</td>
+<td><strong>4.05</strong></td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>Publicidad ($M)</td>
+<td>3.2</td>
+<td>1.4</td>
+<td><strong>2.29</strong></td>
+<td>0.029</td>
+</tr>
+<tr>
+<td>Nº de tiendas</td>
+<td>0.9</td>
+<td>1.8</td>
+<td><strong>0.50</strong></td>
+<td>0.621</td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="arithmatex">\(R^2 = 0.78\)</span> · <span class="arithmatex">\(R^2\)</span> ajustado <span class="arithmatex">\(= 0.75\)</span> · <span class="arithmatex">\(F = 26.4\)</span> (<span class="arithmatex">\(p &lt; 0.001\)</span>) · <span class="arithmatex">\(n = 40\)</span></p>
+<p><strong>a) ¿Qué variables son significativas?</strong></p>
+<p>La regla rápida: <strong><span class="arithmatex">\(|t| &gt; 2\)</span></strong> equivale aproximadamente a <span class="arithmatex">\(p &lt; 0.05\)</span> con muestras razonables.</p>
+<ul>
+<li><strong>PIB</strong> (<span class="arithmatex">\(t = 4.05\)</span>): altamente significativa.</li>
+<li><strong>Publicidad</strong> (<span class="arithmatex">\(t = 2.29\)</span>): significativa al 5 %.</li>
+<li><strong>Número de tiendas</strong> (<span class="arithmatex">\(t = 0.50\)</span>, <span class="arithmatex">\(p = 0.62\)</span>): <strong>no significativa</strong>.</li>
+</ul>
+<p><strong>b) ¿Por qué el número de tiendas no sale significativo, si obviamente importa?</strong></p>
+<p>Casi con seguridad, por <strong>multicolinealidad</strong>: el número de tiendas está muy correlacionado con
+el gasto en publicidad (más tiendas → más publicidad). Cuando dos regresores se mueven juntos,
+el modelo no puede separar sus efectos y <strong>infla los errores estándar de ambos</strong>.</p>
+<p>Síntomas de multicolinealidad: <span class="arithmatex">\(R^2\)</span> alto con coeficientes individualmente no significativos, y
+un estadístico <span class="arithmatex">\(F\)</span> muy significativo mientras los <span class="arithmatex">\(t\)</span> no lo son. Aquí el <span class="arithmatex">\(F = 26.4\)</span> dice que el
+modelo <strong>en conjunto</strong> explica muchísimo, aunque una variable aislada no destaque.</p>
+<p><strong>c) <span class="arithmatex">\(R^2\)</span> frente a <span class="arithmatex">\(R^2\)</span> ajustado</strong></p>
+<p>El <span class="arithmatex">\(R^2\)</span> <strong>siempre sube</strong> al añadir variables, aunque sean ruido puro. El <strong>ajustado</strong> penaliza
+por el número de regresores:</p>
+<div class="arithmatex">\[R^2_{aj} = 1 - (1 - R^2)\frac{n-1}{n-k-1}\]</div>
+<p>Si al añadir una variable el <span class="arithmatex">\(R^2\)</span> sube pero el <strong>ajustado baja</strong>, esa variable <strong>no aporta</strong>.</p>
+<p><strong>d) La predicción</strong></p>
+<p>Con PIB creciendo 3 %, publicidad de <span class="arithmatex">\(\$20\)</span> M y 150 tiendas:</p>
+<div class="arithmatex">\[\hat{Y} = 120 + 8.5(3) + 3.2(20) + 0.9(150) = 120 + 25.5 + 64 + 135 = \mathbf{344.5}\]</div>
+<p>Pero un <span class="arithmatex">\(R^2\)</span> de 0,78 significa que el <strong>22 % de la variación queda sin explicar</strong>. La
+predicción es el centro de un intervalo, no una certeza. Reportar &ldquo;344,5&rdquo; sin su intervalo de
+confianza es transmitir una precisión falsa.</p>
+<hr />
+<h2>Los supuestos que hacen válida una regresión</h2>
+<p>Un modelo puede tener un <span class="arithmatex">\(R^2\)</span> espectacular y ser completamente inválido. Los supuestos que
+hay que comprobar:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Supuesto</th>
+<th>Qué pasa si falla</th>
+<th>Cómo detectarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Linealidad</strong></td>
+<td>El modelo está mal especificado</td>
+<td>Gráfico de residuos vs. valores ajustados</td>
+</tr>
+<tr>
+<td><strong>Independencia de los errores</strong></td>
+<td>Errores estándar subestimados → falsa significancia</td>
+<td>Durbin-Watson (crítico en series temporales)</td>
+</tr>
+<tr>
+<td><strong>Homocedasticidad</strong></td>
+<td>Inferencia inválida</td>
+<td>Residuos en forma de embudo</td>
+</tr>
+<tr>
+<td><strong>Normalidad de los residuos</strong></td>
+<td>Intervalos de confianza incorrectos</td>
+<td>Gráfico Q-Q</td>
+</tr>
+<tr>
+<td><strong>Sin multicolinealidad</strong></td>
+<td>Coeficientes inestables</td>
+<td>VIF &gt; 10</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition danger">
+<p class="admonition-title">Correlación no es causalidad — y en finanzas cuesta dinero</p>
+<p>Tres trampas concretas:</p>
+<ul>
+<li><strong>Regresión espuria.</strong> Dos series con tendencia creciente correlacionan aunque no tengan
+  ninguna relación. El caso clásico: el consumo de queso <em>mozzarella</em> correlaciona al 95 %
+  con los doctorados en ingeniería civil. En series temporales financieras, <strong>siempre</strong>
+  trabaja con retornos o diferencias, no con niveles.</li>
+<li><strong>Variable omitida.</strong> Si falta un factor que afecta a ambas variables, el coeficiente
+  estimado recoge su efecto y está sesgado.</li>
+<li><strong>Sobreajuste (<em>overfitting</em>).</strong> Con suficientes variables se explica el pasado a la
+  perfección y no se predice nada. La prueba real de un modelo es su desempeño <strong>fuera de
+  la muestra</strong>, no su <span class="arithmatex">\(R^2\)</span>.</li>
+</ul>
+<p>En finanzas cuantitativas esto tiene nombre propio: <em>data mining</em>. Si pruebas 100
+estrategias sobre datos históricos, unas 5 parecerán significativas al 5 % <strong>por puro
+azar</strong>. Es exactamente el mismo problema de tasa base del ejercicio de la Semana 15.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

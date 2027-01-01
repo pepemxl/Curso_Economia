@@ -1,0 +1,17 @@
+{
+ "minutos": 120,
+ "aprobatorio": 55,
+ "porArea": {
+  "etica": 7,
+  "servicios": 8,
+  "normativo": 10,
+  "matematicas": 10,
+  "capitales": 8,
+  "deuda": 9,
+  "fondos": 8,
+  "derivados": 7,
+  "riesgos": 6,
+  "analisis": 7
+ },
+ "nota": "Simulacro de práctica de 80 preguntas. El examen real de la Serie 210 tiene 210 preguntas y se aprueba con 600 de 1,100 puntos (≈ 55 %); la AMIB define la lista y el peso de cada materia. Apunta a 64 % o más antes de presentar."
+}

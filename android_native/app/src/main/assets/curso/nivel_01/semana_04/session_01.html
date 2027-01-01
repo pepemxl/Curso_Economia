@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 4 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Comprender cómo se mide el tamaño y la salud de una economía a través del PIB y sus componentes.</li>
+<li>Diferenciar entre valores Nominales y Reales (ajustados por inflación).</li>
+<li>Entender cómo se mide la inflación (IPC) y el desempleo, y por qué son críticos para la política monetaria.</li>
+<li>Comprender el sacrificio entre inflación y desempleo (Curva de Phillips).</li>
+</ul>
+<hr />
+<h2>2. El Producto Interno Bruto (PIB)</h2>
+<p>El PIB es la medida más utilizada para evaluar el tamaño y el crecimiento de una economía. </p>
+<ul>
+<li><strong>Definición:</strong> Es el valor de mercado de todos los <strong>bienes y servicios finales</strong> producidos dentro de las fronteras geográficas de un país, en un período determinado (generalmente un año o un trimestre).</li>
+</ul>
+<p><strong>Reglas de oro del PIB (Cuidado con esto):</strong></p>
+<ol>
+<li><strong>Solo bienes finales:</strong> No se contabilizan los bienes intermedios para evitar el doble conteo. <em>Ejemplo:</em> Si una empresa produce harina (intermedio) y otra produce pan (final), solo el valor del pan entra en el PIB. La harina ya está implícita en el precio del pan.</li>
+<li><strong>Solo producción del período:</strong> Solo cuenta lo producido <em>este año</em>. Si compras una casa de segunda mano construida hace 10 años, esa transacción no suma al PIB de este año (solo suma la comisión del broker inmobiliario, que es un servicio prestado este año).</li>
+<li><strong>Geografía:</strong> Si una empresa alemana produce autos en México, ese valor suma al PIB de México, no al de Alemania. (Magnitud diferente al PNB - Producto Nacional Bruto).</li>
+</ol>
+<h3>La Ecuación Mágica: La Identidad del PIB</h3>
+<p>El PIB se puede calcular sumando todo lo que se gasta en la economía (Enfoque del Gasto). Esta es la ecuación más importante de la macroeconomía:
+$$ PIB = C + I + G + (X - M) $$</p>
+<ul>
+<li><strong>C (Consumo):</strong> Lo que gastan las familias (representa aprox. 60-70% del PIB en la mayoría de los países desarrollados).</li>
+<li><strong>I (Inversión Privada o Bruta):</strong> Compra de maquinaria, equipamientos, construcción de viviendas por empresas e individuos (no confundir con &ldquo;inversión financiera&rdquo; en bolsa).</li>
+<li><strong>G (Gasto Público):</strong> Gasto del gobierno en infraestructura, salarios, defensa. (No incluye transferencias como pensiones o subsidios de desempleo, ya que esos no producen un bien, solo mueven dinero).</li>
+<li><strong>X - M (Exportaciones Netas):</strong> Exportaciones (X) menos Importaciones (M). Si exportamos más de lo que importamos, la balanza es positiva y el PIB sube.</li>
+</ul>
+<hr />
+<h2>3. PIB Nominal vs. PIB Real (El truco de la inflación)</h2>
+<p>El PIB Nominal mide la producción actual using los precios actuales. El problema: si los precios suben mucho por inflación, el PIB Nominal parecerá crecer, aunque el país no haya producido ni un gramo más de bienes.</p>
+<ul>
+<li><strong>PIB Real:</strong> Mide la producción usando precios de un año base constante. Así aislamos el crecimiento real de la producción del engaño de la subida de precios.</li>
+</ul>
+<blockquote>
+<p><strong>💥 Impacto Financiero:</strong> Los analistas financieros <strong>jamás</strong> utilizan el PIB Nominal para evaluar el crecimiento de las ventas de una empresa. Si las ventas de una empresa crecieron 10% nominalmente, pero la inflación fue del 8%, el crecimiento <em>real</em> de la empresa fue solo del 2% (crecimiento orgánico). El resto fue solo inflación trasladada al precio.</p>
+</blockquote>
+<hr />
+<h2>4. Índices de Precios e Inflación</h2>
+<p>La inflación es el aumento sostenido del nivel general de precios, lo que significa una caída en el poder adquisitivo del dinero.</p>
+<p><strong>A. Índice de Precios al Consumidor (IPC):</strong>
+Es el índice más seguido. Mide el costo de una &ldquo;canasta básica&rdquo; de bienes y servicios que compra un consumidor urbano promedio (alimentos, vivienda, transporte, salud).</p>
+<ul>
+<li><strong>Cálculo:</strong> <span class="arithmatex">\((IPC \text{ hoy} - IPC \text{ anterior}) / IPC \text{ anterior} \times 100\)</span></li>
+<li><em>Nota:</em> El IPC es el indicador que usa el Banco Central para decidir si subir o bajar las tasas de interés.</li>
+</ul>
+<p><strong>B. Deflactor del PIB:</strong>
+Es un índice más amplio que el IPC. Mide el cambio en precios de <em>todos</em> los bienes y servicios producidos en el país (incluye maquinaria industrial, edificios de oficinas). </p>
+<ul>
+<li><em>Diferencia clave:</em> El IPC incluye bienes importados (ej. televisores de Corea); el Deflactor del PIB no, solo cuenta lo producido a nivel interno.</li>
+</ul>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

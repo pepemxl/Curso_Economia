@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 17 · Sesión 2: Profundización</h1>
+<h2>4. Función PAGO (Cálculo de Préstamos)</h2>
+<p>Conectado con la Semana 13 (Sistema Francés), Excel calcula la cuota fija de una anualidad con una sola fórmula.</p>
+<ul>
+<li><strong>Sintaxis:</strong> <code>=PAGO(tasa; núm_periodos; valor_presente)</code></li>
+<li><em>Ejemplo:</em> Préstamo de $10,000, al 12% anual a 5 años.</li>
+<li><code>=PAGO(12%; 5; 10000)</code> -&gt; Te dará una cuota anual de <strong>-$2,774.10</strong>. (Excel pone el número en negativo porque es una salida de efectivo desde la perspectiva del prestatario). </li>
+<li><em>Nota de oro:</em> Si el préstamo es mensual, la tasa debe ser mensual y los periodos en meses. <code>=PAGO(1%; 60; 10000)</code>.</li>
+</ul>
+<hr />
+<h2>5. Funciones de Búsqueda: BUSCARV vs. BUSCARX (XLOOKUP)</h2>
+<p>Para modelar financieramente, necesitas extraer datos de hojas enormes (Ej. el Inventario desde la Hoja &ldquo;Balance&rdquo; hacia tu Hoja &ldquo;Ratios&rdquo;).</p>
+<p><strong>A. BUSCARV (VLOOKUP): La veterana</strong>
+Busca un valor en la primera columna de una tabla y devuelve un valor en la misma fila pero en otra columna.</p>
+<ul>
+<li><strong>Sintaxis:</strong> <code>=BUSCARV(valor_buscado; matriz_tabla; indicador_columna; [coincidencia])</code></li>
+<li><strong>Problemas:</strong> (1) Solo busca de izquierda a derecha. (2) Si insertas una columna nueva en medio de la tabla, el &ldquo;indicador de columna&rdquo; (un número fijo como 3 o 4) se rompe y devuelve datos erróneos.</li>
+</ul>
+<p><strong>B. BUSCARX (XLOOKUP): La evolución definitiva</strong>
+Reemplaza a BUSCARV y es la estándar en modelos modernos (requiere Excel 365 o versiones recientes).</p>
+<ul>
+<li><strong>Sintaxis:</strong> <code>=BUSCARX(valor_buscado; matriz_buscada; matriz_devuelta)</code></li>
+<li><strong>Ventajas abrumadoras:</strong> </li>
+<li>Puede buscar de derecha a izquierda (no importa el orden de las columnas).</li>
+<li>No se rompe si insertas columnas nuevas, porque las referencias son rangos (A:A), no índices numéricos fijos.</li>
+<li>Tiene un manejo de errores integrado (si no encuentra el dato, puedes configurarla para que diga &ldquo;No encontrado&rdquo; en vez de arrojar el molesto #N/A).</li>
+</ul>
+<hr />
+<h2>Las funciones de búsqueda: BUSCARV, ÍNDICE+COINCIDIR y BUSCARX</h2>
+<p>Casi todo modelo financiero necesita traer datos de una tabla a otra. Tres generaciones de
+herramientas:</p>
+<p><strong>1. <code>BUSCARV</code> (VLOOKUP) — la clásica, con tres defectos graves</strong></p>
+<pre class="highlight"><code class="language-excel">=BUSCARV(valor_buscado; tabla; nº_columna; FALSO)</code></pre>
+<ul>
+<li>Solo busca <strong>hacia la derecha</strong>: la clave debe estar en la primera columna.</li>
+<li>El <code>nº_columna</code> es un número fijo: <strong>si insertas una columna, la fórmula devuelve el dato
+  equivocado sin dar error</strong>. Es el fallo silencioso más peligroso de Excel.</li>
+<li>Es lenta en tablas grandes.</li>
+</ul>
+<p><strong>2. <code>ÍNDICE</code> + <code>COINCIDIR</code> — la solución robusta clásica</strong></p>
+<pre class="highlight"><code class="language-excel">=INDICE(columna_resultado; COINCIDIR(valor_buscado; columna_clave; 0))</code></pre>
+<p>Busca en cualquier dirección y <strong>no se rompe al insertar columnas</strong>, porque referencia rangos,
+no posiciones numéricas. Durante veinte años fue la marca de un modelador competente.</p>
+<p><strong>3. <code>BUSCARX</code> (XLOOKUP) — la moderna</strong></p>
+<pre class="highlight"><code class="language-excel">=BUSCARX(valor_buscado; rango_clave; rango_resultado; "no encontrado")</code></pre>
+<p>Combina las ventajas de ambas: busca en cualquier dirección, lleva el valor por defecto
+incorporado (no hace falta envolverla en <code>SI.ERROR</code>) y por defecto exige <strong>coincidencia exacta</strong>
+— al contrario que <code>BUSCARV</code>, cuyo cuarto argumento se olvida constantemente y devuelve
+coincidencias aproximadas erróneas.</p>
+<div class="admonition tip">
+<p class="admonition-title">Si tu versión de Excel no tiene BUSCARX</p>
+<p>Usa <code>ÍNDICE</code>+<code>COINCIDIR</code>. <strong>Evita <code>BUSCARV</code> en cualquier modelo que vaya a mantenerse en el
+tiempo</strong>: el riesgo de que alguien inserte una columna y rompa silenciosamente veinte
+fórmulas es demasiado alto para el poco que ahorra.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

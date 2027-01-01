@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 13 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Comprender el concepto de Anualidad (Ordinaria vs. Anticipada) y aplicar sus fórmulas de Valor Presente y Futuro.</li>
+<li>Entender las Perpetuidades y su aplicación en la valuación de acciones (Modelo de Gordon).</li>
+<li>Diferenciar matemáticamente los 3 sistemas de amortización de préstamos (Francés, Alemán, Americano).</li>
+<li>Construir mentalmente un &ldquo;Cuadro de Amortización&rdquo; (Amortization Schedule).</li>
+</ul>
+<hr />
+<h2>2. Las Anualidades</h2>
+<p>Una anualidad es una serie de pagos (o cobros) <strong>iguales</strong> que se realizan a intervalos <strong>regulares</strong> de tiempo. (Nota: Se llama &ldquo;anualidad&rdquo; aunque los pagos sean mensuales, trimestrales o diarios).</p>
+<p><strong>A. Anualidad Ordinaria (o Vencida):</strong>
+Los pagos se realizan al <strong>final</strong> de cada periodo. Ejemplo: El pago de la cuota de tu auto, que pagas a fin de mes luego de usarlo.</p>
+<ul>
+<li><strong>Fórmula del Valor Presente (VP):</strong> ¿Cuánto vale hoy una serie de pagos futuros?
+  $$ VP = C \times \left[ \frac{1 - (1 + i)^{-n}}{i} \right] $$
+  <em>(Donde <span class="arithmatex">\(C\)</span> es la cuota fija, <span class="arithmatex">\(i\)</span> es la tasa del periodo, <span class="arithmatex">\(n\)</span> es el número de periodos).</em></li>
+<li><strong>Fórmula del Valor Futuro (VF):</strong> ¿Cuánto ahorrarás si depositas una cuota fija cada mes?
+  $$ VF = C \times \left[ \frac{(1 + i)^{n} - 1}{i} \right] $$</li>
+</ul>
+<p><strong>B. Anualidad Anticipada (o Adelantada):</strong>
+Los pagos se realizan al <strong>inicio</strong> de cada periodo. Ejemplo: El alquiler de un apartamento, que pagas el día 1 del mes antes de ocuparlo.</p>
+<ul>
+<li><em>Truco matemático:</em> Una anualidad anticipada equivale a una anualidad ordinaria multiplicada por <span class="arithmatex">\((1 + i)\)</span>.
+  $$ VP_{anticipada} = VP_{ordinaria} \times (1 + i) $$</li>
+</ul>
+<hr />
+<h2>3. Las Perpetuidades</h2>
+<p>Una perpetuidad es una anualidad que <strong>nunca termina</strong>. Los pagos son iguales y se prolongan hasta el infinito (<span class="arithmatex">\(n \to \infty\)</span>).</p>
+<ul>
+<li><strong>Fórmula del Valor Presente (VP):</strong>
+  $$ VP = \frac{C}{i} $$
+<em>(Donde <span class="arithmatex">\(C\)</span> es el pago periódico constante e <span class="arithmatex">\(i\)</span> es la tasa de interés del periodo).</em></li>
+</ul>
+<blockquote>
+<p><strong>💥 Impacto Financiero (El Modelo de Gordon):</strong> Las acciones comunes no tienen fecha de vencimiento. Si suponemos que una empresa pagará un dividendo constante para siempre, su precio teórico es el VP de una perpetuidad. Más adelante, en la Semana 37, usaremos la <strong>Perpetuidad Creciente</strong> (<span class="arithmatex">\(VP = \frac{C_1}{i - g}\)</span>), que es el modelo estándar de Wall Street para hallar el &ldquo;Valor Terminal&rdquo; de una empresa en un DCF.</p>
+</blockquote>
+<figure>
+  <img alt="Francés, Alemán y Americano: misma deuda, muy distinto perfil de caja y de intereses totales" src="../../images/sistemas_amortizacion.webp" />
+<br />
+<figcaption>Francés, Alemán y Americano: misma deuda, muy distinto perfil de caja y de intereses totales</figcaption>
+</figure>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

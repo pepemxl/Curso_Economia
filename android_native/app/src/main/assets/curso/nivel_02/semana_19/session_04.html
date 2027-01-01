@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 19 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: El &ldquo;Stress Test&rdquo; que salvó al banco</h2>
+<p><em>Eres parte del equipo de Originación de un fondo de Private Equity. Quieren comprar una cadena de cines. El modelo Base muestra que genera Flujo de Caja Libre de $10M al año, suficiente para pagar la deuda del LBO ( compra apalancada).</em></p>
+<p>El Comité de Inversión te pide un <em>Stress Test</em> (prueba de estrés). Construyes un modelo con escenarios dinámicos:</p>
+<ul>
+<li><strong>Escenario Pesimista:</strong> Modelas que la asistencia de público cae un 20%, el costo de las palomitas de maíz sube un 15% (inflación) y el banco sube la tasa de interés de la deuda del 5% al 9%.</li>
+</ul>
+<p>Al accionar tu SWITCH de &ldquo;ELEGIR 3&rdquo;, las Tablas Dinámicas muestran que, en el Escenario Pesimista, el Flujo de Caja Libre cae a $0M (cero). Peor aún, la empresa quema $2M en efectivo porque no puede subir los precios de los boletos por la competencia del streaming. La deuda se vuelve impagable.</p>
+<p><strong>El Veredicto:</strong> El comité no rechaza la compra, pero rechaza la <strong>estructura de capital</strong>. Gracias a la modelación de escenarios, decides no financiar la compra con un 80% de deuda, sino con un 50%. El modelo pesimista ahora muestra que la empresa puede sobrevivir a una recesión sin ir a quiebra.</p>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 19</h2>
+<p><strong>A. Lectura y Práctica Obligatoria:</strong></p>
+<ul>
+<li><em>Lectura</em>: &ldquo;Investment Banking: Valuation, Leveraged Buyouts, and Mergers and Acquisitions&rdquo; (Rosenbaum &amp; Pearl) - Capítulo sobre cómo construir escenarios operativos.</li>
+<li><em>Práctica Youtube</em>: Busca &ldquo;Excel CHOOSE function scenario analysis&rdquo; y &ldquo;Excel Pivot Tables for accounting&rdquo;.</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>¿Por qué un analista financiero debe agregar la función <code>SI.ERROR</code> (IFERROR) a su modelo al dividir cuentas contables como &ldquo;Cuentas por Cobrar&rdquo; entre &ldquo;Ventas&rdquo; para calcular los días de cobro?</li>
+<li>Imagina que te entregan un Excel con 4 años de datos diarios de la bolsa (100,000 filas). ¿Cuál es la forma más eficiente de saber el rendimiento promedio mensil sin usar fórmulas complejas?</li>
+</ol>
+<p><strong>C. Ejercicio Práctico de Excel a entregar:</strong>
+Crea en un Excel limpio el siguiente &ldquo;Dashboard de Escenarios&rdquo;:</p>
+<ul>
+<li>Imagina 3 tasas de inflación proyectadas (En una tabla): Base 3%, Optimista 1%, Pesimista 8%.</li>
+<li>En la celda A1, usa Validación de Datos para crear una lista desplegable que solo permita elegir los números 1, 2 o 3.</li>
+<li>En la celda B1, usa la función <code>ELEGIR</code> (CHOOSE) para que, dependiendo del número en A1, jale automáticamente la tasa correspondiente (3%, 1% u 8%).</li>
+<li>En la celda C1, escribe una fórmula financiera que calcule el Valor Futuro de $1,000 invertidos a 1 año usando la tasa de B1: <code>=1000 * (1 + B1)</code>.</li>
+<li>Agrega un <code>SI.ERROR</code> a C1 que proteja la fórmula en caso de que alguien borre B1 por accidente.</li>
+</ul>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>Paso 1 — Tabla de escenarios</strong></p>
+<p>Coloca los tres escenarios en un rango auxiliar, por ejemplo <code>E1:F3</code>:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>E</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Base</td>
+<td>3%</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Optimista</td>
+<td>1%</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Pesimista</td>
+<td>8%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Paso 2 — Validación de datos en A1</strong></p>
+<p>Cinta <strong>Datos → Validación de datos → Permitir: Lista</strong>, y en <em>Origen</em> escribe:</p>
+<pre class="highlight"><code>1;2;3</code></pre>
+<p>(En algunas configuraciones regionales el separador es la coma: <code>1,2,3</code>.)</p>
+<p>Alternativa más robusta: <strong>Permitir: Número entero</strong>, <em>entre</em> 1 y 3. Así el
+usuario tampoco puede pegar un valor inválido desde el portapapeles — la lista
+desplegable por sí sola no bloquea el pegado.</p>
+<p><strong>Paso 3 — Función ELEGIR en B1</strong></p>
+<pre class="highlight"><code class="language-excel">=ELEGIR(A1; 3%; 1%; 8%)</code></pre>
+<p>O, mejor aún, enlazada a la tabla para no tener números incrustados en la fórmula:</p>
+<pre class="highlight"><code class="language-excel">=ELEGIR(A1; $F$1; $F$2; $F$3)</code></pre>
+<p><code>ELEGIR</code> toma el índice de <code>A1</code> y devuelve el argumento en esa posición: si <code>A1</code>
+vale 3, devuelve el tercer valor (8 %).</p>
+<p><strong>Paso 4 — Valor Futuro protegido en C1</strong></p>
+<pre class="highlight"><code class="language-excel">=SI.ERROR(1000*(1+B1); "⚠ Revisa el escenario en A1")</code></pre>
+<p><strong>Resultados según el escenario elegido:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>A1</th>
+<th>Escenario</th>
+<th>B1</th>
+<th>C1 (VF de $1,000)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Base</td>
+<td>3 %</td>
+<td><strong>$1,030.00</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Optimista</td>
+<td>1 %</td>
+<td><strong>$1,010.00</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Pesimista</td>
+<td>8 %</td>
+<td><strong>$1,080.00</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning">
+<p class="admonition-title">Qué protege realmente SI.ERROR — y qué no</p>
+<p>Si alguien borra <code>B1</code>, la celda vacía se evalúa como 0 y
+<code>1000*(1+0) = 1000</code>: <strong>una respuesta plausible pero equivocada, sin ningún
+error visible.</strong> <code>SI.ERROR</code> no la atrapa, porque técnicamente no hay error.</p>
+<p><code>SI.ERROR</code> sí actúa cuando <code>A1</code> queda fuera de rango (0, 4 o texto):
+<code>ELEGIR</code> devuelve <code>#¡VALOR!</code> y el mensaje aparece.</p>
+<p>Para blindar de verdad el caso de la celda vacía, encadena una comprobación
+explícita:</p>
+<pre class="highlight"><code class="language-excel">=SI(O(B1=""; NO(ESNUMERO(B1))); "⚠ Falta la tasa"; SI.ERROR(1000*(1+B1); "⚠ Error"))</code></pre>
+<p>Es la diferencia entre un modelo que <em>parece</em> funcionar y uno auditable. En
+finanzas, <strong>un número silenciosamente equivocado es peor que un error
+visible</strong>: el error lo corriges, el número malo se te cuela al comité de
+inversión.</p>
+</div>
+</details>
+<hr />
+<p><em>¡Felicidades por completar la Semana 19! Tu modelo ahora respira y reacciona a las crisis. En la Semana 20 cerraremos el Nivel 2 con broche de oro: Análisis de sensibilidad y Simulación Monte Carlo básica para medir el riesgo de pérdida.</em></p>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

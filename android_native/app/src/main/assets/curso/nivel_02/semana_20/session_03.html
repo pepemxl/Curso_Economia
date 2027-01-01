@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 20 · Sesión 3: Aplicación Práctica</h1>
+<h2>5. Ejercicio Práctico: Monte Carlo Básico para un VNA</h2>
+<p>Tienes un proyecto de 1 año. La inversión inicial es de <strong>$1,000</strong> (segura). Las Ventas son inciertas: Media = <strong>$1,500</strong>, Desviación Estándar = <strong>$300</strong>. Costos fijos de $200. Tasa de descuento 10%.</p>
+<p><strong>Construcción en Excel:</strong></p>
+<ol>
+<li>En la celda A1 escribes el generador aleatorio de Ventas: 
+   <code>=INV.NORM(ALEATORIO(); 1500; 300)</code></li>
+<li>En A2 calculas el Flujo de Caja Libre: <code>=A1 - 200</code> <em>(Ventas aleatorias menos costos).</em></li>
+<li>En A3 calculas el VNA: <code>=-1000 + VNA(10%; A2)</code> <em>(Traes a valor presente el flujo de 1 año y restas la inversión inicial).</em></li>
+</ol>
+<p><strong>La Simulación (El truco de la Tabla de Datos):</strong>
+En lugar de apretar F9 mil veces, creas una columna del 1 al 1,000 (que representa 1,000 simulaciones). Al lado pones <code>=A3</code> (la celda de tu VNA). Seleccionas ambas columnas y vas a <em>Datos &gt; Análisis de hipótesis &gt; Tabla de datos</em>. 
+En &ldquo;Celda de entrada de columna&rdquo; seleccionas <strong>una celda vacía y basura</strong> (ej. celda Z1). 
+<em>¿Por qué Z1?</em> Porque al referenciar una celda vacía, Excel no altera tu modelo principal, pero se ve forzado a recalcular toda la hoja (re-lanzando los ALEATORIO) 1,000 veces seguidas. </p>
+<p>Al instante, tendrás 1,000 VNAs diferentes. Usas la función <code>=CONTAR.SI(rango_VNAs; "&gt;0") / 1000</code> y obtienes la <strong>probabilidad exacta de que el proyecto sea rentable</strong>.</p>
+<h2>Plantilla de Excel</h2>
+<div class="admonition abstract">
+<p class="admonition-title">Descarga: VaR y simulación Monte Carlo</p>
+<p><strong><a href="../../assets/plantillas/var_montecarlo.xlsx">📊 var_montecarlo.xlsx</a></strong></p>
+<p>La hoja <strong>Monte Carlo</strong> trae las 1.000 iteraciones ya construidas con
+<code>INV.NORM(ALEATORIO();media;desviación)</code>, más los estadísticos (<code>PROMEDIO</code>, <code>CONTAR.SI</code>,
+<code>PERCENTIL</code>) y el <strong>valor teórico al que la simulación debe converger</strong>, para que puedas
+detectar si tu modelo tiene un error en lugar de mala suerte.</p>
+<p>Pulsa <span class="keys"><kbd class="key-f9">F9</kbd></span> para volver a sortear los 1.000 escenarios.</p>
+<p>Con los datos del ejercicio: VAN esperado <strong>$37.037,04</strong>, <span class="arithmatex">\(\sigma_{flujo}\)</span> = <strong>$304.138</strong>
+y probabilidad de éxito <strong>55,2 %</strong>.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 13 · Sesión 3: Aplicación Práctica</h1>
+<h2>5. Ejercicio Práctico: El Cuadro de Amortización Francés</h2>
+<p>Pides un préstamo al banco de <strong>$1,000</strong> a una tasa del <strong>10% anual</strong> para pagar en <strong>2 años (2 cuotas anuales)</strong>. </p>
+<p><strong>Paso 1: Calcular la Cuota Fija (Sistema Francés)</strong>
+Usamos la fórmula de VP de anualidad ordinaria: <span class="arithmatex">\(VP = C \times \frac{1 - (1+i)^{-n}}{i}\)</span>
+<span class="arithmatex">\(1,000 = C \times \frac{1 - (1.10)^{-2}}{0.10}\)</span>
+<span class="arithmatex">\(1,000 = C \times 1.7355\)</span>
+<strong><span class="arithmatex">\(C = \$576.19\)</span></strong> (Esta será tu cuota fija durante los 2 años).</p>
+<p><strong>Paso 2: Construcción del Cuadro de Amortización</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Año</th>
+<th style="text-align: center;">Saldo Inicial</th>
+<th style="text-align: center;">Cuota Total</th>
+<th style="text-align: center;">Interés (10% s/ Saldo)</th>
+<th style="text-align: center;">Amort. Capital</th>
+<th style="text-align: center;">Saldo Final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: center;">$1,000.00</td>
+<td style="text-align: center;">$576.19</td>
+<td style="text-align: center;">$100.00</td>
+<td style="text-align: center;">$476.19</td>
+<td style="text-align: center;"><strong>$523.81</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: center;">$523.81</td>
+<td style="text-align: center;">$576.19</td>
+<td style="text-align: center;">$52.38</td>
+<td style="text-align: center;">$523.81</td>
+<td style="text-align: center;"><strong>$0.00</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Análisis de la tabla:</em></p>
+<ul>
+<li>Año 1: Debes $1,000. El interés es 100. Tu cuota de 576.19 paga los 100 de interés y sobran 476.19 para bajar el capital. El saldo final es 523.81.</li>
+<li>Año 2: Ahora debes 523.81. El interés es 52.38. La misma cuota de 576.19 paga los intereses y sobra justo 523.81 para saldar la deuda por completo.</li>
+</ul>
+<hr />
+<h2>Segundo ejercicio: el mismo préstamo en los tres sistemas</h2>
+<p>Compara los tres sistemas sobre el mismo préstamo de <strong><span class="arithmatex">\(\$1,000\)</span> al 10 % a 2 años</strong>, para ver
+la diferencia con números en la mano.</p>
+<p><strong>A. Sistema Alemán</strong> (amortización a capital fija <span class="arithmatex">\(= 1{,}000/2 = \$500\)</span>)</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Año</th>
+<th>Saldo inicial</th>
+<th>Interés</th>
+<th>Amortización</th>
+<th><strong>Cuota</strong></th>
+<th>Saldo final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1,000.00</td>
+<td>100.00</td>
+<td>500.00</td>
+<td><strong>600.00</strong></td>
+<td>500.00</td>
+</tr>
+<tr>
+<td>2</td>
+<td>500.00</td>
+<td>50.00</td>
+<td>500.00</td>
+<td><strong>550.00</strong></td>
+<td>0.00</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><strong>150.00</strong></td>
+<td><strong>1,000.00</strong></td>
+<td><strong>1,150.00</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>B. Sistema Americano</strong> (solo intereses, capital al final)</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Año</th>
+<th>Saldo inicial</th>
+<th>Interés</th>
+<th>Amortización</th>
+<th><strong>Cuota</strong></th>
+<th>Saldo final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1,000.00</td>
+<td>100.00</td>
+<td>0.00</td>
+<td><strong>100.00</strong></td>
+<td>1,000.00</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1,000.00</td>
+<td>100.00</td>
+<td>1,000.00</td>
+<td><strong>1,100.00</strong></td>
+<td>0.00</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><strong>200.00</strong></td>
+<td><strong>1,000.00</strong></td>
+<td><strong>1,200.00</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>C. Comparación con el Francés del ejercicio anterior</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Cuota año 1</th>
+<th>Cuota año 2</th>
+<th><strong>Intereses totales</strong></th>
+<th>Total pagado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Alemán</strong></td>
+<td>600.00</td>
+<td>550.00</td>
+<td><strong>150.00</strong></td>
+<td>1,150.00</td>
+</tr>
+<tr>
+<td><strong>Francés</strong></td>
+<td>576.19</td>
+<td>576.19</td>
+<td><strong>152.38</strong></td>
+<td>1,152.38</td>
+</tr>
+<tr>
+<td><strong>Americano</strong></td>
+<td>100.00</td>
+<td>1,100.00</td>
+<td><strong>200.00</strong></td>
+<td>1,200.00</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La conclusión es siempre la misma, y se deduce sin calcular nada:</strong> cuanto <strong>antes</strong> devuelvas
+el capital, menos intereses pagas, porque el interés se calcula sobre el saldo pendiente. El
+Alemán amortiza más rápido → paga menos. El Americano no amortiza nada hasta el final → paga
+más.</p>
+<div class="admonition tip">
+<p class="admonition-title">Todos son equivalentes en valor presente</p>
+<p>Aquí está el detalle que sorprende: <strong>descontados al 10 %, los tres flujos de cuotas valen
+exactamente <span class="arithmatex">\(\$1,000\)</span></strong>.</p>
+<div class="arithmatex">\[\text{Alemán: } \frac{600}{1.10} + \frac{550}{1.10^2} = 545.45 + 454.55 = \$1{,}000\]</div>
+<div class="arithmatex">\[\text{Americano: } \frac{100}{1.10} + \frac{1{,}100}{1.10^2} = 90.91 + 909.09 = \$1{,}000\]</div>
+<p>Tiene que ser así: los tres son <strong>el mismo préstamo</strong> a la misma tasa. El banco es
+indiferente entre ellos.</p>
+<p>Entonces, ¿por qué difieren los intereses totales? Porque &ldquo;intereses totales&rdquo; es una <strong>suma
+de pesos de distintos años</strong>, y sumar dinero de distintos momentos sin descontar no
+significa nada financieramente. Es una cifra útil para la caja, no para la valuación.</p>
+<p><strong>La elección real no es de costo, sino de perfil de caja:</strong> el Americano libera flujo hoy
+a cambio de un riesgo de refinanciación enorme al vencimiento; el Alemán exige esfuerzo
+inicial; el Francés reparte de forma predecible. Un bono corporativo es, por construcción,
+un préstamo americano.</p>
+</div>
+<hr />
+<h2>Tercer ejercicio: pago anticipado y el coste de cancelar</h2>
+<p>Vuelves al <strong>préstamo francés</strong> original, pero a mayor escala: <strong><span class="arithmatex">\(\$200,000\)</span> a 20 años al 6 %
+anual</strong>, con cuotas mensuales.</p>
+<p><strong>Paso 1 — Cuota mensual</strong></p>
+<div class="arithmatex">\[i = \frac{0.06}{12} = 0.005 \qquad n = 240\]</div>
+<div class="arithmatex">\[C = 200{,}000 \times \frac{0.005}{1 - (1.005)^{-240}} = \mathbf{\$1{,}432.86}\]</div>
+<p>Total pagado: <span class="arithmatex">\(1{,}432.86 \times 240 = \$343{,}886\)</span>. <strong>De los cuales $$143,886 son
+intereses: el 72 % del capital prestado.</strong></p>
+<p><strong>Paso 2 — La composición de la primera cuota</strong></p>
+<div class="arithmatex">\[\text{Interés} = 200{,}000 \times 0.005 = \$1{,}000\]</div>
+<div class="arithmatex">\[\text{Amortización} = 1{,}432.86 - 1{,}000 = \$432.86\]</div>
+<p><strong>Solo el 30 % de tu primera cuota reduce la deuda.</strong> El otro 70 % es interés puro. Esta es la
+característica que define al sistema francés y la que más sorprende a quien firma su primera
+hipoteca.</p>
+<p><strong>Paso 3 — El efecto de un abono a capital</strong></p>
+<p>Supón que en el mes 1 haces un abono extraordinario de <strong><span class="arithmatex">\(\$20,000\)</span></strong> directamente a capital.
+El saldo baja a <span class="arithmatex">\(\$180,000\)</span> y, manteniendo la misma cuota:</p>
+<div class="arithmatex">\[n = \frac{-\ln\left(1 - \frac{180{,}000 \times 0.005}{1{,}432.86}\right)}{\ln(1.005)} \approx 198 \text{ meses}\]</div>
+<p><strong>El préstamo se acorta de 240 a ~198 meses: 42 meses menos.</strong></p>
+<p>Intereses ahorrados: <span class="arithmatex">\(42 \times 1{,}432.86 \approx \mathbf{\$60{,}180}\)</span>.</p>
+<p><strong>Un abono de $$20,000 ahorra unos $$60,000 de intereses.</strong> Un retorno del 201 % sobre el abono —
+libre de impuestos y sin riesgo, porque no es una inversión sino una deuda evitada.</p>
+<div class="admonition warning">
+<p class="admonition-title">Antes de correr a amortizar tu hipoteca</p>
+<p>El razonamiento anterior es correcto <strong>pero incompleto</strong>. Amortizar deuda equivale a una
+inversión que rinde exactamente la tasa del préstamo, con riesgo cero. La comparación
+honesta es contra la alternativa:</p>
+<ul>
+<li>Si tu hipoteca está al 6 % y puedes invertir con seguridad al 4 %, <strong>amortiza</strong>.</li>
+<li>Si tu hipoteca está al 3 % (heredada de la época de tasas cero) y los bonos rinden 5 %,
+  <strong>no amortices</strong>: tu deuda barata es un activo.</li>
+<li>Considera la <strong>deducibilidad fiscal</strong> de los intereses donde exista: reduce el costo
+  efectivo del préstamo.</li>
+<li>Y sobre todo, <strong>mira la liquidez</strong>: el dinero que metes en la hipoteca deja de estar
+  disponible. Un fondo de emergencia vale más que unos puntos de interés ahorrados.</li>
+</ul>
+<p>Es el mismo razonamiento de costo de oportunidad de la Semana 1, aplicado a tu propio
+balance.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

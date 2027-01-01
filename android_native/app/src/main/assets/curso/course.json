@@ -1,0 +1,1753 @@
+{
+ "niveles": [
+  {
+   "numero": 1,
+   "titulo": "Fundamentos Económicos y Contables",
+   "semanas": [
+    {
+     "numero": 1,
+     "titulo": "Principios básicos, oferta, demanda y equilibrio de mercado",
+     "sesiones": [
+      {
+       "id": "nivel_01/semana_01/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_01/semana_01/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_01/semana_01/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_01/semana_01/session_02.html",
+       "rasgos": [
+        "formulas",
+        "figuras"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_01/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_01/semana_01/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_01/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_01/semana_01/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 2,
+     "titulo": "Teoría del consumidor, elasticidades y comportamiento del consumidor",
+     "sesiones": [
+      {
+       "id": "nivel_01/semana_02/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_01/semana_02/session_01.html",
+       "rasgos": [
+        "formulas",
+        "figuras"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_02/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_01/semana_02/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_02/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_01/semana_02/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_02/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_01/semana_02/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 3,
+     "titulo": "Teoría de la firma, costos de producción y estructuras de mercado",
+     "sesiones": [
+      {
+       "id": "nivel_01/semana_03/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_01/semana_03/session_01.html",
+       "rasgos": [
+        "formulas",
+        "figuras"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_03/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_01/semana_03/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_03/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_01/semana_03/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_03/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_01/semana_03/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 4,
+     "titulo": "Medición de la economía: PIB, inflación, desempleo e índices de precios",
+     "sesiones": [
+      {
+       "id": "nivel_01/semana_04/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_01/semana_04/session_01.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_04/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_01/semana_04/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_04/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_01/semana_04/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_04/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_01/semana_04/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 5,
+     "titulo": "Modelo de Demanda y Oferta Agregada (DA-OA) y el multiplicador keynesiano",
+     "sesiones": [
+      {
+       "id": "nivel_01/semana_05/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_01/semana_05/session_01.html",
+       "rasgos": [
+        "formulas",
+        "figuras"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_05/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_01/semana_05/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_05/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_01/semana_05/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_05/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_01/semana_05/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 6,
+     "titulo": "Política monetaria y política fiscal",
+     "sesiones": [
+      {
+       "id": "nivel_01/semana_06/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_01/semana_06/session_01.html",
+       "rasgos": [
+        "formulas",
+        "diagramas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_06/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_01/semana_06/session_02.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_01/semana_06/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_01/semana_06/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_06/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_01/semana_06/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 7,
+     "titulo": "Ecuación contable básica, registro de transacciones y el ciclo contable",
+     "sesiones": [
+      {
+       "id": "nivel_01/semana_07/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_01/semana_07/session_01.html",
+       "rasgos": [
+        "formulas",
+        "diagramas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_07/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_01/semana_07/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_07/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_01/semana_07/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_07/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_01/semana_07/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 8,
+     "titulo": "Estado de Resultados y Estado de Situación Financiera (Balance General)",
+     "sesiones": [
+      {
+       "id": "nivel_01/semana_08/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_01/semana_08/session_01.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_08/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_01/semana_08/session_02.html",
+       "rasgos": [
+        "formulas",
+        "diagramas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_08/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_01/semana_08/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_08/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_01/semana_08/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 9,
+     "titulo": "Estado de Flujos de Efectivo y Estado de Cambios en el Patrimonio",
+     "sesiones": [
+      {
+       "id": "nivel_01/semana_09/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_01/semana_09/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_01/semana_09/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_01/semana_09/session_02.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_01/semana_09/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_01/semana_09/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_09/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_01/semana_09/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 10,
+     "titulo": "Repaso integrador: macroeconomía y análisis financiero introductorio",
+     "sesiones": [
+      {
+       "id": "nivel_01/semana_10/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_01/semana_10/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_01/semana_10/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_01/semana_10/session_02.html",
+       "rasgos": [
+        "formulas",
+        "diagramas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_10/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_01/semana_10/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_01/semana_10/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_01/semana_10/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    }
+   ],
+   "paginas": []
+  },
+  {
+   "numero": 2,
+   "titulo": "Herramientas Cuantitativas y Modelación",
+   "semanas": [
+    {
+     "numero": 11,
+     "titulo": "Valor del dinero en el tiempo, interés simple vs. interés compuesto",
+     "sesiones": [
+      {
+       "id": "nivel_02/semana_11/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_02/semana_11/session_01.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_11/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_02/semana_11/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_11/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_02/semana_11/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_11/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_02/semana_11/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 12,
+     "titulo": "Tasa nominal, efectiva, equivalencia de tasas e inflación",
+     "sesiones": [
+      {
+       "id": "nivel_02/semana_12/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_02/semana_12/session_01.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_12/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_02/semana_12/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_12/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_02/semana_12/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_12/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_02/semana_12/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 13,
+     "titulo": "Series de pagos (anualidades, perpetuidades) y sistemas de amortización",
+     "sesiones": [
+      {
+       "id": "nivel_02/semana_13/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_02/semana_13/session_01.html",
+       "rasgos": [
+        "formulas",
+        "figuras"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_13/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_02/semana_13/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_13/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_02/semana_13/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_13/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_02/semana_13/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 14,
+     "titulo": "Estadística descriptiva, medidas de tendencia central y dispersión",
+     "sesiones": [
+      {
+       "id": "nivel_02/semana_14/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_02/semana_14/session_01.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_14/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_02/semana_14/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_14/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_02/semana_14/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_14/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_02/semana_14/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 15,
+     "titulo": "Probabilidades y distribuciones de probabilidad en finanzas",
+     "sesiones": [
+      {
+       "id": "nivel_02/semana_15/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_02/semana_15/session_01.html",
+       "rasgos": [
+        "formulas",
+        "figuras"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_15/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_02/semana_15/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_15/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_02/semana_15/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_15/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_02/semana_15/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 16,
+     "titulo": "Inferencia estadística, pruebas de hipótesis y regresión lineal",
+     "sesiones": [
+      {
+       "id": "nivel_02/semana_16/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_02/semana_16/session_01.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_16/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_02/semana_16/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_16/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_02/semana_16/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_16/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_02/semana_16/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 17,
+     "titulo": "Excel intermedio-avanzado: funciones financieras (VNA, TIR, PAGO, XBUSCAR)",
+     "sesiones": [
+      {
+       "id": "nivel_02/semana_17/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_02/semana_17/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_02/semana_17/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_02/semana_17/session_02.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_02/semana_17/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_02/semana_17/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_17/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_02/semana_17/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 18,
+     "titulo": "Modelación de estados financieros proyectados en Excel",
+     "sesiones": [
+      {
+       "id": "nivel_02/semana_18/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_02/semana_18/session_01.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_18/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_02/semana_18/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_18/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_02/semana_18/session_03.html",
+       "rasgos": [
+        "formulas",
+        "excel"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_18/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_02/semana_18/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 19,
+     "titulo": "Validación de datos, tablas dinámicas, control de errores y escenarios",
+     "sesiones": [
+      {
+       "id": "nivel_02/semana_19/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_02/semana_19/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_02/semana_19/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_02/semana_19/session_02.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_02/semana_19/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_02/semana_19/session_03.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_02/semana_19/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_02/semana_19/session_04.html",
+       "rasgos": [
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 20,
+     "titulo": "Análisis de sensibilidad y modelación Monte Carlo básica",
+     "sesiones": [
+      {
+       "id": "nivel_02/semana_20/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_02/semana_20/session_01.html",
+       "rasgos": [
+        "figuras"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_20/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_02/semana_20/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_20/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_02/semana_20/session_03.html",
+       "rasgos": [
+        "formulas",
+        "excel"
+       ]
+      },
+      {
+       "id": "nivel_02/semana_20/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_02/semana_20/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    }
+   ],
+   "paginas": []
+  },
+  {
+   "numero": 3,
+   "titulo": "Finanzas Corporativas y Mercados",
+   "semanas": [
+    {
+     "numero": 21,
+     "titulo": "Análisis de ratios financieros (liquidez, solvencia, rentabilidad, eficiencia)",
+     "sesiones": [
+      {
+       "id": "nivel_03/semana_21/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_03/semana_21/session_01.html",
+       "rasgos": [
+        "formulas",
+        "diagramas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_21/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_03/semana_21/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_21/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_03/semana_21/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_21/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_03/semana_21/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 22,
+     "titulo": "Análisis Dupont, flujo de caja libre (FCF) y EBITDA",
+     "sesiones": [
+      {
+       "id": "nivel_03/semana_22/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_03/semana_22/session_01.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_22/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_03/semana_22/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_22/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_03/semana_22/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_22/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_03/semana_22/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 23,
+     "titulo": "Gestión del capital de trabajo y análisis de quiebra (Altman Z-Score)",
+     "sesiones": [
+      {
+       "id": "nivel_03/semana_23/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_03/semana_23/session_01.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_23/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_03/semana_23/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_23/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_03/semana_23/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_23/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_03/semana_23/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 24,
+     "titulo": "Costo de capital (WACC), costo de deuda y costo del patrimonio (CAPM)",
+     "sesiones": [
+      {
+       "id": "nivel_03/semana_24/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_03/semana_24/session_01.html",
+       "rasgos": [
+        "formulas",
+        "figuras"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_24/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_03/semana_24/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_24/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_03/semana_24/session_03.html",
+       "rasgos": [
+        "formulas",
+        "excel"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_24/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_03/semana_24/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 25,
+     "titulo": "Presupuesto de capital: VAN, TIR y Payback descontado",
+     "sesiones": [
+      {
+       "id": "nivel_03/semana_25/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_03/semana_25/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_03/semana_25/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_03/semana_25/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_25/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_03/semana_25/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_25/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_03/semana_25/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 26,
+     "titulo": "Estructura de capital óptima (Modigliani-Miller) y política de dividendos",
+     "sesiones": [
+      {
+       "id": "nivel_03/semana_26/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_03/semana_26/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_03/semana_26/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_03/semana_26/session_02.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_03/semana_26/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_03/semana_26/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_26/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_03/semana_26/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 27,
+     "titulo": "Fusiones, adquisiciones (M&A) y valoración de startups",
+     "sesiones": [
+      {
+       "id": "nivel_03/semana_27/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_03/semana_27/session_01.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_27/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_03/semana_27/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_27/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_03/semana_27/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_27/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_03/semana_27/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 28,
+     "titulo": "Estructura del sistema financiero: renta variable, renta fija y Forex",
+     "sesiones": [
+      {
+       "id": "nivel_03/semana_28/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_03/semana_28/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_03/semana_28/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_03/semana_28/session_02.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_03/semana_28/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_03/semana_28/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_28/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_03/semana_28/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 29,
+     "titulo": "Funcionamiento de las bolsas de valores y formación de precios",
+     "sesiones": [
+      {
+       "id": "nivel_03/semana_29/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_03/semana_29/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_03/semana_29/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_03/semana_29/session_02.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_03/semana_29/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_03/semana_29/session_03.html",
+       "rasgos": [
+        "formulas",
+        "diagramas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_29/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_03/semana_29/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 30,
+     "titulo": "Introducción a los derivados: forwards, futuros, opciones y swaps",
+     "sesiones": [
+      {
+       "id": "nivel_03/semana_30/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_03/semana_30/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_03/semana_30/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_03/semana_30/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_30/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_03/semana_30/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_03/semana_30/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_03/semana_30/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    }
+   ],
+   "paginas": []
+  },
+  {
+   "numero": 4,
+   "titulo": "Gestión de Riesgo, Banca y Especialización",
+   "semanas": [
+    {
+     "numero": 31,
+     "titulo": "Identificación y medición de riesgos: mercado, crédito y operativo",
+     "sesiones": [
+      {
+       "id": "nivel_04/semana_31/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_04/semana_31/session_01.html",
+       "rasgos": [
+        "formulas",
+        "diagramas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_31/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_04/semana_31/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_31/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_04/semana_31/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_31/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_04/semana_31/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 32,
+     "titulo": "Gestión del riesgo en Excel: VaR, CVaR y cobertura (Hedging)",
+     "sesiones": [
+      {
+       "id": "nivel_04/semana_32/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_04/semana_32/session_01.html",
+       "rasgos": [
+        "formulas",
+        "figuras"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_32/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_04/semana_32/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_32/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_04/semana_32/session_03.html",
+       "rasgos": [
+        "formulas",
+        "excel"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_32/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_04/semana_32/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 33,
+     "titulo": "Banca comercial vs. banca de inversión y multiplicador bancario",
+     "sesiones": [
+      {
+       "id": "nivel_04/semana_33/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_04/semana_33/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_04/semana_33/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_04/semana_33/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_33/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_04/semana_33/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_33/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_04/semana_33/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 34,
+     "titulo": "Regulación bancaria: Basilea, ratios de liquidez y stress testing",
+     "sesiones": [
+      {
+       "id": "nivel_04/semana_34/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_04/semana_34/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_04/semana_34/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_04/semana_34/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_34/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_04/semana_34/session_03.html",
+       "rasgos": [
+        "formulas",
+        "diagramas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_34/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_04/semana_34/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 35,
+     "titulo": "Impuestos corporativos, IVA/IGV y su impacto en los flujos de caja",
+     "sesiones": [
+      {
+       "id": "nivel_04/semana_35/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_04/semana_35/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_04/semana_35/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_04/semana_35/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_35/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_04/semana_35/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_35/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_04/semana_35/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 36,
+     "titulo": "Planeación tributaria, impuestos diferidos y fiscalidad internacional",
+     "sesiones": [
+      {
+       "id": "nivel_04/semana_36/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_04/semana_36/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_04/semana_36/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_04/semana_36/session_02.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_04/semana_36/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_04/semana_36/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_36/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_04/semana_36/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 37,
+     "titulo": "Valuación por Descuento de Flujos de Caja (DCF) y Valor Terminal",
+     "sesiones": [
+      {
+       "id": "nivel_04/semana_37/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_04/semana_37/session_01.html",
+       "rasgos": [
+        "formulas",
+        "diagramas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_37/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_04/semana_37/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_37/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_04/semana_37/session_03.html",
+       "rasgos": [
+        "formulas",
+        "excel"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_37/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_04/semana_37/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 38,
+     "titulo": "Valuación relativa: múltiplos de mercado y transacciones comparables",
+     "sesiones": [
+      {
+       "id": "nivel_04/semana_38/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_04/semana_38/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_04/semana_38/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_04/semana_38/session_02.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_04/semana_38/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_04/semana_38/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_38/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_04/semana_38/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 39,
+     "titulo": "Teoría de portafolios, asset allocation y gestión de fondos",
+     "sesiones": [
+      {
+       "id": "nivel_04/semana_39/session_01",
+       "numero": 1,
+       "titulo": "Fundamentos",
+       "html": "nivel_04/semana_39/session_01.html",
+       "rasgos": [
+        "formulas",
+        "figuras"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_39/session_02",
+       "numero": 2,
+       "titulo": "Profundización",
+       "html": "nivel_04/semana_39/session_02.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_04/semana_39/session_03",
+       "numero": 3,
+       "titulo": "Aplicación Práctica",
+       "html": "nivel_04/semana_39/session_03.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_39/session_04",
+       "numero": 4,
+       "titulo": "Caso de Estudio y Evaluación",
+       "html": "nivel_04/semana_39/session_04.html",
+       "rasgos": [
+        "formulas",
+        "solucion"
+       ]
+      }
+     ]
+    },
+    {
+     "numero": 40,
+     "titulo": "Proyecto Final: reporte de inversión integral",
+     "sesiones": [
+      {
+       "id": "nivel_04/semana_40/session_01",
+       "numero": 1,
+       "titulo": "Planteamiento del Proyecto",
+       "html": "nivel_04/semana_40/session_01.html",
+       "rasgos": []
+      },
+      {
+       "id": "nivel_04/semana_40/session_02",
+       "numero": 2,
+       "titulo": "Estructura del Reporte",
+       "html": "nivel_04/semana_40/session_02.html",
+       "rasgos": [
+        "formulas"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_40/session_03",
+       "numero": 3,
+       "titulo": "Entregables y Caso de Referencia",
+       "html": "nivel_04/semana_40/session_03.html",
+       "rasgos": [
+        "formulas",
+        "excel"
+       ]
+      },
+      {
+       "id": "nivel_04/semana_40/session_04",
+       "numero": 4,
+       "titulo": "Evaluación y Cierre",
+       "html": "nivel_04/semana_40/session_04.html",
+       "rasgos": []
+      }
+     ]
+    }
+   ],
+   "paginas": []
+  },
+  {
+   "numero": 5,
+   "titulo": "Certificación AMIB",
+   "semanas": [],
+   "paginas": [
+    {
+     "id": "nivel_05/index",
+     "titulo": "Guía de certificación",
+     "html": "nivel_05/index.html",
+     "rasgos": [
+      "diagramas"
+     ]
+    },
+    {
+     "id": "nivel_05/temario",
+     "titulo": "Temario vs. curso",
+     "html": "nivel_05/temario.html",
+     "rasgos": []
+    },
+    {
+     "id": "nivel_05/plan_estudio",
+     "titulo": "Preparación y trámites",
+     "html": "nivel_05/plan_estudio.html",
+     "rasgos": []
+    }
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "id": "index",
+   "titulo": "Inicio",
+   "html": "index.html",
+   "rasgos": []
+  }
+ ]
+}

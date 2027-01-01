@@ -26,9 +26,11 @@ src/
   containers/docs/     Dockerfile e imagen del sitio
   containers/notebooks/  Dockerfile, dependencias y entrypoint de JupyterLab
   notebooks/           Fuentes de los notebooks (`semana_NN.py`) y su generador `construir.py`
+  app/                 Exportación de docs/ a los assets de la app Android
 notebooks/             Notebooks de práctica generados: uno por semana, con ejercicios autocalificados
 mkdocs.yml             Configuración del sitio
 docker-compose.yml     Servicios `docs` (sitio) y `notebooks` (JupyterLab)
+android_native/        App Android (Kotlin + Compose): curso sin conexión, ejercicios y simulacro AMIB
 ```
 
 ## Levantar la documentación
@@ -89,14 +91,47 @@ Lo mismo con las plantillas de Excel de `docs/assets/plantillas/`:
 make plantillas       # ejecuta los src/**/xls_*.py y verifica sus fórmulas
 ```
 
+## App Android
+
+`android_native/` es una app nativa (Kotlin + Compose) que trae **todo el curso sin conexión**
+(no pide permiso de Internet) y añade ejercicios para comprobar lo aprendido:
+
+| Pestaña | Qué ofrece |
+|---|---|
+| **Curso** | Las 160 sesiones y la guía del Nivel 5, con fórmulas (KaTeX), diagramas (mermaid), figuras y plantillas de Excel. |
+| **Práctica** | Ejercicios de cada semana (512 en total: opción múltiple, verdadero/falso, cálculo numérico y relacionar), examen de 30 preguntas por nivel y repaso de errores. |
+| **Certificación** | Banco de 181 preguntas de las 10 áreas del examen AMIB Figura 3, práctica por área y **simulacro** cronometrado (80 preguntas, 120 min). |
+| **Progreso** | Sesiones leídas, mejores puntajes, historial de intentos y tamaño del texto. |
+
+Las lecciones de la app se generan desde `docs/` y **se versionan**, así que Android Studio
+compila sin Python. Si cambias el contenido, regenera los assets:
+
+```bash
+make app_content_deps # markdown, pymdown, pyyaml y Pillow (solo la primera vez)
+make app_content      # exporta docs/ a android_native y verifica (--check)
+```
+
+Para compilar (Android SDK 35 y JDK 17), desde `android_native/`:
+
+```
+make.bat test         pruebas JVM (contenido, bancos, calificador, ViewModel)
+make.bat debug        APK de debug
+make.bat              APK de release firmado en dist\ (antes: make.bat keystore)
+```
+
+Formato de las preguntas, arquitectura y detalles en
+[`android_native/README.md`](android_native/README.md).
+
 ## Antes de hacer commit
 
 ```bash
 make docs_build       # mkdocs build --strict: falla ante enlaces rotos o config inválida
 ```
 
-Es el mismo comando que ejecuta la CI (`.github/workflows/docs.yml`). Si tocaste
-`src/notebooks/`, corre `make notebooks` y `make notebooks_check`.
+Es el mismo comando que ejecuta la CI (`.github/workflows/docs.yml`). Si tocaste `docs/`,
+regenera también la app con `make app_content`; si tocaste los bancos de ejercicios, corre
+`make.bat test` en `android_native/`; si tocaste `src/notebooks/`, corre `make notebooks` y
+`make notebooks_check`.
 
 ## Convenciones del contenido
 

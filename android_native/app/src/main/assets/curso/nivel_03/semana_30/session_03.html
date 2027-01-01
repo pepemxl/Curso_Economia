@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 30 · Sesión 3: Aplicación Práctica</h1>
+<h2>5. Ejercicio Práctico: El &ldquo;Put Protector&rdquo; (Opciones como Seguro)</h2>
+<p>Posees 100 acciones de &ldquo;TechCorp&rdquo; que cotizan a $150. Tienes miedo de que caigan antes de fin de año por la subida de tasas, pero no quieres venderlas hoy (para no pagar impuestos por ganancias).</p>
+<p><strong>La jugada con Opciones:</strong>
+Compras un <strong>Put</strong> con un Strike (precio de venta garantizado) de $140, pagando una <strong>Prima de $5 por acción</strong>. Costo total del &ldquo;seguro&rdquo;: $500 (100 x $5).</p>
+<p><strong>Escenarios al Vencimiento:</strong></p>
+<ol>
+<li><strong>La acción sube a $180:</strong> El Put expira sin valor (pierdes la prima de $500). Pero tus acciones valen $18,000. Ganancia neta: $3,000 - $500 = $2,500. El seguro te costó $500, pero protegiste tu ganancia al alza.</li>
+<li><strong>La acción se desploma a $100:</strong> Activas tu Put. Tienes el derecho de vender tus acciones a $140, aunque en el mercado valgan $100.</li>
+<li>Sin el Put: Perderías $5,000 (de $150 a $100).</li>
+<li>Con el Put: Pierdes ($150 - $140) + $5 de prima = $15 por acción. Pérdida total $1,500. <em>El Put limitó tu pérdida matemáticamente, salvándote de la catástrofe.</em></li>
+</ol>
+<hr />
+<h2>Segundo ejercicio: el <em>covered call</em> y la venta de volatilidad</h2>
+<p>La estrategia opuesta al <em>put</em> protector. Sigues teniendo tus 100 acciones de TechCorp a
+<span class="arithmatex">\(\$150\)</span>, pero ahora crees que el precio <strong>se quedará estable</strong> y quieres generar ingresos.</p>
+<p><strong>La jugada:</strong> vendes un <strong>Call</strong> con strike de <span class="arithmatex">\(\$160\)</span>, cobrando una prima de <span class="arithmatex">\(\$4\)</span> por
+acción. Ingresas <strong><span class="arithmatex">\(\$400\)</span></strong> hoy.</p>
+<p><strong>Escenarios al vencimiento:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Precio final</th>
+<th>Valor de las acciones</th>
+<th>Resultado del Call vendido</th>
+<th><strong>Total</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$130</td>
+<td>13,000 (−2,000)</td>
+<td>+400 (expira sin valor)</td>
+<td><strong>−1,600</strong></td>
+</tr>
+<tr>
+<td>$150</td>
+<td>15,000 (0)</td>
+<td>+400</td>
+<td><strong>+400</strong></td>
+</tr>
+<tr>
+<td>$160</td>
+<td>16,000 (+1,000)</td>
+<td>+400</td>
+<td><strong>+1,400</strong></td>
+</tr>
+<tr>
+<td>$180</td>
+<td>16,000 (te ejercen a 160)</td>
+<td>+400 − 2,000</td>
+<td><strong>+1,400</strong></td>
+</tr>
+<tr>
+<td>$220</td>
+<td>16,000 (te ejercen a 160)</td>
+<td>+400 − 6,000</td>
+<td><strong>+1,400</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El perfil es asimétrico y en tu contra por arriba:</strong> tu ganancia queda <strong>topada en <span class="arithmatex">\(\$1,400\)</span></strong>
+por mucho que suba la acción, mientras que la pérdida por abajo sigue siendo casi ilimitada
+(solo amortiguada por los <span class="arithmatex">\(\$400\)</span> de prima).</p>
+<p><strong>Comparación de las tres posiciones:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Estrategia</th>
+<th>Costo/ingreso</th>
+<th>Protección a la baja</th>
+<th>Participación al alza</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Solo acciones</strong></td>
+<td>0</td>
+<td>Ninguna</td>
+<td>Ilimitada</td>
+</tr>
+<tr>
+<td><strong>+ Put protector</strong></td>
+<td>−$500</td>
+<td><strong>Fuerte</strong> (desde $140)</td>
+<td>Ilimitada − prima</td>
+</tr>
+<tr>
+<td><strong>+ Call cubierto</strong></td>
+<td><strong>+$400</strong></td>
+<td>Mínima ($400)</td>
+<td><strong>Topada en $160</strong></td>
+</tr>
+<tr>
+<td><strong>Collar</strong> (comprar put, vender call)</td>
+<td>≈ 0</td>
+<td>Fuerte</td>
+<td>Topada</td>
+</tr>
+</tbody>
+</table></div>
+<p>El <strong>collar</strong> es la combinación favorita de los directivos con grandes paquetes accionarios:
+financia el seguro vendiendo el potencial alcista, con costo neto cercano a cero.</p>
+<div class="admonition danger">
+<p class="admonition-title">Vender opciones descubiertas: la estrategia que ha quebrado más fondos</p>
+<p>El <em>covered call</em> es prudente porque <strong>posees las acciones</strong> (por eso &ldquo;cubierto&rdquo;). Vender un
+call <strong>sin tenerlas</strong> (<em>naked call</em>) invierte completamente el perfil de riesgo:</p>
+<ul>
+<li>Ganancia máxima: <strong>la prima</strong>, y nada más.</li>
+<li>Pérdida máxima: <strong>ilimitada</strong>. Si la acción se dispara, tienes que comprarla al precio de
+  mercado para entregarla al strike pactado.</li>
+</ul>
+<p>Es la aritmética que destruyó a los fondos de &ldquo;recoger monedas delante de la apisonadora&rdquo;:
+ganan pequeñas primas mes tras mes durante años, y un solo movimiento extremo se lleva todas
+las ganancias acumuladas y el capital.</p>
+<p>En febrero de 2018, el índice de volatilidad VIX subió un 115 % en un día. Los productos que
+vendían volatilidad de forma sistemática perdieron el <strong>96 % de su valor en una sesión</strong>.
+Habían funcionado perfectamente durante años.</p>
+</div>
+<hr />
+<h2>Los cuatro derivados y para qué sirve cada uno</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Instrumento</th>
+<th>Obligación o derecho</th>
+<th>Se negocia en</th>
+<th>Riesgo de contraparte</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Forward</strong></td>
+<td>Obligación de ambas partes</td>
+<td>OTC (a medida)</td>
+<td><strong>Alto</strong></td>
+<td>Cubrir tipo de cambio a medida</td>
+</tr>
+<tr>
+<td><strong>Futuro</strong></td>
+<td>Obligación de ambas partes</td>
+<td>Bolsa (estandarizado)</td>
+<td>Bajo (cámara + márgenes)</td>
+<td>Cubrir materias primas, índices</td>
+</tr>
+<tr>
+<td><strong>Opción</strong></td>
+<td><strong>Derecho</strong> del comprador, obligación del vendedor</td>
+<td>Ambos</td>
+<td>Según el mercado</td>
+<td>Seguro asimétrico</td>
+</tr>
+<tr>
+<td><strong>Swap</strong></td>
+<td>Obligación de intercambiar flujos</td>
+<td>OTC (con CCP tras 2008)</td>
+<td>Medio</td>
+<td>Transformar tasa variable en fija</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>La distinción que más se confunde: futuro frente a opción.</strong></p>
+<ul>
+<li>Con un <strong>futuro</strong> quedas obligado. Si cubres tu cosecha vendiendo futuros de trigo y el precio
+  sube, <strong>pierdes</strong> en el futuro lo que ganas en la cosecha. Neutralizas: ni ganas ni pierdes.</li>
+<li>Con una <strong>opción</strong> compras un derecho. Si el precio sube, dejas expirar la opción y te quedas
+  la subida, habiendo perdido solo la prima.</li>
+</ul>
+<p><strong>Por eso la opción cuesta dinero por adelantado y el futuro no.</strong> El futuro es simétrico y
+gratuito; la opción es asimétrica y hay que pagar por esa asimetría. <strong>No existe cobertura
+gratuita que además te deje el potencial alcista.</strong></p>
+<p><strong>Los cuatro determinantes del precio de una opción</strong> (los inputs de Black-Scholes):</p>
+<ol>
+<li><strong>Precio del subyacente</strong> frente al strike — cuánto está <em>dentro del dinero</em>.</li>
+<li><strong>Tiempo hasta el vencimiento</strong> — más tiempo, más valor (más cosas pueden pasar).</li>
+<li><strong>Volatilidad</strong> — el factor dominante, y el único que no se observa directamente.</li>
+<li><strong>Tasa de interés libre de riesgo</strong> — efecto menor.</li>
+</ol>
+<p>De ellos, la <strong>volatilidad implícita</strong> es la variable que realmente se negocia: cuando alguien
+compra opciones no está apostando tanto a la dirección como a <strong>cuánto se va a mover</strong> el
+subyacente. Esa es la mercancía que los VaR de la Semana 32 intentan medir.</p>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

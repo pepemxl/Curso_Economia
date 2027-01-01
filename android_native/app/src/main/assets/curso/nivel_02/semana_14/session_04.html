@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 14 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: El pelotón de caza de los Hedge Funds</h2>
+<p><em>Gestionas un fondo de cobertura (Hedge Fund). Comparas tus dos mejores traders estrella.</em></p>
+<ul>
+<li><strong>Trader A:</strong> Tiene un retorno promedio anual del 25%, pero con una desviación estándar altísima del 40%. Es brillante, pero volátil. Sus &ldquo;drawdowns&rdquo; (caídas de capital máximas) llegan al -35%.</li>
+<li><strong>Trader B:</strong> Tiene un retorno promedio del 15%, con una desviación estándar minúscula del 4%. Nunca tiene malos meses, sube lento pero constante (como un bono).</li>
+</ul>
+<p><strong>La trampa de la &ldquo;Media&rdquo;:</strong>
+El gerente del fondo quiere despedir al Trader B porque &ldquo;sus retornos son la mitad de buenos que los del Trader A&rdquo;. 
+Tu análisis estadístico lo detiene: El Trader A toma riesgos asimétricos negativos. En un año malo puede borrar toda la ganancia de 3 años buenos (Riesgo de Cola Negra o <em>Black Swan</em>). El Trader B genera un &ldquo;Sharpe Ratio&rdquo; altísimo (Retorno ajustado por volatilidad que veremos en el Nivel 4). </p>
+<p><em>Acción:</em> No despides al Trader B, sino que hiper-apalancas su capital, porque su baja desviación estándar permite usar deuda bancaria barata para multiplicar su retorno seguro. Al Trader A se le reduce el capital asignado por riesgo de wipe-out.</p>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 14</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li><em>Estadística para Administración y Economía</em> de Anderson, Sweeney y Williams. Capítulos 2 y 3 (Descriptiva, Tendencia central y Dispersión).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>¿Por qué en finanzas se suele elevar al cuadrado las desviaciones para calcular la varianza, y por qué se usa <span class="arithmatex">\((n - 1)\)</span> en el denominador al calcular una muestra en lugar de <span class="arithmatex">\(n\)</span>?</li>
+<li>Explica con un ejemplo financiero por qué confiar únicamente en la &ldquo;Media&rdquo; de los retornos históricos de un índice bursátil puede ser una decisión catastrófica para un fondos de pensiones.</li>
+</ol>
+<p><strong>C. Ejercicio Estadístico a entregar:</strong>
+Los siguientes datos representan la tasa de retorno anual (en %) de un portafolio inmobiliario durante los últimos 8 años:
+<code>[8, 12, -4, 15, 9, 11, -2, 13]</code></p>
+<ol>
+<li>Calcula la Media (Promedio).</li>
+<li>Calcula la Mediana (Recuerda ordenar de menor a mayor primero).</li>
+<li>Calcula la Varianza (Muestral, divisor <span class="arithmatex">\(n - 1\)</span>).</li>
+<li>Calcula la Desviación Estándar y el Coeficiente de Variación. Interpreta qué significa el resultado del CV en términos de riesgo.</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p>Datos: <code>[8, 12, -4, 15, 9, 11, -2, 13]</code>, con <span class="arithmatex">\(n = 8\)</span>.</p>
+<p><strong>1. Media</strong></p>
+<div class="arithmatex">\[\bar{x} = \frac{8+12-4+15+9+11-2+13}{8} = \frac{62}{8} = \mathbf{7.75\%}\]</div>
+<p><strong>2. Mediana</strong></p>
+<p>Ordenamos: <span class="arithmatex">\(-4,\; -2,\; 8,\; 9,\; 11,\; 12,\; 13,\; 15\)</span></p>
+<p>Con <span class="arithmatex">\(n\)</span> par, es el promedio de los dos valores centrales (4.º y 5.º):</p>
+<div class="arithmatex">\[Me = \frac{9 + 11}{2} = \mathbf{10\%}\]</div>
+<p>Nota que <strong>la mediana (10 %) es mayor que la media (7.75 %)</strong>. Eso indica
+asimetría negativa: los dos años malos (<span class="arithmatex">\(-4\)</span> y <span class="arithmatex">\(-2\)</span>) arrastran el promedio hacia
+abajo más de lo que refleja el comportamiento típico del portafolio.</p>
+<p><strong>3. Varianza muestral</strong></p>
+<div class="arithmatex">\[s^2 = \frac{\sum (x_i - \bar{x})^2}{n-1}\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(x_i\)</span></th>
+<th><span class="arithmatex">\(x_i - \bar{x}\)</span></th>
+<th><span class="arithmatex">\((x_i-\bar{x})^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>0.25</td>
+<td>0.0625</td>
+</tr>
+<tr>
+<td>12</td>
+<td>4.25</td>
+<td>18.0625</td>
+</tr>
+<tr>
+<td>−4</td>
+<td>−11.75</td>
+<td>138.0625</td>
+</tr>
+<tr>
+<td>15</td>
+<td>7.25</td>
+<td>52.5625</td>
+</tr>
+<tr>
+<td>9</td>
+<td>1.25</td>
+<td>1.5625</td>
+</tr>
+<tr>
+<td>11</td>
+<td>3.25</td>
+<td>10.5625</td>
+</tr>
+<tr>
+<td>−2</td>
+<td>−9.75</td>
+<td>95.0625</td>
+</tr>
+<tr>
+<td>13</td>
+<td>5.25</td>
+<td>27.5625</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Suma</strong></td>
+<td><strong>343.5</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="arithmatex">\[s^2 = \frac{343.5}{7} = \mathbf{49.07}\]</div>
+<p><strong>4. Desviación estándar y Coeficiente de Variación</strong></p>
+<div class="arithmatex">\[s = \sqrt{49.07} = \mathbf{7.01\%}\]</div>
+<div class="arithmatex">\[CV = \frac{s}{\bar{x}} = \frac{7.01}{7.75} = \mathbf{0.904 \;\; (90.4\%)}\]</div>
+<p><strong>Interpretación del CV — riesgo por unidad de retorno</strong></p>
+<p>Un <span class="arithmatex">\(CV\)</span> de <span class="arithmatex">\(0.90\)</span> significa que <strong>por cada 1 % de retorno esperado, el
+inversionista asume 0.90 % de volatilidad</strong>. Es una relación riesgo-retorno
+<strong>pobre</strong>: la dispersión casi iguala al premio.</p>
+<p>El CV sirve precisamente para comparar activos de escalas distintas. Si otro
+fondo rindiera 20 % con desviación de 12 %, su <span class="arithmatex">\(CV = 0.60\)</span> — es <em>más</em> volátil en
+términos absolutos, pero <strong>más eficiente</strong>, porque compensa mejor cada unidad de
+riesgo asumida. Entre dos alternativas, se prefiere el CV más bajo.</p>
+<div class="admonition note">
+<p class="admonition-title">Por qué el divisor es <span class="arithmatex">\(n-1\)</span> y no <span class="arithmatex">\(n\)</span></p>
+<p>Se usan <span class="arithmatex">\(n-1\)</span> <strong>grados de libertad</strong> porque la media <span class="arithmatex">\(\bar{x}\)</span> fue estimada
+a partir de los mismos datos. Dividir entre <span class="arithmatex">\(n\)</span> subestimaría sistemáticamente
+la varianza poblacional. Con solo 8 observaciones la diferencia es notable:
+<span class="arithmatex">\(343.5/8 = 42.94\)</span> frente a <span class="arithmatex">\(49.07\)</span>.</p>
+<p>En Excel: <code>=VAR.S()</code> y <code>=DESVEST.M()</code> usan <span class="arithmatex">\(n-1\)</span> (muestral, lo correcto para
+series de retornos); <code>=VAR.P()</code> y <code>=DESVEST.P()</code> usan <span class="arithmatex">\(n\)</span>.</p>
+</div>
+</details>
+<hr />
+<p><em>¡Felicidades por completar la Semana 14! Ya sabes medir el riesgo básico. En la Semana 15 dejaremos los datos pasados y entraremos en el futuro con la Teoría de Probabilidades y las Distribuciones de Probabilidad (Normal, Binomial y Poisson).</em></p>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+/* Estilo de las lecciones dentro del WebView. Imita lo esencial de MkDocs
+   Material (admoniciones, soluciones plegables, tablas) con la paleta de la
+   app. El tema oscuro lo activa leccion.js con ?tema=oscuro. */
+
+:root {
+  --fondo: #f7f9fc;
+  --texto: #1d2733;
+  --suave: #5b6878;
+  --linea: #d9e0e8;
+  --acento: #1f5fa8;
+  --codigo: #eef2f7;
+  --tip: #0f9d76;
+  --warning: #d97706;
+  --danger: #d32f2f;
+  --abstract: #0284c7;
+  --note: #2563eb;
+  --info: #0891b2;
+  --success: #2e7d32;
+}
+
+:root[data-tema="oscuro"] {
+  --fondo: #121417;
+  --texto: #e3e8ee;
+  --suave: #9aa6b4;
+  --linea: #2c333c;
+  --acento: #7fb2f0;
+  --codigo: #1d2228;
+  --tip: #34d399;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --abstract: #38bdf8;
+  --note: #60a5fa;
+  --info: #22d3ee;
+  --success: #66bb6a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Roboto", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.leccion { padding: 8px 16px 72px; max-width: 760px; margin: 0 auto; }
+
+h1 { font-size: 1.45em; line-height: 1.25; margin: 0.6em 0 0.5em; color: var(--acento); }
+h2 { font-size: 1.2em; line-height: 1.3; margin: 1.6em 0 0.5em; }
+h3 { font-size: 1.05em; margin: 1.3em 0 0.4em; }
+p, ul, ol { margin: 0.6em 0; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 0.25em 0; }
+a { color: var(--acento); }
+hr { border: 0; border-top: 1px solid var(--linea); margin: 1.6em 0; }
+mark { background: rgba(255, 213, 79, 0.45); color: inherit; padding: 0 2px; border-radius: 2px; }
+
+blockquote {
+  margin: 1em 0;
+  padding: 0.4em 0.9em;
+  border-left: 4px solid var(--linea);
+  color: var(--suave);
+}
+
+code {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.88em;
+  background: var(--codigo);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+pre {
+  background: var(--codigo);
+  padding: 10px 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  line-height: 1.45;
+}
+pre code { background: none; padding: 0; font-size: 0.85em; }
+
+/* Tablas: cada una se desplaza dentro de su contenedor. */
+.tabla { overflow-x: auto; margin: 1em 0; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; font-size: 0.86em; min-width: 100%; }
+th, td { border: 1px solid var(--linea); padding: 6px 8px; vertical-align: top; }
+th { background: var(--codigo); text-align: left; }
+td:not(:first-child), th:not(:first-child) { text-align: right; }
+
+/* Fórmulas: las largas se desplazan en lugar de romper el ancho. */
+div.arithmatex { overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 0.6em 0; }
+.katex { font-size: 1.05em; }
+
+/* Figuras: tocar abre la imagen a pantalla completa (ver leccion.js). */
+figure { margin: 1.2em 0; text-align: center; }
+img { max-width: 100%; height: auto; border-radius: 6px; background: #fff; }
+figcaption { font-style: italic; color: var(--suave); font-size: 0.9em; margin-top: 0.4em; }
+.visor {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(0, 0, 0, 0.92);
+  overflow: auto;
+  display: flex; align-items: center;
+}
+.visor img { max-width: none; width: 180%; border-radius: 0; }
+
+/* Diagramas mermaid. */
+div.mermaid { overflow-x: auto; text-align: center; margin: 1em 0; }
+div.mermaid:not([data-processed]) { white-space: pre; font-family: monospace; font-size: 0.8em; color: var(--suave); }
+
+/* Admoniciones (!!! tipo "Título") y bloques plegables (??? tipo). */
+.admonition, details {
+  --color: var(--note);
+  border-left: 4px solid var(--color);
+  background: rgba(127, 127, 127, 0.07); /* WebView < 111 */
+  background: color-mix(in srgb, var(--color) 8%, transparent);
+  border-radius: 6px;
+  padding: 0.2em 0.9em 0.4em;
+  margin: 1.1em 0;
+}
+.admonition-title, details > summary {
+  font-weight: 700;
+  color: var(--color);
+  margin: 0.5em 0 0.3em;
+}
+details > summary { cursor: pointer; padding: 0.3em 0; }
+details[open] > summary { border-bottom: 1px solid var(--linea); margin-bottom: 0.6em; }
+.tip { --color: var(--tip); }
+.warning { --color: var(--warning); }
+.danger { --color: var(--danger); }
+.abstract { --color: var(--abstract); }
+.note { --color: var(--note); }
+.info { --color: var(--info); }
+.success { --color: var(--success); }
+
+/* Listas de tareas. */
+.task-list { list-style: none; padding-left: 0.4em; }
+.task-list-control input { width: 1.1em; height: 1.1em; vertical-align: -2px; margin-right: 6px; }
+.task-list-indicator { display: none; }
+
+/* Teclas (pymdownx.keys). */
+.keys kbd {
+  border: 1px solid var(--linea); border-bottom-width: 2px;
+  border-radius: 4px; padding: 0 4px; font-size: 0.85em;
+}

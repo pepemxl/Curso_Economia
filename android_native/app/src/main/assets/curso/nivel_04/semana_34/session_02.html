@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 34 · Sesión 2: Profundización</h1>
+<h2>4. Los Ratios de Liquidez de Basilea III</h2>
+<p>Para evitar corridas bancarias, Basilea III creó dos escudos de liquidez obligatorios.</p>
+<p><strong>A. LCR (Liquidity Coverage Ratio - Cobertura de Liquidez a Corto Plazo):</strong>
+Asegura que el banco sobreviva a 30 días de pánico bancario.</p>
+<ul>
+<li><strong>Fórmula:</strong> <span class="arithmatex">\(LCR = \frac{\text{Activos Líquidos de Alta Calidad (HQLA)}}{\text{Salidas Netas de Efectivo a 30 días}}\)</span></li>
+<li><strong>Regla:</strong> Debe ser <span class="arithmatex">\(\ge 100\%\)</span>. </li>
+<li><em>Activos HQLA:</em> Efectivo y Bonos Soberanos de países AAA (ej. Tesoro de EE. UU.). Se asume que los préstamos a clientes o los bonos corporativos NO se pueden vender en un día de pánico sin perder muchísimo valor.</li>
+</ul>
+<p><strong>B. NSFR (Net Stable Funding Ratio - Fondos Estables a Largo Plazo):</strong>
+Asegura que el banco no use dinero de corto plazo (depósitos a la vista) para financiar activos de largo plazo (hipotecas a 30 años). Evita el descalce de madurez.</p>
+<ul>
+<li><strong>Fórmula:</strong> <span class="arithmatex">\(NSFR = \frac{\text{Fondos Estables Disponibles (ASF)}}{\text{Fondos Estables Requeridos (RSF)}}\)</span></li>
+<li><strong>Regla:</strong> Debe ser <span class="arithmatex">\(\ge 100\%\)</span>.</li>
+</ul>
+<hr />
+<h2>5. Pruebas de Estrés (Stress Testing)</h2>
+<p>Cada año, los bancos centrales someten a los bancos a exámenes de estrés matemáticos. Se modelan en Excel/Python escenarios hipotéticos catastróficos.</p>
+<ul>
+<li><strong>Escenario Base:</strong> La economía normal proyectada.</li>
+<li><strong>Escenario Adverso:</strong> Recesión severa, desempleo al 10%, caída del PIB, colapso del sector inmobiliario.</li>
+<li><strong>Escenario Severamente Adverso (&ldquo;Cisne Negro&rdquo;):</strong> Crisis de deuda soberana, caída del 30% de la bolsa, cero liquidez interbancaria.</li>
+</ul>
+<p>El banco debe demostrar que, incluso en el Escenario Severamente Adverso, su ratio de capital (CET1) no cae por debajo del mínimo legal (ej. 4.5%). Si suspende el examen, el regulador le prohíbe pagar dividendos y le exige recapitalizarse inmediatamente.</p>
+<hr />
+<h2>Los tres pilares de Basilea</h2>
+<p>El marco no es solo un conjunto de ratios: se estructura en tres pilares complementarios.</p>
+<p><strong>Pilar 1 — Requerimientos mínimos de capital.</strong> Las fórmulas: capital sobre activos ponderados
+por riesgo, para riesgo de crédito, mercado y operativo. Es la parte cuantitativa.</p>
+<p><strong>Pilar 2 — Revisión supervisora.</strong> El supervisor evalúa si el capital del Pilar 1 es suficiente
+para el perfil <strong>concreto</strong> de esa entidad, y puede exigir más. Aquí entran riesgos que las
+fórmulas no capturan: concentración, riesgo de tasa en la cartera bancaria, riesgo de modelo.</p>
+<p><strong>Pilar 3 — Disciplina de mercado.</strong> Obligación de publicar información detallada sobre riesgos
+y capital, para que analistas, acreedores y depositantes puedan juzgar por sí mismos. La lógica:
+la transparencia disciplina mejor que la norma.</p>
+<p><strong>La evolución del marco:</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Acuerdo</th>
+<th>Año</th>
+<th>Aportación principal</th>
+<th>Fallo revelado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Basilea I</strong></td>
+<td>1988</td>
+<td>Capital mínimo del 8 % sobre activos ponderados</td>
+<td>Ponderaciones demasiado toscas; arbitraje regulatorio</td>
+</tr>
+<tr>
+<td><strong>Basilea II</strong></td>
+<td>2004</td>
+<td>Modelos internos; los tres pilares</td>
+<td><strong>Prociclicidad</strong>; los bancos calibraban a la baja</td>
+</tr>
+<tr>
+<td><strong>Basilea III</strong></td>
+<td>2010-19</td>
+<td>Más y mejor capital, colchones, <strong>LCR y NSFR</strong>, ratio de apalancamiento</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Basilea III final</strong> (&ldquo;IV&rdquo;)</td>
+<td>2017-25</td>
+<td><em>Output floor</em>: el modelo interno no puede dar menos del 72,5 % del estándar</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning">
+<p class="admonition-title">La prociclicidad: el defecto de diseño más difícil de resolver</p>
+<p>En la expansión, los impagos son bajos, los modelos estiman poco riesgo, se exige poco
+capital y los bancos <strong>prestan más</strong> — alimentando la burbuja.</p>
+<p>En la recesión ocurre lo contrario: los modelos ven más riesgo, se exige más capital, y los
+bancos <strong>restringen el crédito</strong> justo cuando la economía más lo necesita. La regulación
+amplifica el ciclo en lugar de amortiguarlo.</p>
+<p>La respuesta de Basilea III es el <strong>colchón anticíclico</strong>: capital adicional (0-2,5 %) que
+el supervisor exige acumular en los buenos tiempos y <strong>libera</strong> en los malos. Es
+conceptualmente correcto y políticamente difícil: exige que alguien declare que la economía
+va &ldquo;demasiado bien&rdquo;.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

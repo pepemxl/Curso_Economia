@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 17 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: Evaluando una Startup</h2>
+<p>Tienes los siguientes flujos de caja para una inversión en tecnología:</p>
+<ul>
+<li>Fecha de Inversión (15-Ene-2024): -$500,000</li>
+<li>Primer Retiro (20-Dic-2024): $100,000</li>
+<li>Segundo Retiro (10-Jul-2025): $200,000</li>
+<li>Venta Final / Exit (30-Dic-2026): $400,000</li>
+</ul>
+<p><strong>Cómo lo modelas en Excel en 1 minuto:</strong></p>
+<ol>
+<li>En la columna A pones las fechas (formato fecha). En la columna B pones los flujos (-500k, 100k, 200k, 400k).</li>
+<li>En una celda calculas el retorno anualizado exacto considerando los días: <code>=TIR.NO.PER(B1:B4; A1:A4)</code>. </li>
+<li><em>Resultado aproximado:</em> <strong>15.6% anual real</strong>.</li>
+<li>Si tu exigencia de rentabilidad (Costo de Capital) es del 10%, calculas el VNA: <code>=B1 + VNA(10%; B2:B4)</code>. <em>(Recuerda dejar la inversión inicial B1 fuera del VNA y restarla, o usa la función VNA.NO.PER).</em></li>
+<li><em>Resultado:</em> Valor Presente Neto de <strong>+$48,500</strong>. (El proyecto es viable, crea valor).</li>
+</ol>
+<hr />
+<h2>Las diez funciones que resuelven el 90 % del trabajo financiero</h2>
+<p>Antes de seguir, ten a mano este repertorio. Los nombres van en español (Excel los traduce
+según el idioma de la instalación) con el equivalente inglés entre paréntesis:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Para qué sirve</th>
+<th>Trampa habitual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VNA</code> (NPV)</td>
+<td>Valor presente de flujos periódicos</td>
+<td><strong>No incluyas el Año 0</strong> en el rango</td>
+</tr>
+<tr>
+<td><code>TIR</code> (IRR)</td>
+<td>Tasa de rentabilidad</td>
+<td><strong>Sí incluye</strong> el Año 0; puede haber TIR múltiples</td>
+</tr>
+<tr>
+<td><code>VNA.NO.PER</code> (XNPV)</td>
+<td>VAN con fechas reales</td>
+<td>Requiere una columna de fechas</td>
+</tr>
+<tr>
+<td><code>TIR.NO.PER</code> (XIRR)</td>
+<td>TIR con fechas reales</td>
+<td>El resultado es <strong>siempre anualizado</strong></td>
+</tr>
+<tr>
+<td><code>PAGO</code> (PMT)</td>
+<td>Cuota de un préstamo</td>
+<td>Devuelve negativo por convención de signos</td>
+</tr>
+<tr>
+<td><code>PAGOINT</code> / <code>PAGOPRIN</code></td>
+<td>Descompone la cuota en interés y capital</td>
+<td>Útil para cuadros de amortización</td>
+</tr>
+<tr>
+<td><code>TASA</code> (RATE)</td>
+<td>Despeja la tasa implícita</td>
+<td>Puede no converger; dale una estimación inicial</td>
+</tr>
+<tr>
+<td><code>BUSCARX</code> (XLOOKUP)</td>
+<td>Búsqueda moderna</td>
+<td>Sustituye a <code>BUSCARV</code>; no se rompe al insertar columnas</td>
+</tr>
+<tr>
+<td><code>SI.ERROR</code> (IFERROR)</td>
+<td>Blindar fórmulas</td>
+<td><strong>No atrapa celdas vacías</strong> (ver Semana 19)</td>
+</tr>
+<tr>
+<td><code>ELEGIR</code> (CHOOSE)</td>
+<td>Selector de escenarios</td>
+<td>Índice fuera de rango → <code>#¡VALOR!</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>Segundo ejercicio: cuando los flujos no son anuales</h2>
+<p>El proyecto inmobiliario del ejercicio anterior suponía flujos exactamente anuales. En la
+realidad casi nunca lo son. Supongamos las fechas reales:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Fecha</th>
+<th>Concepto</th>
+<th>Flujo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15/01/2026</td>
+<td>Compra del terreno</td>
+<td>−2,000,000</td>
+</tr>
+<tr>
+<td>30/09/2026</td>
+<td>Costos de construcción</td>
+<td>−3,000,000</td>
+</tr>
+<tr>
+<td>20/06/2027</td>
+<td>Primera preventa</td>
+<td>+3,500,000</td>
+</tr>
+<tr>
+<td>10/03/2028</td>
+<td>Entrega final</td>
+<td>+3,800,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Con fechas en <code>A2:A5</code> y flujos en <code>B2:B5</code>:</p>
+<pre class="highlight"><code class="language-excel">=VNA.NO.PER(12%; B2:B5; A2:A5)
+=TIR.NO.PER(B2:B5; A2:A5)</code></pre>
+<p><strong>Diferencias clave frente a <code>VNA</code>/<code>TIR</code>:</strong></p>
+<ol>
+<li><strong>El primer flujo SÍ va incluido</strong> en el rango. <code>VNA.NO.PER</code> lo descuenta a la fecha del
+   primer elemento, es decir con factor 1. No hay que sumarlo por fuera.</li>
+<li>Descuenta por <strong>días reales</strong> (<span class="arithmatex">\(/365\)</span>), no por períodos enteros.</li>
+<li>El resultado de <code>TIR.NO.PER</code> ya está <strong>anualizado</strong>.</li>
+</ol>
+<p>En este caso, como el desembolso del terreno se hace en enero y la construcción en septiembre
+(no en el mes 12), el proyecto sale <strong>mejor</strong> que con el cálculo anual: el dinero está menos
+tiempo inmovilizado.</p>
+<p><strong>Regla práctica:</strong> si los flujos son mensuales, trimestrales o irregulares, usa <strong>siempre</strong> las
+funciones <code>.NO.PER</code>. Usar <code>VNA</code> con flujos mensuales y una tasa anual es un error de dos órdenes
+de magnitud.</p>
+<hr />
+<h2>Cómo se estructura un modelo que otro pueda auditar</h2>
+<p>Las funciones son la parte fácil. Lo que separa un modelo profesional de una hoja de cálculo es
+la <strong>estructura</strong>. Las convenciones de la banca de inversión:</p>
+<p><strong>1. Separa entradas, cálculos y salidas.</strong></p>
+<ul>
+<li>Una hoja (o zona) exclusiva de <strong>supuestos</strong>, con las celdas de entrada en <strong>azul o fondo
+  amarillo</strong>.</li>
+<li>Las fórmulas, en negro.</li>
+<li>Las referencias a otras hojas, en verde.</li>
+</ul>
+<p>Es una convención universal: cualquier analista abre tu modelo y sabe al instante qué puede
+tocar.</p>
+<p><strong>2. Nunca escribas un número dentro de una fórmula.</strong></p>
+<p><code>=B5*1.21</code> es una bomba de tiempo: dentro de seis meses nadie sabrá qué era ese 1,21 ni dónde
+buscarlo cuando cambie el IVA. Escribe <code>=B5*(1+$C$2)</code> con la tasa en una celda etiquetada.</p>
+<p><strong>3. Una fila, una fórmula.</strong></p>
+<p>Toda la fila debe poder rellenarse arrastrando la primera celda. Si el año 3 tiene una fórmula
+distinta al año 2, es un error esperando a ocurrir. Usa referencias absolutas ($) y relativas
+con criterio.</p>
+<p><strong>4. Incluye filas de comprobación.</strong></p>
+<p><code>=Total Activo - Total Pasivo y Patrimonio</code> debe dar 0 siempre. Ponla visible, con formato
+condicional. Es el equivalente a las pruebas automáticas en programación.</p>
+<p><strong>5. Documenta los supuestos y sus fuentes.</strong></p>
+<p>Cada supuesto relevante debería tener una nota indicando de dónde salió: informe anual, consenso
+de analistas, dato del banco central. Sin eso, el modelo no es auditable.</p>
+<div class="admonition danger">
+<p class="admonition-title">El costo real de un error de Excel</p>
+<p>No es teoría. Casos documentados:</p>
+<ul>
+<li><strong>JPMorgan, &ldquo;London Whale&rdquo; (2012):</strong> un modelo de valor en riesgo copiaba valores entre
+  hojas y dividía entre una suma en lugar de un promedio. Subestimó la volatilidad a la
+  mitad. Pérdida: <strong><span class="arithmatex">\(\$6.200\)</span> millones</strong>.</li>
+<li><strong>Reinhart y Rogoff (2010):</strong> un rango de celdas mal seleccionado excluyó cinco países de
+  un estudio sobre deuda y crecimiento que sirvió de base para políticas de austeridad en
+  media Europa.</li>
+<li><strong>TransAlta (2003):</strong> un error de copiar y pegar en una hoja de contratos costó
+  <strong><span class="arithmatex">\(\$24\)</span> millones</strong>.</li>
+</ul>
+<p>Un estudio de auditoría encontró errores materiales en el <strong>88 %</strong> de las hojas de cálculo
+revisadas. La disciplina estructural no es pedantería: es la única defensa.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

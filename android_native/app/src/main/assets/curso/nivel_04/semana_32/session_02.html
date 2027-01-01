@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 32 · Sesión 2: Profundización</h1>
+<h2>4. Expected Shortfall (CVaR): El Sucesor del VaR</h2>
+<p>Basilea III (la regulación bancaria moderna) obliga a los bancos a usar el <strong>Expected Shortfall</strong> (también llamado CVaR o Conditional VaR) porque resuelve el defecto del VaR.</p>
+<ul>
+<li><strong>Definición:</strong> Es el promedio matemático de todas las pérdidas que exceden el VaR. Te dice: <em>&ldquo;Si las cosas salen mal (caes en el peor 1%), ¿cuánto perderás en promedio?&rdquo;</em></li>
+<li><strong>Cálculo en Excel (VaR Histórico):</strong> Si tuviste 100 días malos peores que el VaR, el CVaR es el <code>=PROMEDIO()</code> de esos 100 días.</li>
+</ul>
+<hr />
+<h2>5. Uso de Derivados para Cobertura (Hedging)</h2>
+<p>La cobertura (Hedging) es tomar una posición en un derivado que genere una ganancia si tu cartera principal pierde valor, neutralizando el riesgo. </p>
+<p><strong>A. Hedging de Renta Variable (Acciones) con Futuros:</strong>
+Si gestionas un portafolio de $10 Millones en acciones del S&amp;P 500 y temes que la bolsa caiga un 10% el próximo mes por una decisión del Banco Central, puedes vender Futuros del S&amp;P 500.</p>
+<ul>
+<li><em>Cálculo:</em> Necesitas vender $10 Millones en futuros. Si la bolsa cae 10%, tu portafolio pierde $1 Millón, pero tu futuro corto te genera +$1 Millón. </li>
+<li><em>Matemática con Beta:</em> Si tu portafolio tiene una Beta de 1.5 (Semana 24), debes sobre-cubrirte. Venderás $15 Millones en futuros (<span class="arithmatex">\(10M \times 1.5\)</span>) para compensar que tus acciones caerán más fuerte que el mercado.</li>
+</ul>
+<p><strong>B. Hedging de Renta Fija (Bonos) con Swaps:</strong>
+Si tienes una cartera de bonos a largo plazo y temes que las tasas de interés suban (lo que destruiría el precio de tus bonos, como vimos en la Semana 28), entras en un <strong>Swap de Tasa de Interés</strong> donde pagas una tasa fija y recibes una tasa variable. Al subir las tasas, la tasa variable que recibes sube, compensando la caída del precio de tus bonos.</p>
+<hr />
+<h2>Los tres métodos para calcular el VaR</h2>
+<p>El VaR paramétrico de la sesión anterior es solo uno de tres enfoques, y no siempre el mejor.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Cómo funciona</th>
+<th>Ventaja</th>
+<th>Limitación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Paramétrico</strong> (varianza-covarianza)</td>
+<td>Asume normalidad; <span class="arithmatex">\(VaR = V \times Z \times \sigma\)</span></td>
+<td>Rápido, analítico</td>
+<td>Falla con colas gordas y con opciones</td>
+</tr>
+<tr>
+<td><strong>Histórico</strong></td>
+<td>Ordena los retornos reales de los últimos N días y toma el percentil</td>
+<td>No asume distribución alguna</td>
+<td>Solo conoce el pasado; sensible a la ventana</td>
+</tr>
+<tr>
+<td><strong>Monte Carlo</strong></td>
+<td>Simula miles de escenarios según distribuciones y correlaciones</td>
+<td>Maneja carteras complejas y no lineales</td>
+<td>Costoso; depende de los supuestos</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ejemplo comparativo</strong> sobre la misma cartera de <span class="arithmatex">\(\$5\)</span> M con <span class="arithmatex">\(\sigma\)</span> diaria del 2 %:</p>
+<ul>
+<li><strong>Paramétrico 99 %:</strong> <span class="arithmatex">\(5{,}000{,}000 \times 2.326 \times 0.02 = \$232{,}600\)</span></li>
+<li><strong>Histórico 99 %:</strong> se ordenan los 500 retornos diarios de los últimos 2 años y se toma el
+  5.º peor. Si ese día la cartera cayó un 5,4 %, el VaR es <span class="arithmatex">\(\$270{,}000\)</span> — <strong>un 16 % mayor</strong>,
+  porque los datos reales tienen más cola de la que predice la normal.</li>
+<li><strong>Monte Carlo:</strong> permite modelar que las opciones de la cartera tienen pagos no lineales, algo
+  que el paramétrico no puede capturar.</li>
+</ul>
+<p><strong>Cuándo usar cada uno:</strong></p>
+<ul>
+<li>Cartera simple de acciones y bonos → <strong>paramétrico</strong> basta.</li>
+<li>Cartera con <strong>opciones o instrumentos no lineales</strong> → paramétrico <strong>falla</strong>; usa Monte Carlo.</li>
+<li>Se quiere evitar cualquier supuesto distribucional → <strong>histórico</strong>, con ventana larga.</li>
+</ul>
+<hr />
+<h2>El <em>backtesting</em>: la prueba que valida (o rompe) el modelo</h2>
+<p>Un VaR al 99 % afirma que las pérdidas superarán ese umbral <strong>1 día de cada 100</strong>. Con ~250 días
+hábiles, se esperan <strong>2 o 3 excepciones al año</strong>. El <em>backtesting</em> comprueba si eso se cumple.</p>
+<p>Basilea define un <strong>semáforo</strong> según el número de excepciones en 250 días:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Excepciones</th>
+<th>Consecuencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Verde</strong></td>
+<td>0-4</td>
+<td>Modelo aceptado</td>
+</tr>
+<tr>
+<td><strong>Amarilla</strong></td>
+<td>5-9</td>
+<td>Multiplicador de capital aumenta progresivamente (de 3,0 a 3,65)</td>
+</tr>
+<tr>
+<td><strong>Roja</strong></td>
+<td>10 o más</td>
+<td>Modelo rechazado; se impone el método estándar</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lo que revela un backtest fallido:</strong></p>
+<ul>
+<li><strong>Demasiadas excepciones</strong> → el modelo subestima el riesgo. Casi siempre por asumir
+  normalidad, o por usar una ventana histórica que no incluye ninguna crisis.</li>
+<li><strong>Muy pocas excepciones</strong> → el modelo es excesivamente conservador. Suena bien, pero inmoviliza
+  capital que podría estar generando rentabilidad.</li>
+<li><strong>Excepciones agrupadas</strong> → la señal más grave. Si las 5 excepciones del año ocurrieron en la
+  misma semana, el modelo no captura el <strong><em>clustering</em> de volatilidad</strong>: la tendencia de los días
+  turbulentos a venir juntos.</li>
+</ul>
+<p>Ese agrupamiento es un hecho estilizado de los mercados y la razón de que existan los modelos
+<strong>GARCH</strong>, que hacen que la volatilidad estimada dependa de la volatilidad reciente en lugar de
+ser constante.</p>
+<hr />
+<h2>Del VaR al Expected Shortfall: por qué Basilea cambió de métrica</h2>
+<p>El VaR tiene un defecto conceptual serio: <strong>no es una medida coherente de riesgo</strong>. En concreto,
+no cumple la propiedad de <strong>subaditividad</strong>:</p>
+<div class="arithmatex">\[VaR(A + B) \le VaR(A) + VaR(B) \quad \text{— puede NO cumplirse}\]</div>
+<p>Traducido: <strong>el VaR puede decir que diversificar aumenta el riesgo</strong>, lo cual es absurdo. Ocurre
+con carteras que tienen pagos discontinuos, como las opciones o los bonos con riesgo de impago.</p>
+<p>El <strong>Expected Shortfall</strong> (o CVaR) sí es coherente, y además responde la pregunta correcta:</p>
+<div class="arithmatex">\[ES_{\alpha} = E[\text{Pérdida} \mid \text{Pérdida} &gt; VaR_{\alpha}]\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>VaR</strong></th>
+<th><strong>Expected Shortfall</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pregunta</td>
+<td>¿Cuál es el umbral del peor 1 %?</td>
+<td>Si estoy en el peor 1 %, ¿cuánto pierdo en promedio?</td>
+</tr>
+<tr>
+<td>Información sobre la cola</td>
+<td><strong>Ninguna</strong></td>
+<td>Completa</td>
+</tr>
+<tr>
+<td>Subaditivo</td>
+<td>No</td>
+<td><strong>Sí</strong></td>
+</tr>
+<tr>
+<td>Basilea</td>
+<td>Marco anterior</td>
+<td><strong>Marco actual (FRTB)</strong>, al 97,5 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bajo normalidad, la relación es directa:</p>
+<div class="arithmatex">\[ES = \sigma \times \frac{\phi(z_\alpha)}{1 - \alpha}\]</div>
+<p>Con la cartera de <span class="arithmatex">\(\$5\)</span> M: <span class="arithmatex">\(VaR_{99\%} = \$232{,}635\)</span> y <span class="arithmatex">\(ES_{99\%} = \$266{,}521\)</span> — un
+<strong>15 % más</strong>. En distribuciones con colas gordas reales, la brecha es mucho mayor.</p>
+<div class="admonition danger">
+<p class="admonition-title">La crítica que ninguna métrica resuelve</p>
+<p>Nassim Taleb lleva décadas señalando el problema de fondo: <strong>todas estas métricas se calibran
+con datos históricos, y los eventos que de verdad importan no están en el histórico.</strong></p>
+<p>Un VaR calculado con datos de 2003-2007 no contenía nada parecido a 2008. Uno calculado con
+2010-2019 no contenía una pandemia.</p>
+<p>Por eso el marco regulatorio no se apoya solo en modelos estadísticos, sino que añade:</p>
+<ul>
+<li><strong>Pruebas de estrés</strong> con escenarios <strong>hipotéticos</strong> diseñados a mano, no extraídos de la
+  historia.</li>
+<li><strong>Análisis de escenarios inversos</strong> (<em>reverse stress testing</em>): en lugar de preguntar
+  &ldquo;¿cuánto pierdo si pasa X?&rdquo;, preguntar <strong>&ldquo;¿qué tendría que pasar para que quebremos?&rdquo;</strong>.
+  Es una pregunta mucho más incómoda y mucho más útil.</li>
+<li><strong>Límites de concentración</strong> duros, que no dependen de ningún modelo.</li>
+</ul>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

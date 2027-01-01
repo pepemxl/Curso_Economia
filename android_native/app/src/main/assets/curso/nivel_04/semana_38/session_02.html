@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 38 · Sesión 2: Profundización</h1>
+<h2>4. El Múltiplo Rey de Wall Street: EV/EBITDA</h2>
+<p>Los múltiplos de Equity (Market Cap) tienen un problema: se distorsionan por la estructura de capital (deuda). Para comparar correctamente, usamos el <strong>Enterprise Value (EV)</strong>, que es el valor de <em>toda</em> la firma (Deuda + Patrimonio - Efectivo).</p>
+<ul>
+<li><strong>EV/EBITDA (Enterprise Value to EBITDA):</strong></li>
+<li><strong>Fórmula:</strong> EV / EBITDA. (Vimos el EBITDA en la Semana 22).</li>
+<li><strong>Interpretación:</strong> Mide el valor total de la firma contra su flujo operativo bruto, <em>antes</em> de intereses, impuestos, depreciación y amortización.</li>
+<li><strong>Por qué es el Rey:</strong> Es neutral al capital (ignora si la empresa se financia con deuda o acciones), neutral a impuestos (cada país tiene tasas distintas) y neutral a la depreciación (activos viejos vs nuevos). </li>
+<li><em>Regla:</em> Empresas de tecnología (poco CapEx) transan a EV/EBITDA de 15x a 25x. Empresas industriales pesadas (mucho CapEx) transan a 5x a 8x.</li>
+</ul>
+<hr />
+<h2>5. Trading Comps vs. Transaction Comps</h2>
+<p>En un proceso de M&amp;A (Semana 27), los banqueros usan dos tipos de comparables:</p>
+<ol>
+<li><strong>Trading Comps (Empresas cotizadas):</strong> Miras las empresas similares que cotizan en la bolsa hoy. Multiplicas el EV/EBITDA promedio del sector por el EBITDA de tu empresa. Da el valor &ldquo;en mercado normal&rdquo;.</li>
+<li><strong>Transaction Comps (Precedentes):</strong> Miras el precio exacto que se pagó en fusiones o adquisiciones recientes del sector. Se le añade una <strong>Prima de Adquisición</strong> (Control Premium, generalmente 20-30% arriba del Trading Comp) porque el comprador paga extra por el control total de la empresa.</li>
+</ol>
+<hr />
+<h2>Cómo se construye un conjunto de comparables</h2>
+<p>La calidad de una valuación relativa depende casi por completo de esta selección. Los criterios,
+en orden de importancia:</p>
+<ol>
+<li><strong>Mismo sector y modelo de negocio.</strong> No basta con el código sectorial: una aerolínea de bajo
+   costo y una de red compiten en el mismo sector con economías distintas.</li>
+<li><strong>Tamaño similar.</strong> Un rango de 0,3× a 3× las ventas de la empresa objetivo es una regla
+   práctica razonable.</li>
+<li><strong>Perfil de crecimiento parecido.</strong> Es el factor que más explica las diferencias de múltiplo.</li>
+<li><strong>Mismo mercado geográfico</strong>, o al menos exposición macro similar.</li>
+<li><strong>Estructura de capital comparable</strong> — o, mejor, usar múltiplos de EV que la neutralizan.</li>
+</ol>
+<p><strong>El mínimo son 4-5 comparables.</strong> Con menos, un solo dato atípico domina; con muchos más, se
+diluye la comparabilidad al incluir empresas que ya no se parecen.</p>
+<hr />
+<h2>Los ajustes de normalización</h2>
+<p>Antes de calcular ningún múltiplo hay que <strong>limpiar</strong> las cifras, o estarás comparando cosas
+distintas:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Partidas no recurrentes</strong></td>
+<td>Un deterioro puntual distorsiona el EBITDA del año</td>
+</tr>
+<tr>
+<td><strong>Arrendamientos (NIIF 16 vs. otras normas)</strong></td>
+<td>Unas empresas los llevan al balance y otras no</td>
+</tr>
+<tr>
+<td><strong>Pensiones sin financiar</strong></td>
+<td>Son deuda económica; súmalas a la deuda neta</td>
+</tr>
+<tr>
+<td><strong>Participaciones minoritarias</strong></td>
+<td>El EV incluye el 100 % del negocio; ajusta el equity</td>
+</tr>
+<tr>
+<td><strong>Caja excedente</strong></td>
+<td>La caja operativa mínima no es &ldquo;caja neta&rdquo; disponible</td>
+</tr>
+<tr>
+<td><strong>Opciones sobre acciones</strong></td>
+<td>Usa el número de acciones <strong>totalmente diluido</strong></td>
+</tr>
+<tr>
+<td><strong>Diferencias en capitalización de I+D</strong></td>
+<td>Una capitaliza y otra gasta: los EBIT no son comparables</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El ajuste de arrendamientos</strong>, en concreto, puede cambiar el EV/EBITDA de un retailer en más
+de un punto entero. Ignorarlo hace que las empresas que alquilan sus locales parezcan mucho más
+baratas que las que los poseen, cuando la diferencia es puramente contable.</p>
+<div class="admonition danger">
+<p class="admonition-title">El sesgo de supervivencia en los comparables</p>
+<p>Los conjuntos de comparables se construyen con las empresas que <strong>siguen cotizando hoy</strong>.
+Las que quebraron o fueron excluidas de bolsa <strong>no aparecen</strong>.</p>
+<p>En sectores en dificultades, eso sesga sistemáticamente los múltiplos <strong>al alza</strong>: solo
+quedan las supervivientes, que por definición son las mejores. Aplicar esa mediana a una
+empresa en problemas la sobrevalúa.</p>
+<p>Es el mismo sesgo que infla las rentabilidades históricas de los fondos de inversión: los
+fondos malos se cierran y desaparecen de las estadísticas.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

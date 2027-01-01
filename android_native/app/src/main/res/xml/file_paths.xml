@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Las plantillas de Excel se copian de assets a cache/plantillas/ para
+     poder abrirlas con otra app a través del FileProvider. -->
+<paths>
+    <cache-path name="plantillas" path="plantillas/" />
+</paths>

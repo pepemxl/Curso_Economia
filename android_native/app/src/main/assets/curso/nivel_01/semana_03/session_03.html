@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 3 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: Costos y Toma de Decisiones</h2>
+<p>Imagina que eres el gerente de una fábrica de zapatos. Tienes los siguientes costos a corto plazo:</p>
+<ul>
+<li>Costo Fijo Total (CFT) = $1,000 (alquiler de la nave industrial)</li>
+<li>Costo Variable Total (CVT) = $5 por unidad producida</li>
+<li>El zapato se vende en el mercado a un precio (P) de $10.</li>
+</ul>
+<p><strong>Análisis paso a paso:</strong>
+Si actualmente produces 100 zapatos:</p>
+<ol>
+<li>Costo Total (CT) = $1,000 (CFT) + $500 (CVT: 100x5) = $1,500</li>
+<li>Costo Total Medio (CTMe) = $1,500 / 100 = $15 por zapato.</li>
+<li>Costo Marginal (CMg) = Como el CVT es lineal, producir una unidad más siempre cuesta $5 más. CMg = $5.</li>
+</ol>
+<p><strong>Decisión Gerencial:</strong></p>
+<ul>
+<li>Si Produces 100 unidades: Ingresos = $10x100 = $1,000. Costos = $1,500. <strong>Pérdida de $500.</strong></li>
+<li>¿Deberías cerrar la fábrica a corto plazo? <strong>NO.</strong> </li>
+<li>Siguiendo la regla <span class="arithmatex">\(IMg = CMg\)</span>. Tu IMg es $10 (el precio de venta). Tu CMg es $5. Como $10 &gt; $5, <strong>cada zapato adicional que produces te aporta $5 de margen de contribución</strong> para ayudar a pagar el alquiler fijo.</li>
+<li>Producción óptima: Debes producir hasta que <span class="arithmatex">\(CMg = P\)</span>, es decir, donde el costo marginal llegue a $10. Supongamos que esto ocurre en la unidad 200.</li>
+<li>A 200 unidades: Ingresos = $2,000. CT = $1,000 (Fijo) + $1,000 (Variable: 200x5) = $2,000. ¡Punto de equilibrio (Break-even) logrado! </li>
+</ul>
+<hr />
+<h2>Cuándo cerrar: la regla del corto y del largo plazo</h2>
+<p>El ejercicio anterior deja una pregunta abierta: la fábrica pierde dinero, ¿hasta cuándo hay
+que aguantar? La respuesta depende del horizonte, y es una de las decisiones gerenciales más
+mal tomadas en la práctica.</p>
+<p><strong>A corto plazo</strong> los costos fijos son <strong>hundidos</strong>: el alquiler de la nave se paga aunque no
+produzcas ni un zapato. Entonces la única pregunta relevante es si cada unidad aporta algo para
+cubrirlos:</p>
+<div class="arithmatex">\[\text{Producir si } P \ge CVMe \qquad \text{Cerrar si } P &lt; CVMe\]</div>
+<p>En el ejemplo: <span class="arithmatex">\(P = 10\)</span> y <span class="arithmatex">\(CVMe = 5\)</span>. Cada zapato deja <strong>$5 de margen de contribución</strong>. Cerrar
+significaría perder los $1,000 completos del alquiler; producir 100 unidades reduce la pérdida a
+$500. <strong>Producir es la decisión correcta aunque haya pérdidas contables.</strong></p>
+<p><strong>A largo plazo</strong> todos los costos son evitables: se puede no renovar el alquiler. La regla se
+endurece:</p>
+<div class="arithmatex">\[\text{Permanecer si } P \ge CTMe \qquad \text{Salir si } P &lt; CTMe\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Corto plazo</th>
+<th>Largo plazo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(P \ge CTMe\)</span></td>
+<td>Producir (con beneficio)</td>
+<td>Permanecer</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(CVMe \le P &lt; CTMe\)</span></td>
+<td><strong>Producir</strong> (minimiza la pérdida)</td>
+<td><strong>Salir</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(P &lt; CVMe\)</span></td>
+<td><strong>Cerrar</strong></td>
+<td>Salir</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition danger">
+<p class="admonition-title">La falacia del costo hundido</p>
+<p>El error inverso es igual de común: <em>&ldquo;ya invertimos $2 millones en este proyecto, no podemos
+abandonarlo ahora&rdquo;</em>. Ese dinero <strong>ya no existe</strong>: gastado está, se continúe o no. La única
+pregunta válida es si los flujos <strong>futuros</strong> justifican los costos <strong>futuros</strong>.</p>
+<p>Es exactamente el mismo razonamiento del VAN (Semana 25): en el análisis solo entran los
+<strong>flujos incrementales</strong>. Un proyecto en marcha se evalúa desde hoy hacia adelante, nunca
+mirando lo ya invertido.</p>
+</div>
+<hr />
+<h2>Segundo ejercicio: monopolio frente a competencia</h2>
+<p>La misma fábrica de zapatos, pero ahora es la <strong>única</strong> del país (tiene una patente). Enfrenta
+la curva de demanda del mercado completo:</p>
+<div class="arithmatex">\[P = 20 - 0.05Q\]</div>
+<p>Sus costos: <span class="arithmatex">\(CFT = 1{,}000\)</span> y <span class="arithmatex">\(CMg = CVMe = 5\)</span> (constante).</p>
+<p><strong>Paso 1 — El ingreso marginal del monopolista</strong></p>
+<div class="arithmatex">\[IT = P \times Q = (20 - 0.05Q)Q = 20Q - 0.05Q^2\]</div>
+<div class="arithmatex">\[IMg = \frac{d\,IT}{dQ} = 20 - 0.1Q\]</div>
+<p>Fíjate en el resultado: la curva de <span class="arithmatex">\(IMg\)</span> tiene <strong>el doble de pendiente</strong> que la de demanda.
+Es una regularidad general de las demandas lineales, y la razón es la que vimos en la sesión
+anterior: para vender una unidad más, el monopolista debe bajar el precio de <strong>todas</strong> las
+unidades.</p>
+<p><strong>Paso 2 — Cantidad y precio de monopolio</strong></p>
+<div class="arithmatex">\[IMg = CMg \Longrightarrow 20 - 0.1Q = 5 \Longrightarrow Q_M = 150\]</div>
+<div class="arithmatex">\[P_M = 20 - 0.05(150) = \$12.50\]</div>
+<div class="arithmatex">\[\pi_M = (12.50 - 5) \times 150 - 1{,}000 = 1{,}125 - 1{,}000 = \mathbf{\$125}\]</div>
+<p><strong>Paso 3 — Comparación con competencia perfecta</strong></p>
+<p>En competencia el precio se iguala al costo marginal, <span class="arithmatex">\(P_C = CMg = 5\)</span>:</p>
+<div class="arithmatex">\[5 = 20 - 0.05Q \Longrightarrow Q_C = 300\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Monopolio</th>
+<th>Competencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precio</td>
+<td><strong>$12.50</strong></td>
+<td>$5.00</td>
+</tr>
+<tr>
+<td>Cantidad</td>
+<td><strong>150</strong></td>
+<td>300</td>
+</tr>
+<tr>
+<td>Beneficio económico</td>
+<td>+$125</td>
+<td>−$1,000 (no cubre el fijo)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El monopolista produce la mitad y cobra dos veces y media más.</strong> Esa restricción deliberada
+de la cantidad es el origen de la <strong>pérdida de eficiencia</strong> del monopolio, y la justificación
+económica de las leyes antimonopolio.</p>
+<p>Nota además el detalle incómodo: en competencia perfecta pura, con este costo fijo, <strong>nadie
+podría operar de forma rentable</strong>. Cuando existen costos fijos grandes e indivisibles, la
+competencia perfecta no es un equilibrio sostenible — es el caso del <strong>monopolio natural</strong>
+(redes eléctricas, agua, ferrocarril), donde la respuesta no es prohibir el monopolio sino
+regular su tarifa.</p>
+<hr />
+<h2>Errores frecuentes en costos y estructuras de mercado</h2>
+<ol>
+<li><strong>Igualar <span class="arithmatex">\(P = CMg\)</span> cuando hay poder de mercado.</strong> Esa condición solo vale en competencia
+   perfecta, donde <span class="arithmatex">\(P = IMg\)</span>. El monopolista iguala <span class="arithmatex">\(IMg = CMg\)</span> y <strong>luego</strong> lee el precio en la
+   curva de demanda. Confundirlas es el error más caro del tema.</li>
+<li><strong>Confundir beneficio contable con beneficio económico.</strong> El económico descuenta también el
+   <strong>costo de oportunidad</strong> del capital y del tiempo del dueño. Una empresa con beneficio
+   contable positivo puede estar destruyendo valor si rinde menos que su WACC (Semana 24).</li>
+<li><strong>Creer que el CMg siempre es constante.</strong> En el primer ejercicio lo era porque el CVT era
+   lineal. En la realidad tiene forma de U: primero baja por especialización, luego sube por
+   rendimientos marginales decrecientes.</li>
+<li><strong>Olvidar que el CMg corta al CTMe en su mínimo.</strong> No es casualidad ni un dibujo bonito: si
+   la unidad adicional cuesta menos que el promedio, el promedio baja; si cuesta más, sube. Por
+   tanto se cruzan justo donde el promedio deja de bajar.</li>
+<li><strong>Tratar el largo plazo como &ldquo;muchos años&rdquo;.</strong> En microeconomía el largo plazo se define por
+   la <strong>flexibilidad de los factores</strong>, no por el calendario: es el horizonte en el que <em>todos</em>
+   los costos se vuelven variables.</li>
+</ol>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

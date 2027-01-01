@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 23 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>5. Análisis de Caso: El &ldquo;Supuesto&rdquo; Z-Score JGA y JGB</h2>
+<p><em>Eres un gestor de un fondo de pensiones en 2007, Evaluando dos empresas legendarias del sector inmobiliario. Ambos bancos tienen puertas de madera caoba y ascensores de oro.</em></p>
+<p>Aplicas la fórmula Z-Score a sus balances del año 2006.</p>
+<ul>
+<li><strong>Empresa Inmobiliaria &ldquo;JGA&rdquo;</strong> tiene un Z-Score de <strong>3.5</strong>. Tiene Capital de Trabajo alto, y sus Utilidades Retenidas son masivas. Opera con muy poca deuda.</li>
+<li><strong>Bank &ldquo;JGB&rdquo;:</strong> Su Estado de Resultados muestra utilidades récord gracias a paquetes de hipotecas subprime. Pero al calcular su Z-Score, arroja <strong>1.25</strong> (Zona de Peligro). ¿Por qué? Su <span class="arithmatex">\(X_4\)</span> (Patrimonio / Deuda) es pésimo porque tiene billones en pasivos fuera de balance; y su <span class="arithmatex">\(X_1\)</span> (Capital de trabajo) es casi cero porque invirtió todo en activos tóxicos ilíquidos.</li>
+</ul>
+<p><strong>El Veredicto de Riesgo:</strong>
+El mercado en 2007 decía que ambos eran sólidos. Tus colegas se rieron de ti por desconfiar de JGB debido a &ldquo;una simple fórmula matemática&rdquo;. En 2008, la crisis financiera golpea. JGB colapsa, es rescatada por el gobierno y sus accionistas lo pierden todo. JGA sobrevive y a la postre compra los activos de JGB a precio de remate.
+El Z-Score no predijo &ldquo;cuándo&rdquo; iba a caer JGB, pero identificó que su estructura financiera oculta era un castillo de naipes años antes de que el mercado se diera cuenta.</p>
+<hr />
+<h2>6. Tareas y Evaluación de la Semana 23</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li>Altman, E. I. (1968). <em>Financial Ratios, Discriminant Analysis and the Prediction of Corporate Bankruptcy</em> (Artículo original, lectura de conceptos introductorios).</li>
+<li><em>Lectura recomendada</em>: &ldquo;The Z-Score_Model: Predicting Bankruptcy&rdquo; (Artículos modernos de Altman adaptados a empresas emergentes y no cotizadas).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>¿Por qué una empresa con altísimas utilidades contables y un EBITDA espectacular puede tener un bajo Z-Score y estar al borde de la quiebra? (Pista: Analiza el <span class="arithmatex">\(X_4\)</span> y el apalancamiento).</li>
+<li>Explique la diferencia entre financiar el Capital de Trabajo con Deuda a Corto plazo vs. Largo Plazo. ¿Por qué las empresas eligen la opción agresiva si es tan riesgosa?</li>
+</ol>
+<p><strong>C. Ejercicio Matemático a entregar:</strong>
+Analizas a la empresa manufacturera cotizada &ldquo;FragileMold&rdquo;. Sus datos son:</p>
+<ul>
+<li>Activos Totales = $5,000</li>
+<li>Pasivos Totales = $3,500</li>
+<li>Capital de Trabajo = $500</li>
+<li>Utilidades Retenidas = $800</li>
+<li>EBIT = $300</li>
+<li>Ventas = $6,000</li>
+<li>El precio de la acción es $10. Hay 100 acciones en circulación.</li>
+</ul>
+<p>Contesta:</p>
+<ol>
+<li>Calcula los 5 componentes (<span class="arithmatex">\(X_1\)</span> a <span class="arithmatex">\(X_5\)</span>) del Z-Score. (Recuerda que el Valor de Mercado del Patrimonio = Precio por acción * Número de acciones).</li>
+<li>Aplica los coeficientes y haya el Z-Score total de FragileMold.</li>
+<li>En qué zona se encuentra (Segura, Gris o Peligro)? Como analista, ¿recomendarías a tu fondo comprar acciones de FragileMold hoy o cortarlas (short selling)? Justifica.</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Los cinco componentes del Z-Score</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Definición</th>
+<th>Cálculo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(X_1\)</span></td>
+<td>Capital de Trabajo / Activos Totales</td>
+<td><span class="arithmatex">\(500/5{,}000\)</span></td>
+<td><strong>0.100</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X_2\)</span></td>
+<td>Utilidades Retenidas / Activos Totales</td>
+<td><span class="arithmatex">\(800/5{,}000\)</span></td>
+<td><strong>0.160</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X_3\)</span></td>
+<td>EBIT / Activos Totales</td>
+<td><span class="arithmatex">\(300/5{,}000\)</span></td>
+<td><strong>0.060</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X_4\)</span></td>
+<td>Valor de Mercado del Patrimonio / Pasivos Totales</td>
+<td><span class="arithmatex">\((10 \times 100)/3{,}500\)</span></td>
+<td><strong>0.286</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X_5\)</span></td>
+<td>Ventas / Activos Totales</td>
+<td><span class="arithmatex">\(6{,}000/5{,}000\)</span></td>
+<td><strong>1.200</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Valor de Mercado del Patrimonio <span class="arithmatex">\(= \$10 \times 100 \text{ acciones} = \$1{,}000\)</span>.</p>
+<p><strong>2. Z-Score total</strong> (modelo Altman original, empresa manufacturera cotizada)</p>
+<div class="arithmatex">\[Z = 1.2X_1 + 1.4X_2 + 3.3X_3 + 0.6X_4 + 1.0X_5\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Cálculo</th>
+<th>Aporte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(1.2 X_1\)</span></td>
+<td><span class="arithmatex">\(1.2 \times 0.100\)</span></td>
+<td>0.120</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1.4 X_2\)</span></td>
+<td><span class="arithmatex">\(1.4 \times 0.160\)</span></td>
+<td>0.224</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(3.3 X_3\)</span></td>
+<td><span class="arithmatex">\(3.3 \times 0.060\)</span></td>
+<td>0.198</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(0.6 X_4\)</span></td>
+<td><span class="arithmatex">\(0.6 \times 0.286\)</span></td>
+<td>0.171</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1.0 X_5\)</span></td>
+<td><span class="arithmatex">\(1.0 \times 1.200\)</span></td>
+<td>1.200</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Z</strong></td>
+<td><strong>1.913</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="arithmatex">\[\mathbf{Z = 1.91}\]</div>
+<p><strong>3. Zona y recomendación</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Rango</th>
+<th>FragileMold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Segura</td>
+<td><span class="arithmatex">\(Z &gt; 2.99\)</span></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Gris</strong></td>
+<td><span class="arithmatex">\(1.81 \le Z \le 2.99\)</span></td>
+<td><strong>← 1.91</strong></td>
+</tr>
+<tr>
+<td>Peligro</td>
+<td><span class="arithmatex">\(Z &lt; 1.81\)</span></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Zona Gris, pero apenas 0.10 puntos por encima de la frontera de quiebra.</strong></p>
+<p>Lo que revela el desglose es dónde está el daño. <strong>El 63 % del Z-Score
+(<span class="arithmatex">\(1.20\)</span> de <span class="arithmatex">\(1.91\)</span>) proviene de un solo componente: <span class="arithmatex">\(X_5\)</span>, la rotación de
+ventas.</strong> Los cuatro indicadores restantes aportan apenas <span class="arithmatex">\(0.71\)</span> entre todos:</p>
+<ul>
+<li><span class="arithmatex">\(X_3 = 0.06\)</span> — la empresa genera solo <span class="arithmatex">\(\$6\)</span> de EBIT por cada <span class="arithmatex">\(\$100\)</span> de
+  activos. Rentabilidad operativa muy pobre.</li>
+<li><span class="arithmatex">\(X_2 = 0.16\)</span> — históricamente ha acumulado poca utilidad; es una empresa que
+  apenas se autofinancia.</li>
+<li><span class="arithmatex">\(X_4 = 0.286\)</span> — el mercado valora el patrimonio en <span class="arithmatex">\(\$1{,}000\)</span> frente a
+  <span class="arithmatex">\(\$3{,}500\)</span> de pasivos. <strong>Los acreedores han puesto 3.5 veces más dinero que
+  los accionistas.</strong></li>
+</ul>
+<p>Nota además que el patrimonio contable es <span class="arithmatex">\(5{,}000 - 3{,}500 = \$1{,}500\)</span>,
+mientras el mercado lo valora en <span class="arithmatex">\(\$1{,}000\)</span>: cotiza a <strong>0.67× su valor en
+libros</strong>, señal de que los inversionistas ya descuentan problemas.</p>
+<p><strong>Recomendación como analista: no comprar.</strong></p>
+<p>El perfil es el de una empresa que <strong>vende mucho y gana poco</strong>, financiada
+mayormente por deuda. Sobrevive por volumen, y ese volumen depende del ciclo:
+una recesión que reduzca ventas hundiría <span class="arithmatex">\(X_5\)</span> y con él el Z-Score a la zona de
+peligro.</p>
+<div class="admonition warning">
+<p class="admonition-title">Sobre recomendar un short</p>
+<p>Un <span class="arithmatex">\(Z\)</span> de 1.91 justifica <strong>evitar</strong> la acción, no necesariamente venderla en
+corto. El short tiene pérdida potencial ilimitada y aquí faltan elementos
+clave: la tendencia del Z-Score de los últimos 3 años (¿mejora o empeora?),
+el calendario de vencimientos de esa deuda, el costo del préstamo de acciones
+y el interés corto ya existente.</p>
+<p>Un analista serio pondría <strong>&ldquo;Vender / Infraponderar&rdquo;</strong> con la tesis de
+deterioro, y condicionaría el short a ver el Z-Score cruzar por debajo de
+1.81 en el siguiente reporte trimestral. Y recuerda que el Z-Score es un
+modelo de 1968 calibrado sobre manufactura estadounidense: es una señal de
+alarma, no un veredicto.</p>
+</div>
+</details>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

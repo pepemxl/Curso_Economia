@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 23 · Sesión 3: Aplicación Práctica</h1>
+<h2>4. Ejercicio Práctico: ¿Sobrevive &ldquo;ClassicGrid&rdquo; a la recesión?</h2>
+<p>Eres un analista de crédito en un banco. La empresa de energía &ldquo;ClassicGrid&rdquo; pide un préstamo de $500 millones. En lugar de mirar su hermoso lobby, calculas su Z-Score desde su último reporte anual:</p>
+<ul>
+<li><strong>Datos Financieros:</strong></li>
+<li>Capital de Trabajo = $200 millones</li>
+<li>Utilidades Retenidas = $400 millones</li>
+<li>EBIT = $250 millones</li>
+<li>Valor de Mercado de las Acciones (Market Cap) = $600 millones</li>
+<li>Pasivo Total = $1,200 millones</li>
+<li>Ventas = $3,000 millones</li>
+<li>Activos Totales = $2,000 millones</li>
+</ul>
+<p><strong>Cálculo paso a paso:</strong></p>
+<ul>
+<li><span class="arithmatex">\(X_1 = 200 / 2000 = 0.100\)</span></li>
+<li><span class="arithmatex">\(X_2 = 400 / 2000 = 0.200\)</span></li>
+<li><span class="arithmatex">\(X_3 = 250 / 2000 = 0.125\)</span></li>
+<li><span class="arithmatex">\(X_4 = 600 / 1200 = 0.500\)</span></li>
+<li><span class="arithmatex">\(X_5 = 3000 / 2000 = 1.500\)</span></li>
+</ul>
+<p><strong>Aplicación de la Fórmula:</strong>
+<span class="arithmatex">\(Z = 1.2(0.100) + 1.4(0.200) + 3.3(0.125) + 0.6(0.500) + 1.0(1.500)\)</span>
+<span class="arithmatex">\(Z = 0.12 + 0.28 + 0.4125 + 0.30 + 1.50 = \mathbf{2.6125}\)</span></p>
+<p><strong>Tu Veredicto Financiero:</strong>
+El Z-Score es <strong>2.61</strong>. La empresa está en la <strong>Zona Gris</strong> (<span class="arithmatex">\(1.81 &lt; Z &lt; 2.99\)</span>).
+No es un desastre inminente, pero no es seguro. Descubres que su <span class="arithmatex">\(X_5\)</span> (Rotación de Activos) es alto, pero su <span class="arithmatex">\(X_4\)</span> (Valor de mercado/Pasivo) es débil (0.5). Están muy endeudados.
+<em>Acción bancaria:</em> Le otorgas el préstamo, pero le cobras una tasa de interés 2 puntos porcentuales más alta que al mercado (Prima de riesgo) y exiges garantías colaterales (activos físicos).</p>
+<hr />
+<h2>Segundo ejercicio: el Z-Score en el tiempo, no en un punto</h2>
+<p>Un Z-Score aislado dice poco. Lo que un analista de crédito mira es su <strong>trayectoria</strong>. Los
+últimos cuatro años de ClassicGrid:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>2022</th>
+<th>2023</th>
+<th>2024</th>
+<th>2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(X_1\)</span> Capital de trabajo / Activos</td>
+<td>0.180</td>
+<td>0.150</td>
+<td>0.120</td>
+<td><strong>0.100</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X_2\)</span> Utilidades retenidas / Activos</td>
+<td>0.280</td>
+<td>0.250</td>
+<td>0.220</td>
+<td><strong>0.200</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X_3\)</span> EBIT / Activos</td>
+<td>0.160</td>
+<td>0.150</td>
+<td>0.135</td>
+<td><strong>0.125</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X_4\)</span> Valor mercado / Pasivos</td>
+<td>0.900</td>
+<td>0.750</td>
+<td>0.620</td>
+<td><strong>0.500</strong></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(X_5\)</span> Ventas / Activos</td>
+<td>1.450</td>
+<td>1.470</td>
+<td>1.480</td>
+<td><strong>1.500</strong></td>
+</tr>
+<tr>
+<td><strong>Z-Score</strong></td>
+<td><strong>3.13</strong></td>
+<td><strong>2.94</strong></td>
+<td><strong>2.75</strong></td>
+<td><strong>2.61</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El Z-Score cae 0,51 puntos en tres años, a un ritmo estable de ~0,17 anuales.</strong> Y el dato que
+más pesa: en 2022 ClassicGrid estaba en <strong>zona segura</strong> (<span class="arithmatex">\(Z = 3.13 &gt; 2.99\)</span>); hoy ya no. Si la
+tendencia continúa, entra en <strong>zona de peligro</strong> (<span class="arithmatex">\(Z &lt; 1.81\)</span>) en unos <strong>4,7 años</strong>.</p>
+<p>Y hay algo más grave en el detalle: <strong>cuatro de los cinco componentes se deterioran</strong>. El único
+que mejora es <span class="arithmatex">\(X_5\)</span>, la rotación de ventas — y mejora poco. Cuando el deterioro es
+generalizado, no es un problema de un área concreta: es el negocio entero perdiendo fuerza.</p>
+<p><strong>El componente que más cae es <span class="arithmatex">\(X_4\)</span></strong>, que se desploma de 0,90 a 0,50: <strong>el mercado ha reducido
+casi a la mitad su valoración del patrimonio frente a las deudas</strong>. El mercado ya lo vio.</p>
+<hr />
+<h2>Tercer ejercicio: las tres variantes de la fórmula</h2>
+<p>Aplicar la fórmula original a una empresa que no es manufacturera ni cotiza es un error común.
+Altman publicó variantes precisamente por eso:</p>
+<p><strong>A. Z original — manufactureras cotizadas</strong></p>
+<div class="arithmatex">\[Z = 1.2X_1 + 1.4X_2 + 3.3X_3 + 0.6X_4 + 1.0X_5\]</div>
+<p>Zonas: seguro <span class="arithmatex">\(&gt; 2.99\)</span> · gris <span class="arithmatex">\(1.81\)</span>–<span class="arithmatex">\(2.99\)</span> · peligro <span class="arithmatex">\(&lt; 1.81\)</span></p>
+<p><strong>B. Z&rsquo; — empresas privadas</strong> (no hay valor de mercado, se usa el <strong>contable</strong>)</p>
+<div class="arithmatex">\[Z' = 0.717X_1 + 0.847X_2 + 3.107X_3 + 0.420X_4 + 0.998X_5\]</div>
+<p>Zonas: seguro <span class="arithmatex">\(&gt; 2.90\)</span> · gris <span class="arithmatex">\(1.23\)</span>–<span class="arithmatex">\(2.90\)</span> · peligro <span class="arithmatex">\(&lt; 1.23\)</span></p>
+<p><strong>C. Z&rsquo;&rsquo; — no manufactureras y mercados emergentes</strong> (se <strong>elimina <span class="arithmatex">\(X_5\)</span></strong>)</p>
+<div class="arithmatex">\[Z'' = 6.56X_1 + 3.26X_2 + 6.72X_3 + 1.05X_4\]</div>
+<p>Zonas: seguro <span class="arithmatex">\(&gt; 2.60\)</span> · gris <span class="arithmatex">\(1.10\)</span>–<span class="arithmatex">\(2.60\)</span> · peligro <span class="arithmatex">\(&lt; 1.10\)</span></p>
+<p><strong>Por qué se elimina <span class="arithmatex">\(X_5\)</span> en la tercera.</strong> La rotación de activos varía enormemente entre
+sectores: un supermercado rota 3 veces, una eléctrica 0,4. Incluirla penalizaría
+sistemáticamente a los sectores intensivos en capital por razones que <strong>nada tienen que ver con
+el riesgo de quiebra</strong>. Nótese, además, que en el ejercicio principal <span class="arithmatex">\(X_5\)</span> aportaba el 57 % del
+Z-Score de ClassicGrid — una empresa de energía, precisamente el tipo de caso donde la fórmula
+original distorsiona.</p>
+<p><strong>Recalculemos ClassicGrid con <span class="arithmatex">\(Z''\)</span></strong>, que es la variante adecuada para una utility:</p>
+<div class="arithmatex">\[Z'' = 6.56(0.100) + 3.26(0.200) + 6.72(0.125) + 1.05(0.500)\]</div>
+<div class="arithmatex">\[Z'' = 0.656 + 0.652 + 0.840 + 0.525 = \mathbf{2.67}\]</div>
+<p>Sigue en zona gris (<span class="arithmatex">\(1.10\)</span>–<span class="arithmatex">\(2.60\)</span>)… <strong>apenas por encima del umbral superior de 2,60</strong>. Con la
+fórmula correcta, ClassicGrid está <strong>al borde de la zona segura</strong>, un diagnóstico algo mejor que
+el anterior, pero igualmente sin margen.</p>
+<div class="admonition warning">
+<p class="admonition-title">Los límites del Z-Score que hay que declarar siempre</p>
+<ul>
+<li><strong>Es un modelo de 1968</strong>, calibrado sobre 66 manufactureras estadounidenses. La economía
+  ha cambiado: hoy el valor de muchas empresas está en intangibles que el balance no recoge.</li>
+<li><strong>Penaliza estructuralmente a las empresas jóvenes</strong>, porque <span class="arithmatex">\(X_2\)</span> (utilidades retenidas
+  acumuladas) es bajo por definición en una empresa reciente aunque sea muy rentable.</li>
+<li><strong>No sirve para instituciones financieras.</strong> Un banco tiene capital de trabajo negativo y
+  un apalancamiento de 10:1 por diseño; la fórmula lo declararía en quiebra permanente.</li>
+<li><strong>Es sensible a la contabilidad creativa.</strong> Todos sus componentes salen de estados
+  financieros que se pueden maquillar. Contrástalo con el flujo de caja (Semana 9).</li>
+</ul>
+<p><strong>Cómo usarlo bien:</strong> no como veredicto, sino como <strong>sistema de alerta temprana</strong> y sobre
+todo <strong>en tendencia</strong>. Un Z de 2,6 estable durante cinco años dice algo muy distinto de un
+Z de 2,6 que viene cayendo desde 3,3. Complétalo siempre con el ciclo de conversión de
+efectivo, el calendario de vencimientos de la deuda y la cobertura de intereses.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

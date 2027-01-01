@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 10 · Sesión 3: Aplicación Práctica</h1>
+<h2>4. Ejercicio Práctico Integrador: El analista frente a los reportes</h2>
+<p>La empresa retailer &ldquo;GlobalStores&rdquo; reporta sus resultados del año 2024:</p>
+<ul>
+<li>Las Ventas crecieron un <strong>40%</strong> respecto a 2023. </li>
+<li>El PIB del país creció <strong>2%</strong> y la inflación anual fue del <strong>8%</strong>.</li>
+<li>Su Razón Corriente es de <strong>1.8</strong> (muy saludable).</li>
+<li>Su ratio Deuda/Patrimonio es de <strong>0.5</strong> (muy bajo, casi no tiene deudas).</li>
+</ul>
+<p>El CEO declara en televisión: <em>&ldquo;Hemos tenido un año espectacular, nuestras ventas crecieron 40% gracias a nuestra excelente gestión comercial&rdquo;</em>.</p>
+<p><strong>Tu análisis como profesional integral:</strong></p>
+<ol>
+<li><strong>Desmitificación del Crecimiento:</strong> La inflación fue 8% y la economía creció 2%. El &ldquo;crecimiento base&rdquo; esperado de cualquier empresa en ese país era de 10%. Si las ventas crecieron 40%, el <strong>crecimiento orgánico real</strong> fue de un 30%. Sí, fue un año excelente, pero no del 40%; parte fue ilusión inflacionaria.</li>
+<li><strong>Análisis del Flujo:</strong> como no tiene casi deuda y su liquidez es buena, si hay una recesión el próximo año (el Banco Central sube tasas al 15%), está blindada para sobrevivir. No irá a quiebra. Es un buen candidato para inversión defensiva en tu portafolio.</li>
+</ol>
+<hr />
+<h2>Ejercicio integrador: diagnosticar una empresa con los tres estados</h2>
+<p>Aquí converge todo el Nivel 1. Tienes tres años de &ldquo;NorthWind S.A.&rdquo; y debes emitir un
+diagnóstico.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>2023</th>
+<th>2024</th>
+<th>2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ventas</td>
+<td>1,000</td>
+<td>1,250</td>
+<td>1,600</td>
+</tr>
+<tr>
+<td>Utilidad neta</td>
+<td>80</td>
+<td>110</td>
+<td>160</td>
+</tr>
+<tr>
+<td>Cuentas por cobrar</td>
+<td>120</td>
+<td>190</td>
+<td>340</td>
+</tr>
+<tr>
+<td>Inventario</td>
+<td>150</td>
+<td>210</td>
+<td>330</td>
+</tr>
+<tr>
+<td>Cuentas por pagar</td>
+<td>100</td>
+<td>115</td>
+<td>125</td>
+</tr>
+<tr>
+<td>CFO</td>
+<td>95</td>
+<td>60</td>
+<td><strong>−40</strong></td>
+</tr>
+<tr>
+<td>CapEx</td>
+<td>50</td>
+<td>60</td>
+<td>70</td>
+</tr>
+<tr>
+<td>Deuda total</td>
+<td>300</td>
+<td>380</td>
+<td>550</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Paso 1 — Lo que ve un inversionista superficial</strong></p>
+<p>Ventas <strong>+60 %</strong> en dos años. Utilidad neta <strong>+100 %</strong>. Márgenes que mejoran del 8,0 % al
+10,0 %. <strong>Parece una historia de crecimiento excelente.</strong></p>
+<p><strong>Paso 2 — Las tasas de crecimiento comparadas</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Partida</th>
+<th>Crecimiento 2023→2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ventas</td>
+<td>+60 %</td>
+</tr>
+<tr>
+<td>Utilidad neta</td>
+<td>+100 %</td>
+</tr>
+<tr>
+<td><strong>Cuentas por cobrar</strong></td>
+<td><strong>+183 %</strong></td>
+</tr>
+<tr>
+<td><strong>Inventario</strong></td>
+<td><strong>+120 %</strong></td>
+</tr>
+<tr>
+<td>Cuentas por pagar</td>
+<td>+25 %</td>
+</tr>
+<tr>
+<td><strong>Deuda</strong></td>
+<td><strong>+83 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tres señales rojas simultáneas:</strong></p>
+<ul>
+<li>Las <strong>cuentas por cobrar crecen tres veces más rápido que las ventas</strong>. La empresa vende, pero
+  no cobra.</li>
+<li>El <strong>inventario crece el doble que las ventas</strong>. Produce más de lo que coloca.</li>
+<li>Las <strong>cuentas por pagar apenas crecen</strong>: los proveedores ya no le dan más plazo, señal de que
+  su crédito comercial se está deteriorando.</li>
+</ul>
+<p><strong>Paso 3 — Los días de rotación confirman el diagnóstico</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>2023</th>
+<th>2024</th>
+<th>2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DSO</strong> (días de cobro)</td>
+<td>43.8</td>
+<td>55.5</td>
+<td><strong>77.6</strong></td>
+</tr>
+<tr>
+<td><strong>Calidad del beneficio</strong> (CFO/UN)</td>
+<td>1.19</td>
+<td>0.55</td>
+<td><strong>−0.25</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El DSO casi se duplica</strong> y la calidad del beneficio se desploma de 1,19 a negativa.</p>
+<p><strong>Paso 4 — El diagnóstico</strong></p>
+<p>NorthWind está <strong>comprando crecimiento con condiciones de venta cada vez más laxas</strong>. Está
+colocando producto en clientes que no pagan, y financiando el desfase con deuda (+83 %).</p>
+<p>El mecanismo es autodestructivo y tiene fecha de caducidad:</p>
+<ol>
+<li>Para sostener el crecimiento reportado, relaja el crédito a clientes.</li>
+<li>Las ventas suben; el cobro no.</li>
+<li>El CFO se vuelve negativo, así que se endeuda para operar.</li>
+<li>Llegado el momento, la cartera vieja hay que provisionarla como incobrable y el inventario
+   obsoleto hay que castigarlo.</li>
+<li><strong>Ambos cargos golpean el P&amp;L de golpe</strong>, y ese trimestre la utilidad se desploma.</li>
+</ol>
+<p><strong>Paso 5 — La conexión macro</strong></p>
+<p>Y ahora la pregunta del nivel: <strong>¿qué pasa si el banco central sube las tasas 300 puntos
+básicos?</strong></p>
+<ul>
+<li>Su deuda de <span class="arithmatex">\(\$550\)</span> se encarece → mayores intereses sobre un CFO ya negativo.</li>
+<li>Sus clientes, también endeudados, tardan <strong>aún más</strong> en pagar → el DSO sigue subiendo.</li>
+<li>La demanda agregada se enfría → las ventas dejan de crecer, y con ellas se acaba el único
+  argumento de la historia.</li>
+<li>Refinanciar la deuda se vuelve caro o imposible.</li>
+</ul>
+<p><strong>NorthWind no quiebra por no ser rentable. Quiebra por no tener caja.</strong> Es exactamente el caso
+que planteaba la sesión anterior, y el motivo por el que un analista lee el flujo de efectivo
+<strong>antes</strong> que el estado de resultados.</p>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

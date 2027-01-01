@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profundización</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 31 · Sesión 2: Profundización</h1>
+<h2>2. La Santísima Trinidad del Riesgo (Marco de Basilea) (continuación)</h2>
+<h3>B. Riesgo de Crédito (Credit Risk)</h3>
+<p>Es el riesgo de que una contraparte (un prestatario o un socio) no cumpla con sus obligaciones de pago (Default) o que su calidad crediticia se deteriore.</p>
+<ul>
+<li><strong>Componentes Matemáticos:</strong></li>
+<li><strong>PD (Probability of Default):</strong> Probabilidad de que el cliente quiebre. (Ej. 2%).</li>
+<li><strong>LGD (Loss Given Default):</strong> Si el cliente quiebra, ¿qué porcentaje del préstamo pierdo definitivamente? (Si el préstamo era $100, pero recuperé $40 vendiendo los activos colaterales, mi LGD es 60%).</li>
+<li><strong>EAD (Exposure at Default):</strong> Cuánto dinero le debía el banco al cliente en el exacto momento del default.</li>
+<li><strong>Medición:</strong> La <strong>Pérdida Esperada (EL - Expected Loss)</strong>, que se calcula multiplicando los tres factores: <span class="arithmatex">\(EL = PD \times LGD \times EAD\)</span>. Los bancos deben apartar este monto de sus utilidades como &ldquo;provisión de cartera&rdquo;.</li>
+</ul>
+<h3>C. Riesgo Operativo (Operational Risk)</h3>
+<p>Es el riesgo de pérdida resultante de procesos internos inadecuados, personas, sistemas fallidos o eventos externos. Es el riesgo más &ldquo;humano&rdquo; y el más difícil de predecir con matemáticas puras.</p>
+<ul>
+<li><strong>Ejemplos:</strong></li>
+<li><em>Fraude interno:</em> Un cajero roba dinero de la bóveda.</li>
+<li><em>Error del sistema:</em> Un bug informático duplica los depósitos de 10,000 clientes (como ocurrió con Citibank por un error tipográfico que envió $900 millones al fondo de Revlon por error).</li>
+<li><em>Ciberataques:</em> Hackeos que paralizan los servidores del banco (Ransomware).</li>
+<li><em>Riesgo Legal:</em> Multas regulatorias por lavado de dinero.</li>
+<li><strong>Medición:</strong> Como no sigue una distribución Normal limpia, se mide construyendo bases de datos históricas internas (registrando cuántas veces ha pasado un error y cuánto costó) y usando Indicadores Clave de Riesgo (KRI), como &ldquo;número de transacciones que requieron reversión manual al mes&rdquo;.</li>
+</ul>
+<hr />
+<h2>La medición del riesgo de crédito en la práctica</h2>
+<p>Los tres parámetros de la pérdida esperada no se estiman igual, ni tienen la misma fiabilidad:</p>
+<p><strong>PD — Probabilidad de incumplimiento</strong></p>
+<ul>
+<li><strong>Modelos de <em>scoring</em>:</strong> regresión logística sobre variables del deudor (ingresos, historial,
+  ratios financieros). Es lo que aplicaste en el ejercicio de Bayes de la Semana 15.</li>
+<li><strong>Calificaciones externas:</strong> las agencias publican tasas históricas de impago por escalón. Un
+  BBB a 5 años ronda el 2 %; un B, el 20 %.</li>
+<li><strong>Modelos de mercado (Merton):</strong> tratan el patrimonio como una <strong>opción de compra</strong> sobre los
+  activos de la empresa. Si el valor de los activos cae por debajo de la deuda, los accionistas
+  &ldquo;no ejercen&rdquo; y entregan la empresa a los acreedores. Es la base de las métricas EDF de
+  Moody&rsquo;s KMV.</li>
+</ul>
+<p><strong>LGD — Pérdida dado el incumplimiento</strong></p>
+<p>Depende sobre todo de la <strong>garantía</strong> y de la <strong>prelación</strong> en el orden de cobro:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Tipo de exposición</th>
+<th>LGD típica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hipoteca residencial</td>
+<td>10-25 %</td>
+</tr>
+<tr>
+<td>Préstamo con garantía real</td>
+<td>25-45 %</td>
+</tr>
+<tr>
+<td>Deuda senior sin garantía</td>
+<td>45-60 %</td>
+</tr>
+<tr>
+<td>Deuda subordinada</td>
+<td>70-90 %</td>
+</tr>
+<tr>
+<td>Activos muy específicos (plataformas, maquinaria a medida)</td>
+<td><strong>70-90 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>EAD — Exposición en el momento del incumplimiento</strong></p>
+<p>Sencilla en un préstamo amortizable; difícil en líneas de crédito revolventes, porque <strong>los
+deudores en dificultades tienden a disponer del máximo disponible justo antes de impagar</strong>. Por
+eso se estima con un <em>factor de conversión</em> sobre el importe no dispuesto.</p>
+<div class="admonition warning">
+<p class="admonition-title">El parámetro que más se subestima</p>
+<p>De los tres, la <strong>PD</strong> es la que más se revisa en las crisis y la <strong>correlación</strong> entre PD
+la que directamente se ignora. Un error del 20 % en la LGD cambia la pérdida esperada un
+20 %; asumir independencia cuando la correlación real es 0,15 puede multiplicar por diez el
+capital necesario, como viste en el ejercicio de esta semana.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

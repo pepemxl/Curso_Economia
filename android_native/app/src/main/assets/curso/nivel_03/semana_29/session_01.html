@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 29 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Comprender la evolución y arquitectura de una Bolsa de Valores moderna (Parqué físico vs. Redes Electrónicas).</li>
+<li>Entender el &ldquo;Libro de Órdenes&rdquo; (Order Book) y la mecánica de formación de precios (Bid-Ask Spread).</li>
+<li>Diferenciar los tipos de intermediarios: Brokers, Dealers y Market Makers.</li>
+<li>Conocer los costos explícitos (comisiones) e implícitos (spread y slippage) y el modelo PFOF (Payment for Order Flow).</li>
+</ul>
+<hr />
+<h2>2. La Arquitectura de la Bolsa Moderna</h2>
+<p>Una bolsa de valores (ej. NYSE, NASDAQ, BME, BIVA) es el mercado secundario por excelencia. Su función es emparejar (match) a compradores y vendedores de forma transparente, segura e instantánea.</p>
+<ul>
+<li><strong>El Parqué (Pit):</strong> Antiguamente, los brokers gritaban y usaban gestos manuales para negociar. Era ineficiente y lento.</li>
+<li><strong>El Libro Electrónico (Order Book):</strong> Hoy todo es digital. La bolsa es un servidor informático que recibe millones de órdenes de compra y venta por segundo y las cruza según precio y tiempo. <em>(El &ldquo;Parqué&rdquo; hoy son servidores refrigerados con nitrógeno líquido en Nueva Jersey).</em></li>
+</ul>
+<hr />
+<h2>3. Formación de Precios: El Libro de Órdenes</h2>
+<p>El precio de una acción no lo dicta la empresa, ni el gobierno, ni el CEO. Lo dicta la fuerza bruta de la oferta y la demanda en tiempo real (microeconomía pura, Semana 1).</p>
+<p>El &ldquo;Libro&rdquo; tiene dos lados:</p>
+<ol>
+<li><strong>Bid (Demanda / Compradores):</strong> El precio máximo que alguien está dispuesto a pagar por la acción.</li>
+<li><strong>Ask u Offer (Oferta / Vendedores):</strong> El precio mínimo al que alguien está dispuesto a vender la acción.</li>
+<li><strong>El Spread:</strong> Es la diferencia matemática entre el Bid y el Ask. Es el costo oculto de operar.</li>
+</ol>
+<p><strong>Tipos de Órdenes:</strong></p>
+<ul>
+<li><strong>Orden a Mercado (Market Order):</strong> &ldquo;Cómprame esto ya, al precio que sea&rdquo;. Se ejecuta instantáneamente contra el Ask. Garantiza la ejecución, pero no el precio.</li>
+<li><strong>Orden Límite (Limit Order):</strong> &ldquo;Cómprame esto, pero máximo a $100&rdquo;. Se inserta en el libro y espera a que el mercado baje. Garantiza el precio, pero no la ejecución.</li>
+</ul>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

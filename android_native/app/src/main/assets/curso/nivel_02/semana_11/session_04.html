@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 11 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: &ldquo;¿Verdad o trampa en la sala de ventas?&rdquo;</h2>
+<p><em>Estás analizando un proyecto de &ldquo;Crowdfunding Inmobiliario&rdquo; para invertir tus ahorros. La plataforma te vende la siguiente promesa:</em> </p>
+<p><em>&ldquo;Invierte $10,000 hoy. Te pagaremos 3% de rentabilidad FIJA cada trimestre (cada 3 meses) durante 5 años. Al final de los 5 años te devolveremos tus $10,000 íntegros.&rdquo;</em>
+<em>La vendedora te dice con una sonrisa &ldquo;¡Es un rendimiento del 12% anual, mejor que cualquier banco!&rdquo;</em></p>
+<p><strong>Tu análisis como profesional financiero:</strong></p>
+<ol>
+<li><strong>La Tasa Nominal:</strong> Efectivamente, 3% por 4 trimestres = 12% anual. (Es la Tasa Nominal). </li>
+<li><strong>La Capitalización Oculta:</strong> Como te pagan 3% cada 3 meses, esos intereses se quedan en la plataforma generando nuevo interés cada trimestre. Hay un efecto compuesto oculto.</li>
+<li><strong>El cálculo real:</strong> La Tasa Efectiva Anual (EAR) es: <span class="arithmatex">\((1 + 0.12/4)^4 - 1 = (1.03)^4 - 1 = 12.55\%\)</span>.</li>
+<li><strong>El red flag contable:</strong> Si te pagan el 3% trimestral y te devuelven el principal íntegro al final, los flujos de caja no son un interés puro a vencimiento. Debemos traer esos dividendos trimestrales al Valor Presente usando una tasa de descuento (tu costo de oportunidad real, quizás comparative con un bono del tesoro a 5 años que rinda 5%).</li>
+<li><strong>Veredicto:</strong> La inversión no es una &ldquo;estafa&rdquo; matemática, pero te están vendiendo la Tasa Nominal para que se vea más bonita. Tú debes calcular el Valor Presente de todos esos pagos trimestrales de <span class="arithmatex">\(300 (\)</span>10,000 x 3%) más el principal final, descontados a tu tasa exigida, para saber si en realidad el Valor Presente Neto (VAN) de esta inversión supera los $10,000 que cuesta hoy.</li>
+</ol>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 11</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li>Ross, Westerfield, Jordan. <em>Fundamentos de Finanzas Corporativas</em>. Capítulo 4 (Valoración de flujos de efectivo). Mc Graw Hill.</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Explica por qué en la economía moderna, el &ldquo;Interés Simple&rdquo; no se usa para evaluar proyectos de inversión a largo plazo. ¿Qué suposición rompe el interés simple frente a la realidad del mercado?</li>
+<li>Si la inflación de un país es del 100% anual (hiperinflación), ¿qué le sucede al &ldquo;Valor Presente&rdquo; de una utilidad que la empresa espera recibir en 5 años más? ¿Por qué los analistas en estos países desechan proyectos de retorno a largo plazo?</li>
+</ol>
+<p><strong>C. Ejercicio Matemático a entregar (Calculator y papel en mano):</strong></p>
+<ol>
+<li><strong>Cálculo de Interés Compuesto:</strong> Inviertes $15,000 al 8% anual con capitalización compuesta. ¿Cuánto tendrás exactamente después de 10 años?</li>
+<li><strong>Cálculo de Valor Presente:</strong> Te ofrecen un pagaré que te pagará $50,000 dentro de 5 años. Si tu costo de oportunidad (tasa de descuento exigida) es del 6% anual, ¿Cuál es el Valor Presente de ese pagaré? ¿Cuánto deberías pagar hoy por él como máximo?</li>
+<li><strong>Comparación de Tasas:</strong> El Banco A te ofrece un Certificado a Plazo al 12% capitalizable semestralmente (<span class="arithmatex">\(m=2\)</span>). El Banco B te ofrece el 11.8% capitalizable mensualmente (<span class="arithmatex">\(m=12\)</span>). ¿Cuál banco te da realmente la mejor Tasa Efectiva Anual (muestra tus cálculos)?</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Interés compuesto — $15,000 al 8 % durante 10 años</strong></p>
+<div class="arithmatex">\[VF = VP(1+i)^n = 15{,}000\,(1.08)^{10}\]</div>
+<div class="arithmatex">\[(1.08)^{10} = 2.158925\]</div>
+<div class="arithmatex">\[VF = 15{,}000 \times 2.158925 = \mathbf{\$32{,}383.87}\]</div>
+<p>De ese total, <span class="arithmatex">\(\$15{,}000\)</span> es tu capital y <strong><span class="arithmatex">\(\$17{,}383.87\)</span> son intereses</strong>: el
+dinero más que se duplicó. Con interés <em>simple</em> solo habrías obtenido
+<span class="arithmatex">\(15{,}000 \times 0.08 \times 10 = \$12{,}000\)</span> de intereses. La diferencia de
+<span class="arithmatex">\(\$5{,}383.87\)</span> es, literalmente, el valor de los intereses sobre los intereses.</p>
+<p><strong>2. Valor Presente del pagaré</strong></p>
+<div class="arithmatex">\[VP = \frac{VF}{(1+i)^n} = \frac{50{,}000}{(1.06)^5} = \frac{50{,}000}{1.338226}\]</div>
+<div class="arithmatex">\[VP = \mathbf{\$37{,}362.91}\]</div>
+<p><strong>Máximo a pagar hoy: $$37,362.91.</strong> A ese precio exacto obtienes justo tu 6 %
+exigido, ni más ni menos. Si te lo venden más barato, el rendimiento supera tu
+costo de oportunidad (VAN positivo). Si te piden más, estarías aceptando un
+rendimiento inferior al que puedes conseguir en otra parte.</p>
+<p><strong>3. Comparación de tasas efectivas</strong></p>
+<p>La tasa nominal <strong>no es comparable</strong> entre bancos con distinta frecuencia de
+capitalización. Hay que llevar ambas a Tasa Efectiva Anual:</p>
+<div class="arithmatex">\[EAR = \left(1 + \frac{j}{m}\right)^{m} - 1\]</div>
+<p><em>Banco A — 12 % capitalizable semestralmente (<span class="arithmatex">\(m=2\)</span>):</em></p>
+<div class="arithmatex">\[EAR_A = \left(1 + \frac{0.12}{2}\right)^{2} - 1 = (1.06)^2 - 1 = \mathbf{12.36\%}\]</div>
+<p><em>Banco B — 11.8 % capitalizable mensualmente (<span class="arithmatex">\(m=12\)</span>):</em></p>
+<div class="arithmatex">\[EAR_B = \left(1 + \frac{0.118}{12}\right)^{12} - 1 = (1.0098333)^{12} - 1 = \mathbf{12.4596\%}\]</div>
+<p><strong>Gana el Banco B</strong>, por 0.10 puntos porcentuales.</p>
+<div class="admonition tip">
+<p class="admonition-title">La lección del ejercicio</p>
+<p>El Banco B ofrece una tasa <strong>nominal más baja</strong> (11.8 % contra 12 %) y aun así
+paga <strong>más</strong>. La capitalización mensual reinvierte los intereses 12 veces al
+año en lugar de 2, y esa frecuencia compensa con creces los 0.2 puntos de
+desventaja nominal.</p>
+<p>Por eso, ante dos productos financieros, <strong>nunca compares tasas nominales</strong>:
+convierte todo a EAR. Es el mismo principio que protege al consumidor cuando
+una tarjeta anuncia &ldquo;3 % mensual&rdquo; (que en realidad es 42.6 % efectivo anual,
+como verás en la Semana 12).</p>
+</div>
+</details>
+<hr />
+<p><em>¡Felicidades por completar la Semana 11! Ya dominas la base matemática de las finanzas. Comprender el interés compuesto y descontar valores cambiará para siempre cómo ves los préstamos y las inversiones. En la Semana 12 subiremos la complejidad: Tasas equivalentes, inflación y el manejo de Series de Pagos (Anualidades y Perpetuidades).</em></p>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

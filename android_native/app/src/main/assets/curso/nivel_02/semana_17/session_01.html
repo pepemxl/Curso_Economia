@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 17 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Automatizar el cálculo del Valor Presente Neto (VAN/VNA) y la Tasa Interna de Retorno (TIR) en Excel.</li>
+<li>Entender la diferencia fundamental entre flujos periódicos (TIR) e irregulares (TIR.NO.PER).</li>
+<li>Calcular cuotas de préstamos con la función PAGO (conectando con la Semana 13).</li>
+<li>Dominar las funciones de búsqueda (BUSCARV / BUSCARX) para extraer datos de estados financieros masivos.</li>
+</ul>
+<hr />
+<h2>2. Funciones de Evaluación de Proyectos (VNA y TIR)</h2>
+<p>En la Semana 11 aprendiste a traer flujos futuros al Valor Presente uno por uno. Excel automatiza esto para flujos múltiples.</p>
+<p><strong>A. VNA (Valor Presente Neto / NPV en inglés)</strong>
+Calcula el valor presente de una serie de flujos de caja futuros <strong>iguales o diferentes</strong>, asumiendo que ocurren al final de cada periodo.</p>
+<ul>
+<li><strong>Sintaxis:</strong> <code>=VNA(tasa; rango_flujos)</code></li>
+<li>
+<blockquote>
+<p><strong>⚠️ LA TRAMPA MORTAL DE EXCEL (Error de los Analistas Junior):</strong>
+La función VNA de Excel asume que el primer flujo del rango ocurre en el <strong>Año 1</strong>. Si tu inversión inicial ocurre hoy (Año 0), <strong>NO</strong> debes incluirla dentro de la función VNA. 
+<em>Fórmula correcta:</em> <code>=-Inversión_Inicial + VNA(tasa; rango_flujos_del_año_1_al_año_5)</code>
+Si incluyes la inversión inicial dentro del VNA, Excel la descontará un año extra, destruyendo la matemática del proyecto.</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>B. TIR (Tasa Interna de Retorno / IRR en inglés)</strong>
+Es la tasa de descuento que hace que el VNA sea exactamente cero. Es el retorno porcentual que genera el proyecto.</p>
+<ul>
+<li><strong>Sintaxis:</strong> <code>=TIR(rango_flujos; [estimación])</code></li>
+<li>A diferencia de VNA, aquí <strong>SÍ</strong> debes incluir la inversión inicial (negativa) en el rango, porque Excel necesita buscar la tasa que iguala todos los flujos (incluyendo el desembolso inicial) a cero.</li>
+</ul>
+<hr />
+<h2>3. TIR.NO.PER (Tir no periódica / XIRR en inglés)</h2>
+<p>En la vida real, las empresas no reciben dinero en fechas perfectas cada 365 días. Un proyecto puede empezar el 15 de enero, recibir un flujo el 3 de mayo y terminar el 20 de diciembre. La función TIR normal falla aquí porque asume periodos exactos de 1 año.</p>
+<ul>
+<li><strong>Sintaxis:</strong> <code>=TIR.NO.PER(rango_flujos; rango_fechas)</code></li>
+<li><strong>Requisito:</strong> Las fechas deben estar en celdas con formato de &ldquo;Fecha real&rdquo; de Excel, no como texto. <blockquote>
+<p><strong>💥 Impacto Financiero:</strong> Para evaluarfondos de Private Equity o Venture Capital, donde las inversiones y los exits (salidas a bolsa) ocurren en días irregulares, TIR.NO.PER es la única herramienta matemáticamente correcta. Usar TIR normal puede inflar el retorno aparente en un 2% o 3%.</p>
+</blockquote>
+</li>
+</ul>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 23 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Entender el Capital de Trabajo Neto y la importancia del Ciclo de Conversión de Efectivo (CCC) como mecanismo de supervivencia.</li>
+<li>Diferenciar entre estrategias de financiamiento conservadoras y agresivas.</li>
+<li>Comprender la fórmula del Modelo Altman Z-Score de 5 variables.</li>
+<li>Calcular e interpretar el Z-Score para predecir la probabilidad de bancarrota de una empresa.</li>
+</ul>
+<hr />
+<h2>2. La Gestión del Capital de Trabajo (WCM)</h2>
+<p>El <strong>Capital de Trabajo Neto (CTN)</strong> es el dinero que la empresa necesita para operar el día a día. </p>
+<ul>
+<li><strong>Fórmula:</strong> <span class="arithmatex">\(CTN = Activo \text{ Corriente} - Pasivo \text{ Corriente}\)</span>.
+Si es positivo, la empresa tiene holgura para pagar sus cuentas. Si es negativo, la empresa está operando con riesgo de iliquidez permanente. </li>
+</ul>
+<p>El motor de este capital es el <strong>Ciclo de Conversión de Efectivo (CCC)</strong> (visto en la Semana 21), pero hoy veremos cómo se financia.</p>
+<p><strong>Estrategias de Financiamiento del Capital de Trabajo:</strong></p>
+<ol>
+<li><strong>Estrategia Conservadora:</strong> La empresa usa Deuda a Largo Plazo o Patrimonio (dinero permanente) para financiar sus inventarios y cuentas por cobrar. Es segura, pero el costo de capital es alto (destruye un poco el ROE).</li>
+<li><strong>Estrategia Agresiva:</strong> La empresa usa Deuda a Corto Plazo (préstamos bancarios de 30-90 días) para financiar todo su capital de trabajo. Es barato, pero es mortal: si el banco no renueva el préstamo a 30 días y el inventario no se ha vendido, la empresa quiebra por falta de caja, aunque sea rentable.</li>
+</ol>
+<hr />
+<h2>El capital de trabajo: el activo que nadie ve</h2>
+<div class="arithmatex">\[\text{Capital de trabajo neto} = \text{Activo corriente} - \text{Pasivo corriente}\]</div>
+<p>Para el análisis operativo se usa una versión depurada, que excluye caja y deuda financiera:</p>
+<div class="arithmatex">\[NWC_{operativo} = (CxC + \text{Inventario}) - CxP\]</div>
+<p><strong>Por qué importa tanto:</strong> el capital de trabajo <strong>no aparece en el Estado de Resultados</strong> y sin
+embargo consume o libera caja real cada año. Una empresa que crece necesita más inventario y
+tiene más cartera pendiente de cobro; ese dinero está <strong>inmovilizado</strong>.</p>
+<p><strong>El ciclo de conversión de efectivo</strong> lo mide en días:</p>
+<div class="arithmatex">\[CCE = DIO + DSO - DPO\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Empresa tipo</th>
+<th>DIO</th>
+<th>DSO</th>
+<th>DPO</th>
+<th><strong>CCE</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fabricante industrial</td>
+<td>90</td>
+<td>60</td>
+<td>45</td>
+<td><strong>+105 días</strong></td>
+</tr>
+<tr>
+<td>Supermercado</td>
+<td>25</td>
+<td>3</td>
+<td>55</td>
+<td><strong>−27 días</strong></td>
+</tr>
+<tr>
+<td>Software SaaS</td>
+<td>0</td>
+<td>45</td>
+<td>30</td>
+<td><strong>+15 días</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Un CCE negativo es una máquina de generar caja</strong>: los proveedores financian la operación. Es
+la ventaja estructural de las grandes superficies y del comercio electrónico, y explica por qué
+pueden crecer agresivamente sin necesitar deuda.</p>
+<p>Un CCE de +105 días significa lo contrario: <strong>cada peso de crecimiento exige financiación
+adicional</strong>. Es la razón por la que las empresas industriales en expansión rápida son
+candidatas naturales a la crisis de liquidez que estudiarás con el Z-Score en esta misma semana.</p>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

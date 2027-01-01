@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 25 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: La Oil Major y el campos de shale</h2>
+<p><em>Eres el CFO de una petrolera internacional. El precio del petróleo está alto. Tienes dos proyectos de exploración en la mesa (Mutuamente Excluyentes).</em></p>
+<ul>
+<li><strong>Proyecto A (Pozo Tradicional):</strong> Costo de perforación $500 Millones. Genera una enorme producción en los primeros 3 años y luego el pozo se seca. Retorno (TIR) altísimo de 40%, pero poca reutilización de la infraestructura. VAN = $800 Millones.</li>
+<li><strong>Proyecto B (Campo de Fracturación / Shale):</strong> Costo de perforación $2,000 Millones. Genera producción constante durante 15 años. Retorno (TIR) más modesto del 18%, pero crea infraestructura de gasoductos para futuros pozos. VAN = $1,500 Millones.</li>
+</ul>
+<p><strong>El Conflicto en la Junta Directiva:</strong>
+El equipo geológico presiona por el Proyecto A porque &ldquo;rinde el doble (40% vs 18%)&rdquo;. 
+Tu análisis de Presupuesto de Capital detiene el argumento: <em>&ldquo;El Proyecto A crea $800 millones de riqueza absoluta. El Proyecto B crea $1,500 millones. Nuestro objetivo como directivos no es maximizar el porcentaje de retorno, sino maximizar los dólares absolutos en el bolsillo de los accionistas&rdquo;</em>. </p>
+<p><strong>Decision Final:</strong> Apruebas el Proyecto B (VAN más alto). El Proyecto B además te da infraestructura de gasoductos que actúa como &ldquo;opción real&rdquo; (Real Option) para perforar 5 pozos más en el futuro.</p>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 25</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li><em>Fundamentos de Finanzas Corporativas</em> (Ross, Westerfield, Jordan). Capítulos 8 y 9 (Presupuesto de Capital y Análisis de Flujos de Efectivo).</li>
+<li>Repaso de la Semana 11 (Valor del dinero en el tiempo) y Semana 24 (WACC).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>¿Por qué dos proyectos independientes con flujos de caja convencionales siempre darán la misma decisión de aceptar/rechazar tanto usando el VAN como usando la TIR, pero al ser proyectos <em>mutuamente excluyentes</em> pueden dar decisiones contradictorias?</li>
+<li>¿Por qué un proyecto con un incredible VAN de $5 mil millones pero con un Payback Descontado de 12 años podría ser rechazado por la mesa de directivos de una empresa joven startup? (Pista: Liquidez y Riesgo de Cola).</li>
+</ol>
+<p><strong>C. Ejercicio Matemático a entregar:</strong>
+La empresa &ldquo;CyberSec Corp&rdquo; tiene un WACC del 8%. Está evaluando un proyecto de desarrollo de un nuevo software antivirus.</p>
+<ul>
+<li>Inversión Inicial (Año 0): -$2,000,000</li>
+<li>Flujos de Caja esperados: Año 1: $500,000 | Año 2: $800,000 | Año 3: $1,200,000 | Año 4: $1,000,000</li>
+</ul>
+<p>Contesta:</p>
+<ol>
+<li>Calcula manualmente el VAN del proyecto descontando cada año a la tasa del 8%. ¿Aceptas o rechazas el proyecto?</li>
+<li>Calcula mentalmente o estima si la TIR será mayor o menor al 8%. Justifica matemáticamente tu respuesta basándote en el resultado del VAN. </li>
+<li>Calcula el Payback Descontado del proyecto. ¿En qué año y fracción de año la empresa logra recuperar sus $2,000,000 invertidos en valor presente?</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Valor Actual Neto al 8 %</strong></p>
+<div class="arithmatex">\[VAN = -I_0 + \sum_{t=1}^{n} \frac{FC_t}{(1 + WACC)^t}\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Año</th>
+<th>Flujo</th>
+<th>Factor de descuento <span class="arithmatex">\(1/(1.08)^t\)</span></th>
+<th>Valor Presente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>−2,000,000</td>
+<td>1.0000</td>
+<td>−2,000,000.00</td>
+</tr>
+<tr>
+<td>1</td>
+<td>500,000</td>
+<td>0.9259</td>
+<td>462,962.96</td>
+</tr>
+<tr>
+<td>2</td>
+<td>800,000</td>
+<td>0.8573</td>
+<td>685,871.06</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1,200,000</td>
+<td>0.7938</td>
+<td>952,598.69</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1,000,000</td>
+<td>0.7350</td>
+<td>735,029.85</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><strong>Suma de VP</strong></td>
+<td><strong>2,836,462.56</strong></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><strong>VAN</strong></td>
+<td><strong>+836,462.56</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="arithmatex">\[\mathbf{VAN = +\$836{,}462.56}\]</div>
+<p><strong>Se ACEPTA el proyecto.</strong> Genera <span class="arithmatex">\(\$836{,}463\)</span> de valor presente <strong>por encima</strong>
+del 8 % que exigen los proveedores de capital. Si CyberSec cotiza en bolsa y el
+mercado cree en estas proyecciones, su capitalización debería subir
+aproximadamente en ese monto.</p>
+<p><strong>2. ¿La TIR será mayor o menor al 8 %?</strong></p>
+<p><strong>Mayor al 8 %, con certeza matemática.</strong></p>
+<p>El razonamiento no requiere calcular nada. La TIR es, por definición, la tasa que
+hace <span class="arithmatex">\(VAN = 0\)</span>. El VAN es una <strong>función decreciente</strong> de la tasa de descuento:
+cuanto más se descuenta, menos valen los flujos futuros.</p>
+<p>Como al 8 % el VAN es <strong>positivo</strong> (<span class="arithmatex">\(+\$836{,}463\)</span>), hay que <strong>subir</strong> la tasa
+para empujarlo hasta cero. Por tanto <span class="arithmatex">\(TIR &gt; 8\%\)</span>.</p>
+<p><em>Verificación:</em> la TIR real es <strong>23.41 %</strong>, casi el triple del costo de capital.</p>
+<p>Esta es la regla general que conviene interiorizar:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Si…</th>
+<th>Entonces…</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(VAN &gt; 0\)</span></td>
+<td><span class="arithmatex">\(TIR &gt; WACC\)</span></td>
+<td>Aceptar</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(VAN = 0\)</span></td>
+<td><span class="arithmatex">\(TIR = WACC\)</span></td>
+<td>Indiferente</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(VAN &lt; 0\)</span></td>
+<td><span class="arithmatex">\(TIR &lt; WACC\)</span></td>
+<td>Rechazar</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>3. Payback Descontado</strong></p>
+<p>Se acumulan los <strong>valores presentes</strong> (no los flujos nominales) hasta cubrir la
+inversión:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Año</th>
+<th>VP del flujo</th>
+<th>VP acumulado</th>
+<th>Falta por recuperar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>462,962.96</td>
+<td>462,962.96</td>
+<td>1,537,037.04</td>
+</tr>
+<tr>
+<td>2</td>
+<td>685,871.06</td>
+<td>1,148,834.02</td>
+<td>851,165.98</td>
+</tr>
+<tr>
+<td>3</td>
+<td>952,598.69</td>
+<td>2,101,432.71</td>
+<td><strong>recuperado</strong> ✓</td>
+</tr>
+<tr>
+<td>4</td>
+<td>735,029.85</td>
+<td>2,836,462.56</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>La recuperación ocurre <strong>durante el año 3</strong>. La fracción:</p>
+<div class="arithmatex">\[\text{Fracción} = \frac{851{,}165.98}{952{,}598.69} = 0.8935\]</div>
+<div class="arithmatex">\[\text{Payback Descontado} = 2 + 0.8935 = \mathbf{2.89 \text{ años}}\]</div>
+<p>Es decir, <strong>2 años y 10.7 meses</strong> (unos 2 años, 10 meses y 21 días).</p>
+<div class="admonition tip">
+<p class="admonition-title">Descontado vs. simple, y por qué el payback nunca decide solo</p>
+<p>El payback <strong>simple</strong> (sin descontar) daría: <span class="arithmatex">\(500 + 800 = 1{,}300\)</span> al año 2,
+faltan <span class="arithmatex">\(700\)</span> de los <span class="arithmatex">\(1{,}200\)</span> del año 3 → <span class="arithmatex">\(2 + 700/1200 = \mathbf{2.58}\)</span> años.</p>
+<p>La diferencia de casi cuatro meses es exactamente el costo del dinero en el
+tiempo, que la versión simple ignora. <strong>Siempre usa el descontado.</strong></p>
+<p>Aun así, el payback tiene un defecto que ninguna versión corrige: <strong>ignora
+por completo lo que ocurre después de la recuperación.</strong> Aquí desprecia el
+millón del año 4 —que en valor presente son <span class="arithmatex">\(\$735{,}030\)</span>, casi todo el VAN
+del proyecto—. Un proyecto con payback rápido pero sin flujos posteriores
+puede ser mucho peor que otro de recuperación lenta y cola larga.</p>
+<p>Úsalo como <strong>filtro de liquidez</strong> (¿cuánto tiempo estoy expuesto?), nunca
+como criterio de decisión. <strong>Quien decide es el VAN.</strong></p>
+</div>
+</details>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

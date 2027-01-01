@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 29 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: Leyendo el Libro de Órdenes y el Slippage</h2>
+<p>Estás operando acciones de &ldquo;TechFlow&rdquo;. Miras el libro de órdenes de tu plataforma de trading:</p>
+<ul>
+<li><strong>Compradores (Bid):</strong> 500 acciones a $20.00 | 1,000 acciones a $19.99</li>
+<li><strong>Vendedores (Ask):</strong> 200 acciones a $20.05 | 2,000 acciones a $20.08</li>
+</ul>
+<p><strong>Escenario A (Orden Límite):</strong> Envías una orden límite para vender 1,000 acciones a $20.00. Tu orden no se ejecuta, sino que pasa a engrosar el lado de los vendedores (Ask) en el libro. No pagas Spread, pero incurres en riesgo de mercado (si el precio baja, no vendiste nada).</p>
+<p><strong>Escenario B (Orden a Mercado):</strong> Necesitas salir apurado. Envías una orden a mercado para <strong>comprar 500 acciones</strong>.</p>
+<ul>
+<li>El sistema cruza tu orden contra el Ask.</li>
+<li>Las primeras 200 acciones se compran a $20.05.</li>
+<li>No hay más volumen a $20.05, por lo que las 300 acciones restantes suben al siguiente nivel: $20.08.</li>
+<li><strong>Precio Promedio Pagado:</strong> <span class="arithmatex">\((200 \times 20.05) + (300 \times 20.08) = 4,010 + 6,024 = \$10,034\)</span>.</li>
+<li><em>Slippage:</em> Separaste $10,025 (500 x $20.05) pero gastaste $10,034. El deslizamiento te costó $9 extra. El spread te afectó.</li>
+</ul>
+<hr />
+<h2>Segundo ejercicio: los costos ocultos de operar</h2>
+<p>El <em>slippage</em> del ejercicio anterior fue de <span class="arithmatex">\(\$9\)</span>. Parece nada. Pongámoslo en contexto con la
+factura completa de una operación real.</p>
+<p>Un fondo compra <strong>50,000 acciones de TechFlow</strong> (precio de referencia <span class="arithmatex">\(\$20.05\)</span>, valor nocional
+<span class="arithmatex">\(\$1{,}002{,}500\)</span>):</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Cálculo</th>
+<th>Costo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Comisión del bróker</strong></td>
+<td>0,05 % del nocional</td>
+<td>$501</td>
+</tr>
+<tr>
+<td><strong>Spread pagado</strong> (media)</td>
+<td><span class="arithmatex">\(\$0.05/2 \times 50{,}000\)</span></td>
+<td>$1,250</td>
+</tr>
+<tr>
+<td><strong>Impacto de mercado</strong></td>
+<td>~15 pb en un libro delgado</td>
+<td>$1,504</td>
+</tr>
+<tr>
+<td><strong>Impuesto de transacciones</strong> (si aplica)</td>
+<td>0,2 % sobre compras</td>
+<td>$2,005</td>
+</tr>
+<tr>
+<td><strong>Costo de oportunidad</strong> (ejecución lenta)</td>
+<td>variable</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>$5,260 (52 pb)</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Medio punto porcentual antes de que la inversión haga nada.</strong> Y hay que pagarlo otra vez al
+vender: <strong>más de 100 pb de ida y vuelta</strong>.</p>
+<p><strong>Por qué importa tanto:</strong> si el fondo rota su cartera 3 veces al año, son
+<span class="arithmatex">\(3 \times 104 = 312\)</span> puntos básicos anuales. <strong>Más del 3 % de rentabilidad consumida en
+ejecución</strong>, típicamente más que la comisión de gestión que el cliente ve en su extracto.</p>
+<p>Es la razón cuantitativa detrás de una regla de inversión aparentemente aburrida: <strong>operar
+menos</strong>. Cada operación tiene que superar un umbral de rentabilidad solo para pagar su propio
+costo.</p>
+<hr />
+<h2>Los tipos de órdenes y cuándo usar cada una</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Orden</th>
+<th>Qué garantiza</th>
+<th>Qué NO garantiza</th>
+<th>Cuándo usarla</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A mercado</strong></td>
+<td><strong>Ejecución</strong> inmediata</td>
+<td>El precio</td>
+<td>Urgencia; activos muy líquidos</td>
+</tr>
+<tr>
+<td><strong>Límite</strong></td>
+<td>El <strong>precio</strong> máximo/mínimo</td>
+<td>Que se ejecute</td>
+<td>Cuando el precio importa más que la prisa</td>
+</tr>
+<tr>
+<td><strong>Stop (stop-loss)</strong></td>
+<td>Se activa al tocar un nivel</td>
+<td>El precio final (se convierte en orden a mercado)</td>
+<td>Limitar pérdidas</td>
+</tr>
+<tr>
+<td><strong>Stop-limit</strong></td>
+<td>Precio y nivel de activación</td>
+<td>La ejecución en un desplome</td>
+<td>Control fino</td>
+</tr>
+<tr>
+<td><strong>Iceberg</strong></td>
+<td>Oculta el tamaño real</td>
+<td>—</td>
+<td>Órdenes grandes sin revelar intención</td>
+</tr>
+<tr>
+<td><strong>VWAP / TWAP</strong></td>
+<td>Ejecución promediada en el tiempo</td>
+<td>El precio final</td>
+<td>Volúmenes institucionales</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition danger">
+<p class="admonition-title">La trampa del stop-loss en un desplome</p>
+<p>Un <em>stop-loss</em> a <span class="arithmatex">\(\$18\)</span> no garantiza vender a <span class="arithmatex">\(\$18\)</span>. Cuando se toca ese nivel, la orden se
+convierte en <strong>orden a mercado</strong> y se ejecuta al mejor precio disponible — que en un
+desplome puede estar muy por debajo.</p>
+<p>En el <strong><em>Flash Crash</em></strong> del 6 de mayo de 2010, el Dow Jones cayó casi 1.000 puntos en
+minutos. Miles de <em>stop-loss</em> se dispararon en cascada contra libros de órdenes vacíos, y
+hubo acciones que se ejecutaron a <strong><span class="arithmatex">\(\$0.01\)</span></strong>. Muchas operaciones fueron canceladas
+después, pero no todas.</p>
+<p>El <em>stop-limit</em> evita ese escenario, a costa de un riesgo distinto: si el precio atraviesa
+tu límite de golpe, <strong>no vendes nada</strong> y te quedas dentro de la caída.</p>
+<p>No existe la orden perfecta: eliges qué riesgo prefieres.</p>
+</div>
+<hr />
+<h2>Los intermediarios: quién cobra en cada paso</h2>
+<p>Entre tu clic y la propiedad de la acción hay una cadena, y cada eslabón cobra:</p>
+<div class="mermaid">flowchart LR
+    I["Inversionista"] --&gt; B["Bróker&lt;br/&gt;(comisión)"]
+    B --&gt; M["Creador de mercado&lt;br/&gt;(gana el spread)"]
+    M --&gt; E["Bolsa&lt;br/&gt;(tarifa de negociación)"]
+    E --&gt; C["Cámara de compensación&lt;br/&gt;(clearing)"]
+    C --&gt; D["Depositario&lt;br/&gt;(custodia)"]
+    D --&gt; I
+
+    style B fill:#1f77b4,color:#fff
+    style M fill:#ff7f0e,color:#fff
+    style C fill:#2ca02c,color:#fff</div>
+<p><strong>El modelo de &ldquo;comisión cero&rdquo; y el pago por flujo de órdenes.</strong> Muchos brókeres minoristas no
+cobran comisión explícita. Su ingreso viene del <strong><em>payment for order flow</em></strong>: venden tus órdenes
+a creadores de mercado mayoristas, que las ejecutan internamente y ganan el <em>spread</em>.</p>
+<p>No es necesariamente malo —esos creadores suelen ofrecer una pequeña mejora sobre el mejor
+precio público— pero conviene entender la ecuación: <strong>si no pagas comisión, el costo está en el
+precio de ejecución</strong>, que es mucho menos visible que una línea en el extracto.</p>
+<p><strong>La liquidación T+1.</strong> Desde 2024 en EE. UU. y varios mercados, la liquidación ocurre <strong>un día
+hábil</strong> después de la operación. Reduce el riesgo de contraparte y libera garantías, pero exige
+a los participantes internacionales resolver la financiación y el cambio de divisa en un plazo
+mucho más ajustado.</p>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/mermaid/mermaid.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

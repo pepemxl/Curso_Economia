@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 2 · Sesión 3: Aplicación Práctica</h1>
+<h2>5. Ejercicio Práctico: Elasticidad Precio e Ingresos</h2>
+<p>Eres el gerente de marketing de una empresa de refrescos. El precio actual de tu botella es de $2.00 y vendes 100,000 unidades al mes (Ingreso total = $200,000).
+Decides subir el precio a $2.50 (+25%) para mejorar los márgenes. Como resultado, las ventas caen a 80,000 unidades (-20%).</p>
+<p><strong>Cálculo de la Elasticidad:</strong></p>
+<ul>
+<li><span class="arithmatex">\(E_p = \frac{-20\%}{+25\%} = -0.8\)</span> (Valor absoluto: <span class="arithmatex">\(0.8\)</span>)</li>
+</ul>
+<p><strong>Interpretación Financiera:</strong>
+La demanda es <strong>inelástica</strong> (<span class="arithmatex">\(0.8 &lt; 1\)</span>). </p>
+<ul>
+<li>Ingreso antes: <span class="arithmatex">\(2.00 \times 100,000 = \$200,000\)</span></li>
+<li>Ingreso después: <span class="arithmatex">\(2.50 \times 80,000 = \$200,000\)</span></li>
+</ul>
+<p><em>Conclusión:</em> ¡Aproximadamente los ingresos se mantuvieron iguales! Al ser inelástica, la subida de precio no destruyó las ventas. (Nota: En la realidad, se debe también calcular el costo marginal; si vendes menos unidades, podrías estar ahorrando costos de producción, mejorando el margen de beneficio final).</p>
+<hr />
+<h2>Segundo ejercicio: cuando la demanda es elástica</h2>
+<p>La misma empresa de refrescos lanza una <strong>bebida energética premium</strong>. Precio actual $4.00,
+ventas de 50,000 unidades al mes. Sube el precio a $4.60 (+15 %) y las ventas caen a 39,500
+unidades (−21 %).</p>
+<div class="arithmatex">\[E_p = \frac{-21\%}{+15\%} = -1.4 \qquad |E_p| = 1.4\]</div>
+<p><strong>La demanda es elástica.</strong> Veamos el destrozo:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Antes</th>
+<th>Después</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precio</td>
+<td>$4.00</td>
+<td>$4.60</td>
+</tr>
+<tr>
+<td>Unidades</td>
+<td>50,000</td>
+<td>39,500</td>
+</tr>
+<tr>
+<td><strong>Ingreso total</strong></td>
+<td><strong>$200,000</strong></td>
+<td><strong>$181,700</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Se perdieron $18,300 de ingresos (−9,2 %) por subir el precio.</strong> Con demanda elástica, la
+receta correcta para aumentar ingresos es exactamente la contraria: <strong>bajar</strong> el precio.</p>
+<hr />
+<h2>Tercer ejercicio: el precio que maximiza el beneficio</h2>
+<p>Los dos casos anteriores miran solo el <strong>ingreso</strong>. Un gerente serio mira el <strong>beneficio</strong>.
+Volvamos al refresco original, ahora con costos:</p>
+<ul>
+<li>Costo variable unitario: <strong>$1.20</strong></li>
+<li>Costos fijos mensuales: <strong>$50,000</strong></li>
+</ul>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Precio $2.00</th>
+<th>Precio $2.50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unidades</td>
+<td>100,000</td>
+<td>80,000</td>
+</tr>
+<tr>
+<td>Ingreso</td>
+<td>200,000</td>
+<td>200,000</td>
+</tr>
+<tr>
+<td>(−) Costo variable</td>
+<td>(120,000)</td>
+<td>(96,000)</td>
+</tr>
+<tr>
+<td><strong>Margen de contribución</strong></td>
+<td><strong>80,000</strong></td>
+<td><strong>104,000</strong></td>
+</tr>
+<tr>
+<td>(−) Costos fijos</td>
+<td>(50,000)</td>
+<td>(50,000)</td>
+</tr>
+<tr>
+<td><strong>Beneficio operativo</strong></td>
+<td><strong>30,000</strong></td>
+<td><strong>54,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>El beneficio subió un 80 %</strong>, aunque el ingreso no se movió ni un dólar.</p>
+<p>La razón: vender 20,000 unidades menos ahorró $24,000 de costo variable que caen íntegros al
+resultado. El análisis de la sesión anterior, que concluía &ldquo;los ingresos se mantuvieron
+iguales&rdquo;, <strong>subestimaba enormemente el acierto de la decisión</strong>.</p>
+<p>Comprobación con el markup de Lerner: con <span class="arithmatex">\(|E_p| = 0.8\)</span>, la fórmula pediría un margen de
+<span class="arithmatex">\(1/0.8 = 125\%\)</span> sobre el costo marginal, es decir un precio óptimo aún más alto. Cuando la
+elasticidad es menor que 1, la empresa <strong>no está maximizando</strong>: siempre le conviene subir el
+precio hasta entrar en el tramo elástico de la curva.</p>
+<div class="admonition danger">
+<p class="admonition-title">Errores frecuentes al calcular elasticidades</p>
+<ol>
+<li><strong>Usar la variación simple en lugar de la del punto medio.</strong> Subir de 2.00 a 2.50 es
+   +25 %, pero bajar de 2.50 a 2.00 es −20 %. ¡La misma variación da elasticidades
+   distintas según la dirección! La fórmula del arco lo resuelve usando el promedio como
+   base:
+   $<span class="arithmatex">\(E_p = \frac{(Q_2-Q_1)/[(Q_1+Q_2)/2]}{(P_2-P_1)/[(P_1+P_2)/2]}\)</span>$
+   Con nuestros datos: <span class="arithmatex">\(\frac{-20{,}000/90{,}000}{0.50/2.25} = \frac{-0.2222}{0.2222} = -1.0\)</span>.
+   ¡La demanda resulta ser <strong>unitaria</strong>, no inelástica! Por eso el ingreso no cambió: es la
+   definición exacta de elasticidad unitaria.</li>
+<li><strong>Confundir el signo.</strong> La elasticidad precio es negativa por definición; se interpreta
+   en valor absoluto. Pero en la elasticidad <strong>cruzada</strong> el signo es la respuesta: positivo
+   = sustitutos, negativo = complementarios. Nunca la pases a valor absoluto.</li>
+<li><strong>Suponer que la elasticidad es constante a lo largo de la curva.</strong> En una demanda lineal
+   la elasticidad <strong>cambia en cada punto</strong>: es elástica en la parte alta (precios altos) e
+   inelástica en la baja. El ingreso total se maximiza justo en el punto medio, donde
+   <span class="arithmatex">\(|E_p| = 1\)</span>.</li>
+<li><strong>Atribuir a la elasticidad efectos que son de otra variable.</strong> Si al subir el precio
+   cayeron las ventas <em>pero además</em> entró un competidor nuevo, no todo el efecto es del
+   precio. Aislar la causa es el trabajo de la regresión múltiple (Semana 16).</li>
+</ol>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

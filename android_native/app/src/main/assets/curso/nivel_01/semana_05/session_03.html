@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicación Práctica</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 5 · Sesión 3: Aplicación Práctica</h1>
+<h2>6. Ejercicio Práctico: Choques de Mercado y el Multiplicador</h2>
+<p><strong>Escenario A: Choque Adverso de Oferta (Estanflación)</strong>
+La economía de &ldquo;Solaria&rdquo; está en equilibrio. De repente, una guerra internacional triplica el precio del petróleo (insumo clave).</p>
+<ul>
+<li><strong>Análisis DA-OA:</strong> El costo de producción para casi todas las empresas sube drásticamente. La curva de Oferta Agregada a Corto Plazo (OACP) se desplaza hacia la izquierda.</li>
+<li><strong>Resultado final:</strong> Disminución del PIB (contracción económica) y aumento del nivel general de precios (inflación). A este fenómeno se le llama <strong>Estanflación</strong> (Estancamiento + Inflación).</li>
+</ul>
+<p><strong>Escenario B: Aplicación del Multiplicador</strong>
+La economía de Solaria entra en recesión. El gobierno decide aplicar un estímulo de $500 millones construyendo hospitales. En Solaria, la propensión marginal a consumir (<span class="arithmatex">\(PMgC\)</span>) es del <span class="arithmatex">\(0.75\)</span> (75%).</p>
+<ol>
+<li><strong>Cálculo del multiplicador (<span class="arithmatex">\(k\)</span>):</strong>
+   $$ k = \frac{1}{1 - 0.75} = \frac{1}{0.25} = 4 $$</li>
+<li><strong>Impacto en el PIB:</strong>
+   $$ \Delta PIB = k \times \Delta Gasto = 4 \times $500 millones = $2,000 \text{ millones} $$
+<em>Conclusión:</em> El estímulo inicial de $500 millones del gobierno se traducirá, a corto plazo, en un aumento esperado de $2,000 millones en el PIB. </li>
+</ol>
+<hr />
+<h2>Tercer ejercicio: el multiplicador con impuestos y comercio exterior</h2>
+<p>El gobierno de Solaria descubre que su estímulo de $500 millones no generó los $2,000 millones
+prometidos. El ministerio revisa los parámetros reales del país:</p>
+<ul>
+<li><span class="arithmatex">\(PMgC = 0.75\)</span></li>
+<li>Tasa impositiva marginal <span class="arithmatex">\(t = 0.20\)</span></li>
+<li>Propensión marginal a importar <span class="arithmatex">\(m = 0.12\)</span></li>
+</ul>
+<p><strong>Paso 1 — Multiplicador realista</strong></p>
+<div class="arithmatex">\[k = \frac{1}{1 - PMgC(1-t) + m} = \frac{1}{1 - 0.75(0.80) + 0.12}\]</div>
+<div class="arithmatex">\[k = \frac{1}{1 - 0.60 + 0.12} = \frac{1}{0.52} = \mathbf{1.92}\]</div>
+<p><strong>Paso 2 — Impacto real sobre el PIB</strong></p>
+<div class="arithmatex">\[\Delta PIB = 1.92 \times \$500 = \mathbf{\$962 \text{ millones}}\]</div>
+<p>Frente a los $2,000 millones que predecía el modelo simple: <strong>menos de la mitad</strong>.</p>
+<p><strong>Paso 3 — ¿A dónde se fue la diferencia?</strong></p>
+<p>De cada peso adicional de ingreso que reciben los hogares de Solaria:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Destino</th>
+<th>Cálculo</th>
+<th>Fuga</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Impuestos</td>
+<td><span class="arithmatex">\(1 \times 0.20\)</span></td>
+<td>$0.20</td>
+</tr>
+<tr>
+<td>Ahorro</td>
+<td><span class="arithmatex">\(0.80 \times 0.25\)</span></td>
+<td>$0.20</td>
+</tr>
+<tr>
+<td>Importaciones</td>
+<td></td>
+<td>$0.12</td>
+</tr>
+<tr>
+<td><strong>Total de fugas</strong></td>
+<td></td>
+<td><strong>$0.52</strong></td>
+</tr>
+<tr>
+<td>Se re-gasta en la economía local</td>
+<td></td>
+<td>$0.48</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Solo 48 centavos de cada peso vuelven al circuito doméstico.</strong> Ahí está todo el misterio.</p>
+<hr />
+<h2>Cuarto ejercicio: elegir el instrumento fiscal</h2>
+<p>El gobierno tiene <span class="arithmatex">\(\$400\)</span> millones y debe decidir cómo usarlos. Con <span class="arithmatex">\(PMgC = 0.75\)</span> y el
+multiplicador simple (<span class="arithmatex">\(k_G = 4\)</span>), compara tres opciones:</p>
+<p><strong>Opción A — Gasto público directo (construir hospitales)</strong></p>
+<div class="arithmatex">\[\Delta PIB = 4 \times 400 = \$1{,}600 \text{ millones}\]</div>
+<p>Los $400 entran <strong>completos</strong> al flujo: el gobierno los gasta y se convierten en ingreso de
+constructoras, proveedores y trabajadores.</p>
+<p><strong>Opción B — Recorte de impuestos de $400 millones</strong></p>
+<div class="arithmatex">\[k_T = \frac{PMgC}{1 - PMgC} = \frac{0.75}{0.25} = 3\]</div>
+<div class="arithmatex">\[\Delta PIB = 3 \times 400 = \$1{,}200 \text{ millones}\]</div>
+<p>Menos potente, y la razón es la misma de siempre: el contribuyente <strong>ahorra</strong> el 25 % de lo que
+recibe. Solo $300 de los $400 entran realmente a la economía en la primera ronda.</p>
+<p><strong>Opción C — Transferencias a hogares de renta baja</strong></p>
+<p>Mismo multiplicador que el recorte de impuestos en el modelo estándar, <strong>pero</strong> los hogares de
+renta baja tienen una <span class="arithmatex">\(PMgC\)</span> mucho más alta —cercana a 0.95, porque gastan casi todo lo que
+reciben—. Con <span class="arithmatex">\(PMgC = 0.95\)</span>:</p>
+<div class="arithmatex">\[k = \frac{0.95}{0.05} = 19 \;\Rightarrow\; \text{efecto muy superior}\]</div>
+<p>En la práctica el efecto se modera por las mismas fugas del ejercicio anterior, pero la
+conclusión se sostiene: <strong>quién recibe el dinero importa tanto como cuánto se reparte</strong>.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Multiplicador</th>
+<th>Impacto</th>
+<th>Velocidad</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong> Gasto en infraestructura</td>
+<td>4.0</td>
+<td>$1,600 M</td>
+<td>Lenta (proyectos tardan)</td>
+</tr>
+<tr>
+<td><strong>B</strong> Recorte de impuestos</td>
+<td>3.0</td>
+<td>$1,200 M</td>
+<td>Media</td>
+</tr>
+<tr>
+<td><strong>C</strong> Transferencias focalizadas</td>
+<td>Alto</td>
+<td>Alto</td>
+<td><strong>Inmediata</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">El dilema real de la política fiscal</p>
+<p>La infraestructura tiene el multiplicador más alto <strong>y</strong> eleva el PIB potencial a largo
+plazo (desplaza la OALP). Su problema son los <strong>rezagos</strong>: entre que se aprueba un proyecto
+y se mueve la primera pala pueden pasar dos años, y para entonces la recesión puede haber
+terminado — con lo que el estímulo llega justo cuando la economía ya está sobrecalentada.</p>
+<p>Las transferencias actúan en semanas, pero no dejan nada instalado.</p>
+<p>De ahí la importancia de los <strong>estabilizadores automáticos</strong> (seguro de desempleo,
+impuestos progresivos): actúan <strong>sin necesidad de aprobación política</strong>, en el momento
+exacto en que se necesitan y con la intensidad justa.</p>
+</div>
+<hr />
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 32 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: El Hedging Inmobiliario de Silicon Valley Bank (SVB)</h2>
+<p><em>En marzo de 2023, el Silicon Valley Bank (SVB) colapsa en 48 horas. Eres el auditor de riesgo retrospectivo analizando por qué ocurrió.</em></p>
+<p><strong>El Error de Omisión de Cobertura (Falta de Hedging de Tasa de Interés):</strong>
+SVB tenía miles de millones de depósitos de empresas tecnológicas. En la pandemia (2020), con tasas al 0%, SVB invirtió ese dinero en Bonos del Tesoro a 10 años al 1.5% de interés (Rent Fija). 
+Ellos midieron su <strong>VaR de Crédito</strong> (riesgo de que el gobierno de EEUU no pague) y era cero. Pensaron que estaban seguros.</p>
+<p><strong>Lo que ignoraron:</strong> No hicieron <strong>Hedging de Tasa de Interés</strong>.
+En 2022, la FED sube las tasas del 0% al 5%. Los Bonos del Tesoro a 10 años que pagaban 1.5% se desplomaron en precio de mercado (Semana 28). SVB tenía &ldquo;pérdidas no realizadas&rdquo; masivas en su balance.
+Si hubieran ido al mercado de Swaps y hubieran firmado un contrato para recibir Tasa Variable y pagar Tasa Fija, el valor de ese Swap habría subido $2 Billones de dólares cuando las tasas subieron, compensando perfectamente la caída de los bonos.</p>
+<p><strong>El Veredicto:</strong> SVB gestionó el riesgo de que el deudor no pagara (Crédito), pero no gestionó el riesgo de que las tasas de interés subieran (Mercro). <em>Una cartera de renta fija a largo plazo sin cobertura de derivados (Hedging) es una posición especulativa disfrazada de inversión segura.</em> El pánico se desató, los clientes sacaron su dinero (Bank Run), y SVB tuvo que vender los bonos a precio de remate realizando las pérdidas. Quiebra total.</p>
+<hr />
+<h2>6. Tareas y Evaluación de la Semana 32</h2>
+<p><strong>A. Lectura y Práctica Obligatoria:</strong></p>
+<ul>
+<li>Hull, John C. <em>Risk Management and Financial Institutions</em>. Capítulos sobre Value at Risk y Expected Shortfall.</li>
+<li><em>Práctica Excel:</em> Descarga de Yahoo Finance el histórico de un ETF (ej. SPY o QQQ) del último año. Calcula en Excel el retorno diario (<code>=Ln(PrecioHoy/PrecioAyer)</code>). Usa <code>=DESVEST()</code> para hallar la volatilidad diaria.</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>Si el Value at Risk (VaR) al 99% de confianza de tu portafolio es de $1 Millón, ¿significa que es la pérdida máxima absoluta que puedes sufrir? Explica qué detalle matemático falta en esta afirmación.</li>
+<li>¿Por qué el Expected Shortfall (CVaR) es considerado por Basilea III como una métrica superior al VaR para determinar el capital de reserva de un banco?</li>
+</ol>
+<p><strong>C. Ejercicio Práctico a entregar:</strong>
+Gestionas un portafolio accionario valorado en <strong>$5,000,000</strong>. Descargas el historial y calculas que la volatilidad diaria (<span class="arithmatex">\(\sigma_{diaria}\)</span>) es del <strong>2%</strong> (0.02). El promedio de retorno diario (<span class="arithmatex">\(\mu\)</span>) será asumido como 0% para ser conservadores. Necesitas calcular el riesgo al <strong>99% de confianza</strong> (<span class="arithmatex">\(Z = 2.326\)</span>).</p>
+<p>Contesta y muestra las fórmulas:</p>
+<ol>
+<li>Calcula el <strong>VaR Paramétrico</strong> para 1 día. ¿Cuánto es la máxima pérdida esperada en un día normal?</li>
+<li>Calcula el <strong>VaR para 10 días</strong>. (Fórmula: <span class="arithmatex">\(VaR_{10d} = VaR_{1d} \times \sqrt{10}\)</span>). ¿Por qué no se multiplica por 10 directamente?</li>
+<li>Debido a tus cálculos, decides hacer un <strong>Hedge</strong> vendiendo Futuros del S&amp;P 500. Si tu portafolio tiene una Beta (<span class="arithmatex">\(\beta\)</span>) de 1.2 respecto al S&amp;P 500, y el valor del contrato de futuro del S&amp;P 500 es de $250,000. ¿Cuántos contratos de futuros tienes que vender para cubrir perfectamente tu riesgo de mercado? (Fórmula Hedge: <span class="arithmatex">\(\text{Nº Contratos} = (\text{Valor Portafolio} \times \beta) / \text{Valor Contrato Futuro}\)</span>).</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. VaR Paramétrico a 1 día, 99 % de confianza</strong></p>
+<div class="arithmatex">\[VaR_{1d} = V \times Z \times \sigma_{diaria}\]</div>
+<div class="arithmatex">\[VaR_{1d} = \$5{,}000{,}000 \times 2.326 \times 0.02\]</div>
+<div class="arithmatex">\[\mathbf{VaR_{1d} = \$232{,}600}\]</div>
+<p><strong>Cómo se enuncia correctamente:</strong> <em>&ldquo;Con un 99 % de confianza, la pérdida del
+portafolio en un día no excederá <span class="arithmatex">\(\$232{,}600\)</span>.&rdquo;</em></p>
+<p>O, dicho al revés y de forma más útil para el gestor: <strong>hay un 1 % de
+probabilidad de perder más de <span class="arithmatex">\(\$232{,}600\)</span> en un solo día.</strong> Con ~252 días
+hábiles, eso son unos <strong>2 o 3 días al año</strong> en que se espera superar ese umbral.
+Que ocurra no significa que el modelo falle; que ocurra 15 veces, sí.</p>
+<p><strong>2. VaR a 10 días</strong></p>
+<div class="arithmatex">\[VaR_{10d} = VaR_{1d} \times \sqrt{10} = \$232{,}600 \times 3.1623\]</div>
+<div class="arithmatex">\[\mathbf{VaR_{10d} = \$735{,}545.78}\]</div>
+<p><strong>¿Por qué <span class="arithmatex">\(\sqrt{10}\)</span> y no <span class="arithmatex">\(10\)</span>?</strong></p>
+<p>Porque <strong>la varianza escala con el tiempo, pero la desviación estándar escala con
+su raíz cuadrada.</strong> Bajo el supuesto de retornos independientes e idénticamente
+distribuidos:</p>
+<div class="arithmatex">\[\sigma^2_{T} = T \times \sigma^2_{1d} \;\Longrightarrow\; \sigma_T = \sqrt{T} \times \sigma_{1d}\]</div>
+<p>Intuitivamente: si los retornos diarios son independientes, <strong>las pérdidas y
+ganancias se cancelan parcialmente entre sí</strong>. Diez días malos consecutivos son
+mucho menos probables que un día malo multiplicado por diez. La raíz cuadrada
+captura ese efecto de diversificación temporal.</p>
+<p>Multiplicar por 10 daría <span class="arithmatex">\(\$2{,}326{,}000\)</span> y <strong>sobreestimaría el riesgo en más
+del triple</strong>, obligando a inmovilizar capital innecesariamente.</p>
+<p>(El horizonte de 10 días no es casual: es el que <strong>Basilea</strong> exige para el
+riesgo de mercado de la cartera de negociación.)</p>
+<p><strong>3. Cobertura con futuros del S&amp;P 500</strong></p>
+<div class="arithmatex">\[N_{contratos} = \frac{V_{portafolio} \times \beta}{V_{contrato}}\]</div>
+<div class="arithmatex">\[N = \frac{\$5{,}000{,}000 \times 1.2}{\$250{,}000} = \frac{\$6{,}000{,}000}{\$250{,}000}\]</div>
+<div class="arithmatex">\[\mathbf{N = 24 \text{ contratos a vender (posición corta)}}\]</div>
+<p><strong>Por qué entra la Beta.</strong> El portafolio no se mueve igual que el índice: con
+<span class="arithmatex">\(\beta = 1.2\)</span>, amplifica un 20 % los movimientos del mercado. Si el S&amp;P cae 10 %,
+el portafolio cae ~12 %, es decir <span class="arithmatex">\(\$600{,}000\)</span> y no <span class="arithmatex">\(\$500{,}000\)</span>.</p>
+<p>Cubrir solo <span class="arithmatex">\(\$5\)</span> millones nominales dejaría <strong>un 20 % de la exposición sin
+cubrir</strong>. Por eso se cubre la <strong>exposición ajustada por beta</strong> de <span class="arithmatex">\(\$6\)</span> millones:
+es el equivalente del portafolio expresado en unidades de índice.</p>
+<p><strong>Verificación de la cobertura</strong> ante una caída del 10 % en el S&amp;P:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th></th>
+<th>Cálculo</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pérdida del portafolio</td>
+<td><span class="arithmatex">\(5{,}000{,}000 \times 10\% \times 1.2\)</span></td>
+<td>−$600,000</td>
+</tr>
+<tr>
+<td>Ganancia en los futuros cortos</td>
+<td><span class="arithmatex">\(24 \times 250{,}000 \times 10\%\)</span></td>
+<td>+$600,000</td>
+</tr>
+<tr>
+<td><strong>Neto</strong></td>
+<td></td>
+<td><strong>$0</strong> ✓</td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition warning">
+<p class="admonition-title">Lo que esta cobertura sí hace, y lo que no</p>
+<p>La cobertura es <strong>simétrica</strong>: si el mercado <em>sube</em> 10 %, el portafolio gana
+<span class="arithmatex">\(\$600{,}000\)</span> y los futuros pierden <span class="arithmatex">\(\$600{,}000\)</span>. <strong>Se renuncia al alza
+igual que se elimina la baja.</strong> No es un seguro (como el put de la Semana 30),
+es una neutralización.</p>
+<p>Además, esta operación solo elimina el <strong>riesgo sistemático</strong> (<span class="arithmatex">\(\beta\)</span>). El
+<strong>riesgo idiosincrásico</strong> —que una empresa concreta de tu cartera colapse por
+un fraude— sobrevive intacto: los futuros del índice no cubren eso.</p>
+<p>Consideraciones prácticas que el ejercicio simplifica: los contratos son
+<strong>indivisibles</strong> (si salieran 24.7, hay que elegir 24 o 25 y aceptar cobertura
+imperfecta); el <span class="arithmatex">\(\beta\)</span> <strong>no es estable</strong> en el tiempo y obliga a rebalancear;
+y la posición corta exige <strong>margen inicial y llamadas de margen diarias</strong>, que
+consumen liquidez justo cuando el mercado se mueve en contra.</p>
+</div>
+<div class="admonition danger">
+<p class="admonition-title">El talón de Aquiles del VaR paramétrico</p>
+<p>Todo el cálculo asume <strong>normalidad</strong> de los retornos, y los mercados reales
+tienen <strong>colas gordas</strong>: los eventos extremos ocurren mucho más seguido de lo
+que predice la campana de Gauss.</p>
+<p>Peor aún, el VaR responde <em>&ldquo;¿cuál es mi pérdida máxima en el 99 % de los
+casos?&rdquo;</em> pero <strong>no dice absolutamente nada sobre el 1 % restante</strong>. Podría ser
+<span class="arithmatex">\(\$300{,}000\)</span> o <span class="arithmatex">\(\$3\)</span> millones — el modelo no distingue.</p>
+<p>Por eso Basilea III migró al <strong>Expected Shortfall (CVaR)</strong>, que responde la
+pregunta correcta: <em>&ldquo;si estoy en ese peor 1 %, ¿cuánto pierdo en promedio?&rdquo;</em>.
+El VaR mide dónde empieza la cola; el ES mide qué tan profunda es.</p>
+</div>
+</details>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

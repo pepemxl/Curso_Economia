@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 18 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>5. Análisis de Caso: El Error #REF y el &ldquo;Cash Sweep&rdquo;</h2>
+<p><em>Eres un analista junior en un banco de inversión. Estás proyectando 5 años de una empresa altamente apalancada (mucha deuda).</em></p>
+<p>Entras en pánico porque tu modelo arroja <code>#REF!</code> en la celda de Deuda del Año 3. El Director entra y mira tu pantalla.</p>
+<p><strong>El Análisis del Director (Por qué falló tu modelo):</strong></p>
+<ul>
+<li>Tu modelo permitía que la empresa pidiera préstamos (emitir deuda) automáticamente si se quedaba sin efectivo. Pero no conectaste bien el interés de esa nueva deuda en el P&amp;L. Rompiste el <strong>Circulo Virtuoso</strong>.</li>
+<li>Al no registrar el nuevo gasto financiero, tu Utilidad Neta era artificialmente alta. Esa utilidad iba a Ganancias Retenidas, inflando el Patrimonio. Pero como la deuda no se actualizó bien, el balance estaba desbalanceado.</li>
+<li><em>Solución</em> (La técnica del Cash Sweep): Configuras el modelo para que, en lugar de acumular efectivo ocioso, la empresa use cualquier excedente de caja (FCF) para <strong>prepagar deuda automáticamente</strong> (reducir el pasivo). Esto reduce el riesgo de quiebra y ahorra intereses, pero requiere macros (circular references) o un cambio en el orden iterativo de Excel (File &gt; Options &gt; Formulas &gt; Enable iterative calculation) porque el interés depende de la deuda, y la deuda depende del efectivo disponible para pagarla. ¡El modelo se vuelve un loop infinito matemático!</li>
+</ul>
+<hr />
+<h2>6. Tareas y Evaluación de la Semana 18</h2>
+<p><strong>A. Lectura y Práctica Obligatoria:</strong></p>
+<ul>
+<li><em>Lectura</em>: <em>Principles of Financial Modeling</em> (Christian M. Benesh) o manuales estándar de Wall Street Prep /Breaking Into Wall Street. (Busca videos de YouTube: &ldquo;3 Statement Model Walkthrough&rdquo;).</li>
+<li><em>Práctica Excel</em>: Activa el cálculo iterativo de Excel para evitar errores de referencias circulares.</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>En modelación financiera, ¿por qué es obligatorio tener una pestaña separada de &ldquo;Supuestos&rdquo; (Assumptions) en lugar de escribir directamente las tasas de crecimiento dentro de las celdas del Estado de Resultados? ¿Qué principio de diseño de modelos está detrás de esto?</li>
+<li>Explica cómo funciona el &ldquo;Círculo Virtuoso&rdquo; o el &ldquo;Plug de Efectivo&rdquo; en la modelación de 3 estados. ¿Por qué varía el efectivo elynchronously con la Utilidad Neta?</li>
+</ol>
+<p><strong>C. Ejercicio de Modelación a entregar:</strong>
+Descarga o crea una plantilla en blanco en Excel. Vas a proyectar 1 solo año (Año 1) de una empresa de logística.</p>
+<ul>
+<li><strong>Supuestos Año 1:</strong> Crecimiento de Ventas: 10%. Margen EBITDA: 20%. Depreciación: 20. Tasa de Impuestos: 25%. CapEx: 50.</li>
+<li><strong>Datos Año 0 (Balance Inicial):</strong> Efectivo: 100, Inventario: 200, PP&amp;E neto: 800 (Total Activos = 1,100). Cuentas por Pagar: 100, Deuda Largo Plazo: 600. Ganancias Retenidas: 400 (Total Pasivo+Patrimonio = 1,100). </li>
+<li><strong>Ventas Año 0:</strong> 1,000.</li>
+<li><strong>No hay cambios en Deuda, ni Dividendos por simplicidad.</strong> El Inventario y Cuentas por Pagar se mantienen constantes.</li>
+</ul>
+<p>Contesta / Construye en Excel:</p>
+<ol>
+<li>Proyecta el P&amp;L del Año 1 (Ventas, EBITDA, EBIT, EBT, Utilidad Neta). <em>(Ojo: Falta el gasto por Interés. Asumamos que la deuda a 600 paga 5% de interés. Gasto Financiero = 30).</em></li>
+<li>Proyecta el PP&amp;E del Año 1: 800 (Año 0) + 50 (CapEx) - 20 (Depreciación) = ¿Cuál es el PP&amp;E final?</li>
+<li>Haz un mini Flujo de Efectivo del Año 1: Utilidad Neta + Depreciación - CapEx. Ese es tu Flujo neto de efectivo.</li>
+<li>Calcula el &ldquo;Plug&rdquo; de Efectivo en el Balance del Año 1: Efectivo Año 0 (100) + Flujo neto de efectivo.</li>
+<li>Comprueba si tu Balance Año 1 cuadra: Total Activos debe ser igual a Total Pasivos (100) + Deuda (600) + Ganancias Retenidas (400 + Utilidad Neta Año 1).</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. P&amp;L proyectado del Año 1</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Concepto</th>
+<th>Cálculo</th>
+<th>Año 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ventas</td>
+<td><span class="arithmatex">\(1{,}000 \times 1.10\)</span></td>
+<td><strong>1,100.0</strong></td>
+</tr>
+<tr>
+<td>EBITDA</td>
+<td><span class="arithmatex">\(1{,}100 \times 20\%\)</span></td>
+<td><strong>220.0</strong></td>
+</tr>
+<tr>
+<td>(−) Depreciación</td>
+<td>supuesto</td>
+<td>(20.0)</td>
+</tr>
+<tr>
+<td><strong>EBIT</strong></td>
+<td><span class="arithmatex">\(220 - 20\)</span></td>
+<td><strong>200.0</strong></td>
+</tr>
+<tr>
+<td>(−) Gasto Financiero</td>
+<td><span class="arithmatex">\(600 \times 5\%\)</span></td>
+<td>(30.0)</td>
+</tr>
+<tr>
+<td><strong>EBT</strong></td>
+<td><span class="arithmatex">\(200 - 30\)</span></td>
+<td><strong>170.0</strong></td>
+</tr>
+<tr>
+<td>(−) Impuestos (25 %)</td>
+<td><span class="arithmatex">\(170 \times 0.25\)</span></td>
+<td>(42.5)</td>
+</tr>
+<tr>
+<td><strong>Utilidad Neta</strong></td>
+<td></td>
+<td><strong>127.5</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>2. PP&amp;E del Año 1</strong></p>
+<div class="arithmatex">\[PP\&amp;E_1 = PP\&amp;E_0 + CapEx - Depreciación = 800 + 50 - 20 = \mathbf{830}\]</div>
+<p><strong>3. Mini Flujo de Efectivo del Año 1</strong></p>
+<div class="arithmatex">\[FE = \text{Utilidad Neta} + \text{Depreciación} - CapEx = 127.5 + 20 - 50 = \mathbf{97.5}\]</div>
+<p>(El inventario y las cuentas por pagar se mantienen constantes por supuesto, así
+que el capital de trabajo no consume ni libera caja.)</p>
+<p><strong>4. El &ldquo;Plug&rdquo; de Efectivo</strong></p>
+<div class="arithmatex">\[\text{Efectivo}_1 = \text{Efectivo}_0 + FE = 100 + 97.5 = \mathbf{197.5}\]</div>
+<p><strong>5. Comprobación del Balance — ¿cuadra?</strong></p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>ACTIVO</th>
+<th>Año 1</th>
+<th></th>
+<th>PASIVO + PATRIMONIO</th>
+<th>Año 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Efectivo</td>
+<td>197.5</td>
+<td></td>
+<td>Cuentas por Pagar</td>
+<td>100.0</td>
+</tr>
+<tr>
+<td>Inventario</td>
+<td>200.0</td>
+<td></td>
+<td>Deuda Largo Plazo</td>
+<td>600.0</td>
+</tr>
+<tr>
+<td>PP&amp;E neto</td>
+<td>830.0</td>
+<td></td>
+<td>Ganancias Retenidas (<span class="arithmatex">\(400 + 127.5\)</span>)</td>
+<td>527.5</td>
+</tr>
+<tr>
+<td><strong>Total Activo</strong></td>
+<td><strong>1,227.5</strong></td>
+<td></td>
+<td><strong>Total Pasivo + Patrimonio</strong></td>
+<td><strong>1,227.5</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="arithmatex">\[\mathbf{1{,}227.5 = 1{,}227.5} \quad ✓\]</div>
+<div class="admonition tip">
+<p class="admonition-title">Por qué el modelo cuadra (y qué hacer cuando no)</p>
+<p>El balance cierra por una razón estructural, no por suerte: <strong>la utilidad
+neta entra dos veces al modelo</strong>. Sube las Ganancias Retenidas del lado
+derecho, y por el flujo de efectivo sube el Efectivo del lado izquierdo. Las
+partidas no monetarias (depreciación) y el CapEx hacen el ajuste entre ambos
+lados vía PP&amp;E.</p>
+<p><strong>Cuando tu modelo no cuadre</strong>, revisa en este orden:</p>
+<ol>
+<li>¿La depreciación se restó en el P&amp;L <strong>y</strong> se sumó de vuelta en el flujo?</li>
+<li>¿El CapEx se sumó al PP&amp;E <strong>y</strong> se restó del flujo?</li>
+<li>¿Los cambios en capital de trabajo tienen el signo correcto?</li>
+<li>¿Los dividendos se restaron de Ganancias Retenidas <strong>y</strong> del flujo?</li>
+</ol>
+<p>Regla de oro profesional: <strong>nunca &ldquo;cuadres&rdquo; el balance a mano</strong> metiendo un
+número forzado. Un balance que no cierra es el modelo avisándote de un error
+real de lógica. Deja una fila de verificación
+<code>=Total Activo - Total Pasivo y Patrimonio</code> que debe marcar 0 siempre.</p>
+</div>
+</details>
+<hr />
+<p><em>¡Felicidades por completar la Semana 18! Has programado el futuro financiero de una empresa. En la Semana 19 pasaremos a la validación de datos, tablas dinámicas y análisis de sensibilidad para ver qué pasa cuando nuestras &ldquo;suposiciones&rdquo; fallan.</em></p>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

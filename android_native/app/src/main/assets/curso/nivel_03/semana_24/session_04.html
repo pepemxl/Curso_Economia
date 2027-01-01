@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso de Estudio y Evaluación</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 24 · Sesión 4: Caso de Estudio y Evaluación</h1>
+<h2>7. Análisis de Caso: El &ldquo;Efecto Martillo&rdquo; de las Tasas de Interés en la Tecnología</h2>
+<p><em>En 2022, la Reserva Federal sube agresivamente la tasa libre de riesgo (<span class="arithmatex">\(R_f\)</span>) del 1% al 5% para combatir la inflación.</em></p>
+<p>Tienes en tu portafolio acciones de una empresa de software &ldquo;CloudFast&rdquo; que no tiene deuda (WACC = Costo de Patrimonio). Su beta es de 1.5. La prima por riesgo de mercado es 6%.</p>
+<p><strong>El Efecto Matemático en la Valuación (DCF):</strong></p>
+<ul>
+<li><strong>WACC Antiguo (2021):</strong> <span class="arithmatex">\(1\% + (1.5 \times 6\%) = 10\%\)</span>. Si proyectas los flujos de caja de CloudFast a 10 años y los descuentas al 10%, el Valor Presente de la empresa es de, digamos, $100 millones.</li>
+<li><strong>WACC Nuevo (2022):</strong> <span class="arithmatex">\(5\% + (1.5 \times 6\%) = 14\%\)</span>. Al subir la tasa libre de riesgo, el WACC salta al 14%. </li>
+<li>Descuentas los <em>exactos mismos</em> flujos de caja futuros al 14%. Matemáticamente, el divisor <span class="arithmatex">\((1+0.14)^t\)</span> es mucho más grande. </li>
+<li>El Valor Presente de CloudFast se desploma de $100 millones a $60 millones. <strong>La acción se desploma el 40% en bolsa.</strong></li>
+</ul>
+<p>CloudFast no vendió menos productos, ni perdió clientes. Su negocio es idéntico. Pero el cambio en la macroeconomía alteró su WACC, destruyendo el 40% del valor contable matemático para sus accionistas. Es por esto que las acciones de &ldquo;growth&rdquo; ( alto beta) son castigadas tan duramente cuando los Bancos Centrales suben las tasas de interés.</p>
+<hr />
+<h2>8. Tareas y Evaluación de la Semana 24</h2>
+<p><strong>A. Lectura Obligatoria:</strong></p>
+<ul>
+<li><em>Fundamentos de Finanzas Corporativas</em> (Ross, Westerfield, Jordan). Capítulo 12 (El Costo de Capital) y Capítulo 13 (Apalancamiento y Estructura de Capital).</li>
+<li><em>Recomendado:</em> Repasa el concepto de Beta en la Semana 16 (Regresión Lineal).</li>
+</ul>
+<p><strong>B. Preguntas de Reflexión:</strong></p>
+<ol>
+<li>¿Por qué el costo de la deuda se calcula &ldquo;después de impuestos&rdquo; en la fórmula del WACC, pero el costo del patrimonio NO se ajusta por impuestos?</li>
+<li>¿Qué le sucedería al WACC de una empresa si se endeuda masivamente (su deuda pasa del 0% al 90% de su estructura de capital)? El costo de deuda promedio bajaría (es más barata que el equity), ¿significa esto que el WACC siempre bajará y la empresa creará más valor? (Pista: Piensa en el riesgo de quiebra, <span class="arithmatex">\(X_4\)</span> del Z-Score visto la semana pasada).</li>
+</ol>
+<p><strong>C. Ejercicio Matemático a entregar:</strong>
+Calcula el WACC de la minera &ldquo;GoldRush Inc.&rdquo;:</p>
+<ul>
+<li>Tasa Libre de Riesgo (<span class="arithmatex">\(R_f\)</span>): 3.5%</li>
+<li>Beta de la empresa (<span class="arithmatex">\(\beta\)</span>): 1.1</li>
+<li>Prima por Riesgo de Mercado (<span class="arithmatex">\(MRP\)</span>): 5.5%</li>
+<li>Costo de la deuda antes de impuestos (<span class="arithmatex">\(r_d\)</span>): 7%</li>
+<li>Tasa de Impuestos: 30%</li>
+<li>Valor de Mercado del Patrimonio (<span class="arithmatex">\(E\)</span>): $400 millones</li>
+<li>Valor de Mercado de la Deuda (<span class="arithmatex">\(D\)</span>): $200 millones</li>
+</ul>
+<p>Contesta:</p>
+<ol>
+<li>Calcula el <span class="arithmatex">\(r_e\)</span> (Costo del Patrimonio) usando CAPM.</li>
+<li>Calcula el <span class="arithmatex">\(r_d\)</span> (Costo de la Deuda después de impuestos).</li>
+<li>Calcula los pesos <span class="arithmatex">\(E/V\)</span> y <span class="arithmatex">\(D/V\)</span>. </li>
+<li>Integra todo en la fórmula maestra y halla el WACC final de GoldRush Inc. (Muestra todos los despejes matemáticos).</li>
+</ol>
+<details class="success">
+<summary>Solución del Ejercicio C</summary>
+<p><strong>1. Costo del Patrimonio (<span class="arithmatex">\(r_e\)</span>) por CAPM</strong></p>
+<div class="arithmatex">\[r_e = R_f + \beta \times MRP\]</div>
+<div class="arithmatex">\[r_e = 3.5\% + 1.1 \times 5.5\% = 3.5\% + 6.05\% = \mathbf{9.55\%}\]</div>
+<p>Lectura: los accionistas exigen 9.55 % anual. De ese total, <span class="arithmatex">\(3.5\%\)</span> es lo que
+obtendrían sin riesgo (bono soberano) y <strong><span class="arithmatex">\(6.05\%\)</span> es la compensación por asumir
+el riesgo de GoldRush</strong>. Con <span class="arithmatex">\(\beta = 1.1\)</span>, la acción amplifica un 10 % los
+movimientos del mercado: si el índice sube 10 %, se espera que GoldRush suba 11 %
+(y que caiga 11 % cuando el índice caiga 10 %).</p>
+<p><strong>2. Costo de la Deuda después de impuestos</strong></p>
+<div class="arithmatex">\[r_d^{(neto)} = r_d \times (1 - t) = 7\% \times (1 - 0.30) = \mathbf{4.90\%}\]</div>
+<p>La empresa paga 7 % al banco, pero como los intereses son <strong>deducibles</strong>, el
+fisco le devuelve el 30 % de ese gasto. El costo real que soporta es 4.90 %.
+Esos <span class="arithmatex">\(2.10\)</span> puntos porcentuales son el <strong>escudo fiscal de la deuda</strong>, y son la
+razón matemática de que la deuda sea más barata que el patrimonio.</p>
+<p><strong>3. Pesos de la estructura de capital</strong></p>
+<div class="arithmatex">\[V = E + D = 400 + 200 = \$600 \text{ millones}\]</div>
+<div class="arithmatex">\[\frac{E}{V} = \frac{400}{600} = 0.6667 \;(66.67\%) \qquad \frac{D}{V} = \frac{200}{600} = 0.3333 \;(33.33\%)\]</div>
+<p><strong>4. WACC</strong></p>
+<div class="arithmatex">\[WACC = \frac{E}{V} \cdot r_e + \frac{D}{V} \cdot r_d (1-t)\]</div>
+<div class="arithmatex">\[WACC = 0.6667 \times 9.55\% + 0.3333 \times 4.90\%\]</div>
+<div class="arithmatex">\[WACC = 6.3667\% + 1.6333\%\]</div>
+<div class="arithmatex">\[\mathbf{WACC = 8.00\%}\]</div>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Fuente</th>
+<th>Peso</th>
+<th>Costo</th>
+<th>Contribución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Patrimonio</td>
+<td>66.67 %</td>
+<td>9.55 %</td>
+<td>6.3667 %</td>
+</tr>
+<tr>
+<td>Deuda (neta de impuestos)</td>
+<td>33.33 %</td>
+<td>4.90 %</td>
+<td>1.6333 %</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td><strong>WACC</strong></td>
+<td><strong>8.00 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonition tip">
+<p class="admonition-title">Qué significa este 8 % y dónde se usa</p>
+<p>El WACC es la <strong>tasa mínima de rendimiento</strong> que GoldRush debe obtener para
+no destruir valor. Un proyecto que rinda 7 % parece rentable, pero <strong>destruye
+valor</strong>: no alcanza a pagar lo que cuestan el capital y la deuda que lo
+financian.</p>
+<p>Es la tasa que usarás para descontar el FCFF en el DCF (Semana 37) y para
+evaluar proyectos por VAN (Semana 25).</p>
+<p><strong>Dos advertencias sobre los pesos:</strong> se usan valores de <strong>mercado</strong>, nunca
+contables — el patrimonio contable puede diferir enormemente de la
+capitalización bursátil. Y el WACC <strong>no es constante</strong>: si GoldRush se
+endeudara más, el <span class="arithmatex">\(\beta\)</span> del patrimonio subiría (mayor riesgo financiero) y
+con él <span class="arithmatex">\(r_e\)</span>, compensando parcialmente el ahorro de sustituir capital por
+deuda barata. Ese tira y afloja es justamente el tema de Modigliani-Miller
+en la Semana 26.</p>
+</div>
+</details>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos</title>
+<link rel="stylesheet" href="/assets/web/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/web/leccion.css">
+</head>
+<body>
+<article class="leccion">
+<h1>Semana 26 · Sesión 1: Fundamentos</h1>
+<h2>1. Objetivos de la Semana</h2>
+<ul>
+<li>Entender el Teorema de Modigliani-Miller (M&amp;M) con y sin impuestos.</li>
+<li>Comprender el equilibrio entre el Escudo Fiscal de la deuda y los Costos de Quiebra.</li>
+<li>Dominar la Teoría de la Jerarquía de Financiamiento (Pecking Order Theory).</li>
+<li>Analizar la Política de Dividendos: Dividendos en efectivo vs. Recompra de acciones (Buybacks).</li>
+</ul>
+<hr />
+<h2>2. El Teorema de Modigliani-Miller (M&amp;M)</h2>
+<p>Franco Modigliani y Merton Miller (Premios Nobel) revolucionaron las finanzas en 1958 con una pregunta: <em>¿Cambia el valor de una empresa si cambia su estructura de deuda?</em></p>
+<p><strong>A. M&amp;M en un mundo sin impuestos (Proposición I):</strong>
+En un mundo perfecto (sin impuestos, sin costos de quiebra, sin costos de transacción), <strong>el valor de la empresa NO depende de su estructura de capital</strong>. </p>
+<ul>
+<li><em>La analogía de la pizza:</em> No importa cómo cortes la pizza (rebanadas de deuda o rebanadas de capital), el tamaño total de la pizza (el valor de la firma) es el mismo. El WACC permanece constante sin importar el apalancamiento.</li>
+</ul>
+<p><strong>B. M&amp;M con impuestos corporativos (La realidad):</strong>
+Modigliani y Miller corrigieron su teoría en 1963. Como los intereses de la deuda son deducibles de impuestos, la deuda crea un <strong>Escudo Fiscal (Tax Shield)</strong>.</p>
+<ul>
+<li><strong>Fórmula del Valor de la empresa apalancada:</strong> 
+  $$ V_L = V_U + (D \times T) $$
+  <em>(El valor de la empresa con deuda = Valor de la empresa sin deuda + el dinero que ahorras en impuestos por pagar intereses).</em></li>
+<li><strong>Conclusión:</strong> En un mundo con impuestos, <strong>la deuda aumenta el valor de la empresa</strong> y reduce el WACC. </li>
+</ul>
+<blockquote>
+<p><strong>⚠️ El límite: Costos de Quiebra (Trade-off Theory):</strong> Si la deuda es mágica (da escudo fiscal), ¿por qué no endeudarse al 99.9%? Porque a medida que te endeudas, aumenta el <strong>riesgo de insolvencia</strong> (vimos el Z-Score en la Semana 23). Los costos de quiebra (abogados, liquidación de activos a precio de remate, pérdida de confianza de clientes) destruyen valor. 
+* <strong>La Estructura Óptima de Capital:</strong> Es el punto exacto donde el beneficio marginal del escudo fiscal es igual al costo marginal esperado de la quiebra. Ahí el WACC es mínimo y el valor de la empresa es máximo.</p>
+</blockquote>
+<hr />
+<h2>3. Teoría de la Jerarquía de Financiamiento (Pecking Order Theory)</h2>
+<p>Desarrollada por Stewart Myers, esta teoría explica la realidad del comportamiento corporativo basándose en la <strong>asimetría de información</strong> (los directivos saben más sobre la empresa que los inversores de bolsa).</p>
+<p>La jerarquía para financiarse es:</p>
+<ol>
+<li><strong>Fuentes Internas (1ra opción):</strong> Utilidades Retenidas. No cuesta comisiones, no requiere explicarse a los bancos, no diluye el poder de voto.</li>
+<li><strong>Deuda (2da opción):</strong> Emitir bonos o pedir préstamos. Es barata, pero hay que pagar intereses.</li>
+<li><strong>Capital / Equity (Última recurso):</strong> Emitir nuevas acciones. Los directivos odian esto porque el mercado lo interpreta como <em>&ldquo;la acción está sobrevaluada, aprovechemos a emitir&rdquo;</em> (Señal Negativa o Adverse Selection). Además, diluye la participación de los accionistas actuales.</li>
+</ol>
+</article>
+<script src="/assets/web/katex/katex.min.js"></script>
+<script src="/assets/web/leccion.js"></script>
+</body>
+</html>
